@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-22T21:24:41.731Z",
+  "node": "v24.22.0",
+  "total": 93000,
+  "levels": [
+    0.9,
+    0.95,
+    0.975,
+    0.99,
+    0.995,
+    0.999
+  ],
+  "threads": 3,
+  "source": {
+    "src/ray.mjs": "0fb2b29766668d2e428f3b99432c9c1d68d279a05b360ed560c22e1222d640ab",
+    "src/project.mjs": "63f4052cce353ef4ac646c73bb9ed87dce086d05862e77fa8305bf0d66e2f5f8",
+    "src/acquire.mjs": "d202eb24a09e7678f88d41b890766099b7d45de1bff42411799a670add3e5701",
+    "src/image.mjs": "724c1a64686e712889d26d78197d47c6645f602c058fc71d8db9a95e3927e88b",
+    "validation/blind-case.mjs": "14dad2d720856afc55534be8dfab5f6d67b177c67c53de42ba69c914c3199b27",
+    "validation/blind.mjs": "efc3f17e553f33bf7aa0ea3e883afbb140888455ca5276847684b403ef837b97",
+    "validation/operating.mjs": "99132d870e398f5cc5740f46747e513f575afef74341bf70b7f2ca48e8f2aca2",
+    "validation/blind/result.json": "ccbc24c7b7107704f65250160c9e850e08e53a3f3a76f83efb11179106540fb1",
+    "validation/blind/thresholds.json": "87f9bd4a4bb9b8fc305050868f09333abcb253e2e0604f63319741a055ba7ac6",
+    "validation/blind/config.json": "238ead1a50e5144a4919ee0241280d7d961b94c091e34a4104e298e34fd7ba9a"
+  }
+}

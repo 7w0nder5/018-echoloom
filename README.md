@@ -1,0 +1,59 @@
+# EchoLoom · 超声阵列成像实验台
+
+[打开在线实验台](https://7w0nder5.github.io/018-echoloom/)　·　[下载离线包](https://github.com/7w0nder5/018-echoloom/releases/latest)　·　[中文手册](docs/manual.md)　·　[English](README.en.md)
+
+**图上最亮的地方，真的有孔吗？** 在默认实验中，用直线传播时间重建，最强峰出现在 (7, 25.5) mm。那里没有设置反射体。对同一份 20 × 20 通道回波逐阵元做折射校正，最强峰移到 (2, 18) mm，与预设位置重合。左侧反射点的聚焦幅值也从 0.0186 恢复到 0.6250。
+
+[![水浸三孔的直线与折射全聚焦对照](docs/overview.png)](https://7w0nder5.github.io/018-echoloom/#refraction)
+
+点击任一幅图移动游标。两幅图共享色标，下面的剖面和声路随游标更新。在右侧打开「工程标记」就能看到仿真输入的三个位置。
+
+## 从回波到图像
+
+EchoLoom 面向电子科学与技术、阵列信号处理和无损检测教学。工作台有 **39 个中英文视图**，提供 30 个仿真工程和 1 个钢件实测导入模板。可直接使用浏览器，也可以在命令行批量重建。
+
+| 想回答的问题 | 从这里开始 | 观察什么 |
+|---|---|---|
+| 测量系统把反射体画偏了多少？ | [钢件实测](https://7w0nder5.github.io/018-echoloom/#steel) · [双深度标定](https://7w0nder5.github.io/018-echoloom/#timing) | 峰位、材料声速、触发偏移 |
+| 相邻两孔还能分开吗？ | [双峰分辨](https://7w0nder5.github.io/018-echoloom/#pair) · [MUSIC](https://7w0nder5.github.io/018-echoloom/#twin) | 峰间谷深、信号秩、伪谱 |
+| 如何定位异常通道？ | [失效阵元](https://7w0nder5.github.io/018-echoloom/#dropout) · [时偏校正](https://7w0nder5.github.io/018-echoloom/#drift) | 收发能量、门内到时残差、校正后图像 |
+| 减少发射次数有什么代价？ | [稀疏发射](https://7w0nder5.github.io/018-echoloom/#budget) · [阵元间距](https://7w0nder5.github.io/018-echoloom/#grating) | 旁瓣与栅瓣、选中的发射阵元 |
+| 能沿第三个方向检查吗？ | [正交切片](https://7w0nder5.github.io/018-echoloom/#refraction/slice) · [回波点云](https://7w0nder5.github.io/018-echoloom/#refraction/cloud) | 三维机械扫查仿真、深度门、连通域和 PLY 导出 |
+| 把浮点运算搬到硬件会损失多少？ | [定点流水线](https://7w0nder5.github.io/018-echoloom/#digital) · [RTL 验证](docs/hardware.md) | 分数延迟、输入削顶、累加饱和和逐批向量 |
+
+## 一块钢件和一个合成夹杂
+
+[公开的钢件实验](https://github.com/ultrasunix/total-focusing-method-2d-python-example/tree/a025fa204eba3687c14a6ee8352a1959435882f3)由布里斯托大学 Xiaoyu Sun 提供。18 阵元、324 道实测波形在 0.1 mm 网格重建后的峰值深度为 **24.9 mm**。局部插值为 24.928 mm，距 25 mm 名义孔深约 0.072 mm。这是单份数据上的峰位差，不能据此确定仪器精度。[获取和复算原始数据](docs/formats.md)
+
+在另一组独立的 C++ 波动方程实验中，模型包含一个半径 0.8 mm 的低声速圆形夹杂。去除完好基线后，全聚焦和逆时偏移的最强峰均偏离圆心超过 1 mm。打开[夹杂反演](https://7w0nder5.github.io/018-echoloom/#refraction/inverse)，查看按完整波形拟合的 1,485 组模型，以及未参与参数选择的发射通道误差。
+
+| [钢件复核](https://7w0nder5.github.io/018-echoloom/#steel) | [逆时偏移](https://7w0nder5.github.io/018-echoloom/#refraction/migration) |
+|---|---|
+| [![钢件实测](docs/steel.png)](docs/steel.png) | [![两种成像方法的峰位偏差](docs/migration.png)](docs/migration.png) |
+
+## 门限对检出的影响
+
+**同一位置，为什么一种方法检出，另一种漏检？** 打开[留出实验](https://7w0nder5.github.io/018-echoloom/#refraction/blind)中的种子 1500000010，反射幅度选 0.12。线性与三次插值的最强峰离目标都约 0.35 mm，前者低于自己的空帧门限，后者刚刚超过。点击「载入插值对照」直接比较。18,000 组同幅度样本中，线性法正确定位 11,658 次，三次法 11,914 次。这是特定参数与门限下的配对实验。
+
+在[六档门限](docs/results.md)下，三次插值对这种弱反射体的正确定位数均高于线性插值。其中三档的空帧误报数也更高。比较方法时请同时看这两个指标。
+
+## 运行与复查
+
+下载 [v1.0.0 离线包](https://github.com/7w0nder5/018-echoloom/releases/download/v1.0.0/EchoLoom-1.0.0-offline.zip)，解压后用 Microsoft Edge 打开 `EchoLoom.html`。源码目录直接打开 [docs/index.html](docs/index.html)。网页在本地运行，无需服务器或账号。刷新前请导出工程和采集数据。
+
+Node.js 22 及以上版本可使用以下命令，无需安装 npm 包。
+
+```sh
+node cli.mjs report refraction
+node cli.mjs capture refraction triplet.eloom
+node cli.mjs scan triplet.eloom focused.csv fermat
+node cli.mjs volume refraction 6 echoes.ply
+node --test
+node validation/audit.mjs
+```
+
+[命令行手册](docs/cli.md) · [算法与假设](docs/methods.md) · [验证步骤](docs/validation.md) · [完整结果](docs/results.md) · [三平台 CI](https://github.com/7w0nder5/018-echoloom/actions)
+
+五小时主测比较两套独立折射算法，逐分钟保存见证样本。另用 3,000 份空帧标定门限，在 18,000 组独立场景上比较六种检出方法。SciPy 复算 21,070 个像素与 10 组奇异值。硬件验证覆盖 4,096 帧逐项对照、缩小参数下的形式证明和默认参数综合。
+
+**使用边界**　主成像模型采用平面分层、单次散射和纵波传播。三维页面使用合成机械扫查。独立压力波求解器省略弹性模式转换。项目尚未经过目标 FPGA 上板、完整探头标定或工业验收验证，仅用于教学、研究与算法复查。

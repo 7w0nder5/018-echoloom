@@ -1,0 +1,9 @@
+{
+  "name":"echoloom",
+  "version":"1.0.0",
+  "private":true,
+  "description":"Offline ultrasonic array imaging laboratory for two-layer inspection",
+  "type":"module",
+  "engines":{"node":">=22"},
+  "scripts":{"test":"node --test","build":"node tools/build.mjs","examples":"node tools/examples.mjs","audit":"node validation/audit.mjs"}
+}

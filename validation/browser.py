@@ -1,0 +1,182 @@
+"""Microsoft Edge only. Run in a new, offline, temporary browser context."""
+from pathlib import Path
+import json
+import sys
+import hashlib
+import time
+from datetime import datetime, timezone
+from importlib.metadata import version
+from playwright.sync_api import sync_playwright
+
+root=Path(__file__).resolve().parents[1]
+edge=Path(r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe')
+if not edge.is_file():
+    raise FileNotFoundError('Microsoft Edge required')
+target=Path(sys.argv[1])
+target.mkdir(exist_ok=True,parents=True)
+source=root/'docs/index.html'
+def stamp():
+    return datetime.now(timezone.utc).isoformat(timespec='seconds')
+def digest(path):
+    raw=path.read_bytes()
+    return hashlib.sha256(raw if path.suffix=='.png' else raw.replace(b'\r\n',b'\n')).hexdigest()
+start=time.monotonic()
+report={'utc':stamp(),'playwright':version('playwright'),'inputs':{'docs/index.html':digest(source),'validation/browser.py':digest(Path(__file__))},'sweeps':[],'shots':{},'downloads':{}}
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path=str(edge),headless=True)
+    report['edge']=browser.version
+    pg=browser.new_page(offline=True,viewport={'width':1440,'height':960},accept_downloads=True)
+    pg.set_default_timeout(12000)
+    failures=[]
+    pg.on('pageerror',lambda e:failures.append(str(e)))
+    pg.on('console',lambda m: failures.append(m.text[:200]) if m.type=='error' else None)
+    pg.on('request',lambda r: failures.append(r.url[:100]) if r.url.startswith(('https:','http:')) else None)
+    def action(key): return pg.locator(f'[data-action="{key}"]').first
+    def click(key): action(key).click()
+    def go(case):
+        pg.goto(source.as_uri()+'#'+case,wait_until='load')
+        pg.locator('h1').wait_for()
+        pg.evaluate('document.fonts.ready')
+    def check(key):
+        assert not failures,(key,failures)
+        assert not pg.locator('#error').is_visible(),(key,pg.locator('#error').inner_text())
+        assert pg.locator('main').inner_text().strip(),key
+        assert not pg.locator('main').evaluate('el=>/NaN|Infinity|undefined/.test(el.innerHTML)'),key
+        assert pg.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),('overflow',key)
+        assert pg.evaluate('Array.from(document.querySelectorAll("canvas")).every(c=>c.width>0 && c.height>0 && !!c.getContext("2d"))'),key
+        assert not pg.locator('button:visible').evaluate_all('a=>a.some(b=>!b.innerText.trim()&&!b.ariaLabel)'),key
+    def shot(key):
+        pg.wait_for_timeout(100)
+        check(key)
+        path=target/(key+'.png')
+        pg.screenshot(path=path)
+        report['shots'][key]=digest(path)
+    def nav():
+        return pg.locator('nav [aria-current]').get_attribute('data-view')
+    def sweep(width,height,lang):
+        pg.set_viewport_size({'width':width,'height':height})
+        if pg.locator('html').get_attribute('lang')!=lang:click('language')
+        pg.wait_for_timeout(100)
+        done=[]
+        count=pg.locator('nav .section').count()
+        for j in range(count):
+            pg.locator('nav .section').nth(j).evaluate('el=>el.click()')
+            ids=pg.locator('nav .sub button').evaluate_all('a=>a.map(el=>el.dataset.view)')
+            for name in ids:
+                pg.locator(f'nav .sub [data-view="{name}"]').evaluate('el=>el.click()')
+                if action('demo').count(): action('demo').evaluate('el=>el.click()')
+                check(name)
+                assert nav()==name
+                done.append(name)
+        assert len(set(done))==len(done)==39
+        report['sweeps'].append({'width':width,'height':height,'language':lang,'views':done})
+        print(width,lang,len(done),flush=True)
+    go('refraction')
+    shot('overview')
+    assert '30.5' in pg.locator('.metrics').inner_text()
+    pg.locator('canvas[data-pick="xy"]').first.click(position={'x':100,'y':120})
+    assert pg.locator('[data-cursor="x"]').input_value()!='-9'
+    click('reset')
+    pg.locator('[data-key="pitch"]').fill('0.7')
+    pg.locator('[data-key="pitch"]').press('Enter')
+    assert pg.locator('[data-key="pitch"]').input_value()=='0.7'
+    click('undo')
+    assert pg.locator('[data-key="pitch"]').input_value()=='0.8'
+    click('add')
+    assert pg.locator('[data-remove]').count()==4
+    pg.locator('[data-remove]').last.click()
+    assert pg.locator('[data-remove]').count()==3
+    pg.locator('[data-key="fs"]').fill('10')
+    pg.locator('[data-key="fs"]').press('Enter')
+    assert pg.locator('#error').is_visible() and pg.locator('[data-key="fs"]').input_value()=='40'
+    pg.locator('#error').click()
+    click('reset')
+    for kind in ['json','iq','csv','grid','report','png']:
+        click('export')
+        with pg.expect_download() as result:
+            click('save-'+kind)
+        out=target/result.value.suggested_filename
+        result.value.save_as(out)
+        report['downloads'][kind]=out.stat().st_size
+        assert out.stat().st_size>100
+    for name in ['capture.eloom','rf.csv','project.json']:
+        pg.locator('#file').set_input_files(target/name)
+        pg.locator('#project option[value=""]').wait_for(state='attached')
+        check(name)
+        if name!='rf.csv': assert '30.5' in pg.locator('.metrics').inner_text()
+        click('reset')
+    pg.locator('#file').set_input_files({'name':'broken.json','mimeType':'application/json','buffer':b'{}'})
+    pg.locator('#error').wait_for(state='visible')
+    pg.locator('#error').click()
+    assert '30.5' in pg.locator('.metrics').inner_text()
+    examples=pg.locator('#project option').evaluate_all('a=>a.map(q=>q.value)')
+    for name in examples:
+        pg.locator('#project').select_option(name)
+        check(name)
+        if name in ['steel','digital','twin','drift']:shot(name)
+    report['projects']=examples
+    pg.locator('#project').select_option('refraction')
+    pg.locator('nav .section').nth(4).click()
+    check('cscan')
+    pg.locator('nav [data-view="slice"]').last.click()
+    pg.locator('canvas[data-pick="side"]').click(position={'x':90,'y':100})
+    check('slice')
+    pg.locator('nav [data-view="cloud"]').last.click()
+    click('vpeak')
+    box=pg.locator('canvas[data-cloud]').bounding_box()
+    pg.mouse.move(box['x']+60,box['y']+80)
+    pg.mouse.down()
+    pg.mouse.move(box['x']+160,box['y']+80,steps=5)
+    pg.mouse.up()
+    assert pg.locator('[data-opt="angle"]').input_value()!='34'
+    with pg.expect_download() as result:
+        click('cloud')
+    result.value.save_as(target/'echo.ply')
+    assert (target/'echo.ply').read_text().startswith('ply\nformat ascii 1.0')
+    shot('volume')
+    pg.locator('nav .section').last.click()
+    with pg.expect_file_chooser() as chooser:
+        click('steel-import')
+    chooser.value.set_files(target/'rf.csv')
+    pg.locator('#error').wait_for(state='visible')
+    pg.locator('#error').click()
+    assert nav()=='steel'
+    pg.locator('nav [data-view="migration"]').last.click()
+    shot('migration')
+    pg.locator('nav [data-view="inverse"]').last.click()
+    assert '0.1396' in pg.locator('main').inner_text()
+    shot('inversion')
+    pg.locator('nav [data-view="blind"]').last.click()
+    assert '0.08314' in pg.locator('main').inner_text()
+    shot('holdout')
+    pg.locator('[data-opt="quantile"]').select_option('0.999')
+    assert '47.96%' in pg.locator('main').inner_text()
+    pg.locator('[data-opt="quantile"]').select_option('0.99')
+    click('load-witness')
+    assert nav()=='sampling' and pg.locator('[data-opt="density"]').input_value()=='0.5'
+    assert pg.locator('[data-opt="method"]').input_value()=='cubic'
+    check('witness')
+    click('undo')
+    assert nav()=='blind'
+    pg.locator('nav [data-view="soak"]').last.click()
+    if pg.locator('[data-opt="raySeed"]').count():
+        pg.locator('[data-opt="raySeed"]').fill('30000000')
+        pg.locator('[data-opt="raySeed"]').press('Enter')
+        check('ray-replay')
+        shot('endurance')
+    pg.locator('#project').select_option('refraction')
+    sweep(1440,960,'zh-CN')
+    sweep(1280,850,'en')
+    sweep(390,844,'zh-CN')
+    click('menu')
+    pg.locator('nav .section').first.click()
+    click('settings')
+    assert pg.locator('aside').is_visible()
+    click('settings')
+    pg.locator('#project').select_option('refraction')
+    shot('mobile')
+    sweep(360,780,'en')
+    assert not failures,failures
+    browser.close()
+report.update(endUtc=stamp(),elapsed=time.monotonic()-start)
+(target/'browser.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')

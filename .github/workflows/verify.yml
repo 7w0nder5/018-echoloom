@@ -1,0 +1,40 @@
+name: EchoLoom checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            node: 22
+          - os: windows-latest
+            node: 24
+          - os: macos-latest
+            node: 24
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node tools/examples.mjs
+      - run: node tools/evidence.mjs
+      - run: node tools/build.mjs
+      - run: git diff --exit-code -- docs/index.html examples src
+      - run: node --test
+      - run: node validation/audit.mjs
+      - run: node validation/soak.mjs ci-smoke 1 2600000000
+      - if: runner.os == 'Linux'
+        run: |
+          g++ -std=c++17 -O3 -Wall -Wextra validation/migration.cpp -o migration
+          g++ -std=c++17 -O3 -Wall -Wextra validation/invert.cpp -o invert
+      - if: runner.os == 'Windows'
+        run: python tools/package.py out
+      - if: runner.os != 'Windows'
+        run: python3 tools/package.py out

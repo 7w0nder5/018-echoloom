@@ -1,0 +1,15 @@
+EchoLoom 018 · 1.0.0
+
+解压全部文件，在 Microsoft Edge 中打开 EchoLoom.html。
+点击图像移动游标，顶部切换示例，左侧切换分析视图，右侧修改参数。
+钢件实测页展示已复算结果。原始实测波形请按 docs/formats.md 的步骤取得。
+研究与教学用途，不能替代实际检验与工件放行程序。
+
+Extract the archive and open EchoLoom.html in Microsoft Edge.
+Choose a project, click a map to probe a location and adjust parameters in the right panel.
+The steel benchmark includes derived results only. See docs/formats.md for raw data.
+For teaching and research. Do not use for inspection acceptance.
+
+Node.js 22+ · node cli.mjs --help
+Tests · node --test
+Audit · node validation/audit.mjs

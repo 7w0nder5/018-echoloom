@@ -1,0 +1,27 @@
+{
+  "format": "EchoLoom/1",
+  "n": 20,
+  "pitch": 0.8,
+  "h": 8,
+  "a": 1.48,
+  "b": 5.9,
+  "f": 5,
+  "fs": 40,
+  "cycles": 0.85,
+  "noise": 0.035,
+  "alpha": 0.018,
+  "jitter": 0,
+  "offset": 0.38,
+  "seed": 1801,
+  "dead": [],
+  "span": 16,
+  "top": 4,
+  "bottom": 32,
+  "points": [
+    {
+      "x": 0,
+      "z": 17,
+      "amp": 1
+    }
+  ]
+}

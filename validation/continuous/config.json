@@ -1,0 +1,18 @@
+{
+  "seconds": 18001,
+  "first": 30000000,
+  "laws": [
+    "fermat",
+    "straight",
+    "paraxial",
+    "speed+1%",
+    "nearest"
+  ],
+  "node": "v24.22.0",
+  "source": {
+    "src/ray.mjs": "0fb2b29766668d2e428f3b99432c9c1d68d279a05b360ed560c22e1222d640ab",
+    "validation/study.mjs": "2c5de42c40bc0ae8d7b777a215cc3e6ccb842eecf03e04f51d21ed61d757b656",
+    "validation/soak.mjs": "24105c3d46fcc44fe1008d4ea1cc7e4afc4f16645dd43c711278d94c06228004"
+  },
+  "utc": "2026-12-22T18:42:14.830Z"
+}

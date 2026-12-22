@@ -1,0 +1,99 @@
+import { steelRecord } from '../src/steel.mjs'
+import { WAVE_DEMO } from '../src/wave.mjs'
+import { blind,soak,inverse,curves } from '../src/evidence.mjs'
+import { migrationRecord } from '../src/migration.mjs'
+import { fmt } from './plots.mjs'
+import { trial,specimen } from '../validation/study.mjs'
+import { score,decide,scene } from '../validation/blind-case.mjs'
+
+export function benchmark(state,ui){
+  const {t,control,choice,metrics,card,table,hint,two,image,plot,button,field}=ui
+  const {view,o}=state
+  const pending=hint(t('验证进行中。完成后重新构建页面以载入正式结果。','Validation in progress. Rebuild after completion.'),true)
+  if(view==='steel'){
+    const {preview,results}=steelRecord
+    const map={g:preview.g,values:preview.level.map(v=>10**(v/20))}
+    const names=['TFM · linear','TFM · nearest','TFM · cubic','Pulse echo','Hann','5.70 mm/μs','6.00 mm/μs']
+    const peak=results[0].refined
+    return metrics([t('标注深度','Nominal depth'),'25','mm'],[t('网格峰值','Grid depth'),'24.9','mm'],
+      [t('局部插值','Refinement'),fmt(peak.z,3),'mm'],[t('相对标注','Difference'),fmt(peak.z-25,3),'mm'])+
+      two(image(t('实测重建 · 归一化','Measured · normalized'),map,1,'FMC',{pick:'',cursor:peak,caption:t('预览网格 0.25 mm · 读数网格 0.10 mm','Preview 0.25 mm · analysis 0.10 mm')}),
+        card(t('七种重建条件','Seven reconstructions'),table([t('方法','Method'),'x / mm','z / mm'],results.map((q,i)=>[names[i],fmt(q.refined.x,3),fmt(q.refined.z,3)]))+
+        '<p>'+t('钢件接触检测，18 × 18 通道，频率 5 MHz，采样率 100 MHz，名义声速 5.85 mm/μs。','Contact inspection · 18 × 18 pairs · 5 MHz · 100 MS/s · nominal speed 5.85 mm/μs.')+'</p>'))+
+      hint(t('标注是孔的名义深度，峰位与孔中心可以不同。本例无法给出仪器精度。原始数据与作者说明见','Depth refers to the nominal hole position. Echo peaks can differ from the center. This is not an accuracy bound. Data and notes by')+
+        ' <a target="_blank" rel="noopener noreferrer" href="https://github.com/ultrasunix/total-focusing-method-2d-python-example/tree/a025fa204eba3687c14a6ee8352a1959435882f3">Xiaoyu Sun · University of Bristol</a>。')
+  }
+  if(view==='wave'){
+    const {timeline,trace,arrival,config,dtUs}=WAVE_DEMO
+    if(!timeline.length)return pending
+    const {timeUs,width:w,height:h,pressure}=timeline[o.frameIndex]??timeline[0]
+    const {nx,nz,dxMm,dzMm}=config.grid
+    const g={w,h,x0:0,z0:0,dx:(nx-1)*dxMm/(w-1),dz:(nz-1)*dzMm/(h-1)}
+    const ref=Math.max(...pressure.map(Math.abs))
+    return control(choice(t('波场时刻','Snapshot'),'frameIndex',timeline.map((s,i)=>[i,fmt(s.timeUs,3)+' μs'])))+
+      two(image(t('归一化声压','Normalized pressure'),{g,values:pressure},ref,'FDTD',{pick:'',signed:true,cursor:null,caption:'t = '+fmt(timeUs,4)+' μs'}),
+        plot(t('接收波形','Receiver'),trace.timesUs,[trace.pressure],[t('声压','Pressure')],{markers:[arrival.fermatUs,timeUs],unit:'μs'}))+
+      metrics(['Δt',fmt(dtUs*1000,3),'ns'],[t('绝对峰到时','Absolute peak'),fmt(arrival.measuredUs,4),'μs'],
+        [t('射线到时','Fermat time'),fmt(arrival.fermatUs,4),'μs'],[t('到时差','Difference'),fmt(arrival.errorUs*1000,2),'ns'])+
+      hint(t('固定二维算例。每帧按最大绝对值单独归一化，蓝色为负，橙色为正。两条竖线表示当前时刻与射线到时。','Fixed 2D case. Each frame is normalized independently. Blue is negative, orange is positive. Markers show snapshot and ray times.'))
+  }
+  if(view==='migration'){
+    const {g,results}=migrationRecord
+    const row=results[o.mesh]
+    const pane=(name,key)=>{
+      const r=row[key],q=r.refined
+      const map={g,values:r.level.map(v=>10**(v/20))}
+      return image(name,map,1,'',{pick:'',cursor:q,marks:[{x:4,z:14}],caption:t('峰位','Peak')+' '+fmt(q.x,3)+', '+fmt(q.z,3)+' mm'})
+    }
+    return control(choice(t('波场网格','Mesh'),'mesh',[[0,'0.10 mm'],[1,'0.05 mm']]))+
+      two(pane(t('全聚焦','Total focusing'),'tfm'),pane(t('逆时偏移','Reverse-time migration'),'migration'))+
+      metrics([t('夹杂半径','Radius'),'0.8','mm'],[t('声速比','Speed ratio'),'0.85'],['TFM · Δ',fmt(row.tfm.distance,3),'mm'],['RTM · Δ',fmt(row.migration.distance,3),'mm'])+
+      hint(t('夹杂中心 (4, 14) mm。先减去完好试件响应，再分别做延迟叠加及波场反传。Δ 是峰位到圆心的距离，峰位可以偏向散射边界。','The inclusion is centered at (4, 14) mm. Subtract the intact baseline before delay summation or backpropagation. Δ is the distance to the center. A peak can favor an interface.'))
+  }
+  if(view==='inverse'){
+    if(!inverse)return pending
+    const {result,top,profile}=inverse,q=result.best
+    const g={w:9,h:11,x0:2,z0:12,dx:0.5,dz:0.5}
+    const map={g,values:profile.map(v=>1/(1+v))}
+    return metrics([t('模型数','Models'),result.count],[t('拟合相对残差','Fit NRMSE'),fmt(q.fit,4)],[t('留出相对残差','Held NRMSE'),fmt(q.held,4)])+
+      two(image(t('位置拟合分数','Location score'),map,1,'',{linear:true,pixel:true,pick:'',cursor:{x:q.x_mm,z:q.z_mm},caption:'1 / (1 + min NRMSE)'}),
+        card(t('按拟合误差排序','Ranked by training error'),table(['x','z','r','c / c₀',t('拟合','Fit'),t('留出','Held')],top.map(a=>[a.x_mm,a.z_mm,a.r_mm,a.ratio,fmt(a.fit,3),fmt(a.held,3)]))))+
+      hint(t('0.05 mm 网格生成合成观测，0.10 mm 网格反演。训练采用 T1、T14 的 30 对通道，留出 T7 的 14 对通道，已去除互易重叠。空间范围和圆形先验已知。','Synthetic data on a 0.05 mm mesh, fitting on 0.10 mm. Training uses 30 pairs on T1 and T14. T7 contributes 14 held pairs without reciprocal overlap. The search region and circular shape are prior information.'))
+  }
+  if(view==='soak'){
+    if(!soak)return pending
+    const single=trial(o.raySeed),p=specimen(o.raySeed)
+    return metrics([t('连续运行','Wall time'),fmt(soak.elapsed/3600,4),'h'],[t('样本数','Scenes'),soak.count.toLocaleString('en-US')],
+      [t('分钟记录','Minutes'),soak.marks],[t('最大时间差','Max |Δt|'),fmt(soak.dt,2),'μs'])+
+      card(t('目标处窄带相干幅值','Narrowband gain at the target'),table([t('模型','Law'),t('均值','Mean'),t('低于一半','Below half'),t('最小值','Minimum'),t('种子','Seed')],
+        soak.state.map(q=>[q.law,fmt(q.sum/soak.count,5),fmt(100*q.belowHalf/soak.count,3)+'%',fmt(q.min,5),q.seed])))+
+      plot(t('幅值直方图','Amplitude distribution'),soak.state[0].histogram.map((_,i)=>(i+0.5)/20),soak.state.slice(1,4).map(q=>q.histogram.map(n=>100*n/soak.count)),soak.state.slice(1,4).map(q=>q.law),{min:0,unit:'|A| · %'})+
+      hint(t('每个样本比较 16 条单程声路。阈值针对已知位置的归一化相干幅值，不代表漏检率。','Each scene compares 16 one-way paths. A gain threshold at a known location does not measure missed detections.'))+
+      control(field(t('逐例重算 · 种子','Replay seed'),'raySeed',soak.config.first,soak.config.first+soak.count-1))+
+      card(t('当前种子的独立重算','Live seed replay'),'<p>h = '+fmt(p.h,3)+' mm　x = '+fmt(p.x,3)+' mm　z = '+fmt(p.z,3)+' mm　f = '+fmt(p.f,3)+' MHz　max |Δt| = '+fmt(single.dt,3)+' μs</p>'+
+        table([t('模型','Law'),t('相干幅值','Coherent gain')],single.gain.map((v,i)=>[soak.state[i].law,fmt(v,7)])))
+  }
+  if(view==='blind'){
+    if(!blind)return pending
+    const {config}=blind,N=config.blocks*config.batch
+    const points=curves?.map(q=>q.points.find(a=>a.level===o.quantile))
+    const thresholds=points?points.map(a=>a.threshold):blind.thresholds
+    const stats=points?config.amplitudes.map((_,i)=>points.map(a=>a.outcomes[i])):blind.stats
+    const pct=v=>fmt(100*v/N,2)+'%'
+    const scores=score(o.blindSeed,o.level),outcomes=decide(scores,thresholds)
+    const q=scene(o.blindSeed,o.level).points[0]
+    const label=c=>o.level?[t('漏检','Miss'),t('命中','Hit'),t('错位','Mislocated')][c]:c?t('误报','False alarm'):t('空帧','Clear')
+    return metrics([t('标定空帧','Noise training'),config.train],[t('留出场景','Held out'),N],[t('容许偏差','Tolerance'),'1','mm'],[t('分位数','Quantile'),o.quantile])+
+      (curves?control(choice(t('空帧分位数','Training quantile'),'quantile',curves[0].points.map(a=>[a.level,(100*a.level).toFixed(1)+'%']))):'')+
+      card(t('空帧误报与各幅度正确定位率','False alarms and localization by amplitude'),table([t('方法','Method'),t('门限','Threshold'),t('空帧误报','False alarms'),...config.amplitudes.slice(1).map(x=>'A='+x)],
+        config.methods.map((name,i)=>[name,fmt(thresholds[i],5),pct(stats[0][i].wrong),...stats.slice(1).map(q=>pct(q[i].hit))])))+
+      hint(t('同一种子跨幅度复用噪声，门限仅由训练空帧的全图峰值确定。检出要求超门限且最强峰距真值不超过 1 mm。预设主分析为 99%，其他档位用于敏感性分析。','Noise is shared across amplitudes. Training maxima set thresholds. Hits must exceed threshold and peak within 1 mm. The primary analysis uses 99%. Other levels explore sensitivity.'))+
+      control(field(t('留出种子','Held-out seed'),'blindSeed',config.holdout,config.holdout+N-1),
+        choice(t('幅度','Level'),'level',config.amplitudes.map(v=>[v,String(v)])),button('load-witness',t('载入插值对照','Compare interpolation')))+
+      card(t('重算本组 · 65 × 57 网格','Live replay · 65 × 57 grid'),
+        '<p>'+(o.level?'x = '+fmt(q.x,3)+' mm　z = '+fmt(q.z,3)+' mm':t('无反射体','No reflector'))+'</p>'+
+        table([t('方法','Method'),t('峰值','Peak'),t('距离','Distance')+' / mm',t('判定','Decision')],
+          config.methods.map((m,i)=>[m,fmt(scores[i][0],5),o.level?fmt(scores[i][1],3):'—',label(outcomes[i])])))
+  }
+  return ''
+}

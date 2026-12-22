@@ -1,0 +1,46 @@
+{
+  "generatedUtc": "2026-12-22T19:00:14.212Z",
+  "node": "v24.22.0",
+  "convergence": [
+    {
+      "spacingMm": 0.4,
+      "measuredUs": 7.029682038517876,
+      "fermatUs": 6.6747132356337735,
+      "errorUs": 0.3549688028841027,
+      "dtUs": 0.021897810218978103,
+      "steps": 411
+    },
+    {
+      "spacingMm": 0.3,
+      "measuredUs": 7.042572640579173,
+      "fermatUs": 6.6747132356337735,
+      "errorUs": 0.36785940494539915,
+      "dtUs": 0.016453382084095063,
+      "steps": 547
+    },
+    {
+      "spacingMm": 0.2,
+      "measuredUs": 6.813207472706253,
+      "fermatUs": 6.6747132356337735,
+      "errorUs": 0.13849423707247954,
+      "dtUs": 0.010962241169305725,
+      "steps": 821
+    }
+  ],
+  "convergenceImproves": true,
+  "boundaries": [
+    {
+      "kind": "weak",
+      "early": 1.060128929053615,
+      "late": 0.06517645593117156,
+      "lateToEarly": 0.06147974472251697
+    },
+    {
+      "kind": "wide",
+      "early": 1.060128929053615,
+      "late": 0.022972322700917043,
+      "lateToEarly": 0.02166936687731426
+    }
+  ],
+  "wideSpongeReduction": 0.35246351420483124
+}

@@ -1,0 +1,47 @@
+{
+  "startUtc": "2026-12-22T19:18:29.180841+00:00",
+  "utc": "2026-12-22T19:20:17.598636+00:00",
+  "seconds": 108.42059149999977,
+  "node": "v24.22.0",
+  "python": "3.12.12",
+  "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+  "yosys": "Yosys 0.72 (git sha1 fef57373c)",
+  "tools": {
+    "iverilog": "iverilog.exe",
+    "vvp": "vvp.exe",
+    "yosys": "yowasp-yosys.exe"
+  },
+  "sources": {
+    "src/fixed.mjs": "7bdb8b6e68ce89a3fdbc176dbf404c3fc529daab81a8fb2a7fe823d0183723f0",
+    "tests/fixed.test.mjs": "716e9d1eca0e42f62187b117c8e5541cee9b8a41107720d12c06b46f2ac6076d",
+    "rtl/echoloom_delay_sum.sv": "e7dc5088307b8055dda20c0401cb4693d977862bb487fb29ff5031838f69e909",
+    "rtl/echoloom_delay_sum_tb.sv": "49ebd77d2fe3cc8c4b865a0d6fcd36707a0598211243cefe2053cd5cb3d19a66",
+    "rtl/echoloom_delay_sum_formal.sv": "2a895db0ca58480292289faf8bba65961b5f8d4f43f049ee66754c68c7b5cca7",
+    "validation/hardware/vectors.mjs": "ffdf524080a7b8e6cf1bc4a1de6cf2b2494517270643a745777ead4a4c623b88",
+    "validation/hardware/verify.py": "d5442cfcee1ee1524f325303e9394ca1999638bf4a25a417eab3f29a3697a770"
+  },
+  "seed": 18018,
+  "vectors": 4096,
+  "pythonMismatch": 0,
+  "rtlOutputs": 4096,
+  "rtlMismatch": 0,
+  "proof": {
+    "engine": "yowasp-yosys sat",
+    "bound": 5,
+    "boundedPassed": true,
+    "temporalInduction": true
+  },
+  "synthesis": {
+    "engine": "yowasp-yosys synth",
+    "top": "echoloom_delay_sum",
+    "passed": true
+  },
+  "format": {
+    "channels": 8,
+    "sampleBits": 16,
+    "fractionBits": 8,
+    "accumulatorBits": 19,
+    "rounding": "nearest, ties away from zero",
+    "overflow": "signed saturation"
+  }
+}

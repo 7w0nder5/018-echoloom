@@ -1,0 +1,1152 @@
+{
+  "utc": "2026-12-22T22:14:05.569Z",
+  "elapsed": 2963.8368413,
+  "curves": [
+    {
+      "method": "straight",
+      "points": [
+        {
+          "level": 0.9,
+          "threshold": 0.06838459726923482,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 1834,
+              "miss": 16166
+            },
+            {
+              "hit": 93,
+              "wrong": 1981,
+              "miss": 15926
+            },
+            {
+              "hit": 2140,
+              "wrong": 5423,
+              "miss": 10437
+            },
+            {
+              "hit": 5934,
+              "wrong": 11698,
+              "miss": 368
+            },
+            {
+              "hit": 5997,
+              "wrong": 12003,
+              "miss": 0
+            }
+          ]
+        },
+        {
+          "level": 0.95,
+          "threshold": 0.07070231984752305,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 927,
+              "miss": 17073
+            },
+            {
+              "hit": 47,
+              "wrong": 1032,
+              "miss": 16921
+            },
+            {
+              "hit": 1737,
+              "wrong": 4023,
+              "miss": 12240
+            },
+            {
+              "hit": 5904,
+              "wrong": 11549,
+              "miss": 547
+            },
+            {
+              "hit": 5997,
+              "wrong": 12003,
+              "miss": 0
+            }
+          ]
+        },
+        {
+          "level": 0.975,
+          "threshold": 0.07288149814516792,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 472,
+              "miss": 17528
+            },
+            {
+              "hit": 32,
+              "wrong": 533,
+              "miss": 17435
+            },
+            {
+              "hit": 1424,
+              "wrong": 2989,
+              "miss": 13587
+            },
+            {
+              "hit": 5863,
+              "wrong": 11382,
+              "miss": 755
+            },
+            {
+              "hit": 5997,
+              "wrong": 12003,
+              "miss": 0
+            }
+          ]
+        },
+        {
+          "level": 0.99,
+          "threshold": 0.07548577774035553,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 195,
+              "miss": 17805
+            },
+            {
+              "hit": 14,
+              "wrong": 237,
+              "miss": 17749
+            },
+            {
+              "hit": 1049,
+              "wrong": 2068,
+              "miss": 14883
+            },
+            {
+              "hit": 5813,
+              "wrong": 11150,
+              "miss": 1037
+            },
+            {
+              "hit": 5997,
+              "wrong": 12002,
+              "miss": 1
+            }
+          ]
+        },
+        {
+          "level": 0.995,
+          "threshold": 0.07755286446572636,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 109,
+              "miss": 17891
+            },
+            {
+              "hit": 7,
+              "wrong": 133,
+              "miss": 17860
+            },
+            {
+              "hit": 813,
+              "wrong": 1555,
+              "miss": 15632
+            },
+            {
+              "hit": 5766,
+              "wrong": 10958,
+              "miss": 1276
+            },
+            {
+              "hit": 5997,
+              "wrong": 12002,
+              "miss": 1
+            }
+          ]
+        },
+        {
+          "level": 0.999,
+          "threshold": 0.08161472201354268,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 30,
+              "miss": 17970
+            },
+            {
+              "hit": 2,
+              "wrong": 34,
+              "miss": 17964
+            },
+            {
+              "hit": 492,
+              "wrong": 841,
+              "miss": 16667
+            },
+            {
+              "hit": 5659,
+              "wrong": 10560,
+              "miss": 1781
+            },
+            {
+              "hit": 5997,
+              "wrong": 12002,
+              "miss": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "method": "fermat",
+      "points": [
+        {
+          "level": 0.9,
+          "threshold": 0.06797221820503088,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 1934,
+              "miss": 16066
+            },
+            {
+              "hit": 1173,
+              "wrong": 1889,
+              "miss": 14938
+            },
+            {
+              "hit": 14714,
+              "wrong": 739,
+              "miss": 2547
+            },
+            {
+              "hit": 17913,
+              "wrong": 83,
+              "miss": 4
+            },
+            {
+              "hit": 17977,
+              "wrong": 23,
+              "miss": 0
+            }
+          ]
+        },
+        {
+          "level": 0.95,
+          "threshold": 0.07054697219911396,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 908,
+              "miss": 17092
+            },
+            {
+              "hit": 777,
+              "wrong": 903,
+              "miss": 16320
+            },
+            {
+              "hit": 13740,
+              "wrong": 523,
+              "miss": 3737
+            },
+            {
+              "hit": 17913,
+              "wrong": 82,
+              "miss": 5
+            },
+            {
+              "hit": 17977,
+              "wrong": 23,
+              "miss": 0
+            }
+          ]
+        },
+        {
+          "level": 0.975,
+          "threshold": 0.072550349531029,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 501,
+              "miss": 17499
+            },
+            {
+              "hit": 533,
+              "wrong": 510,
+              "miss": 16957
+            },
+            {
+              "hit": 12848,
+              "wrong": 370,
+              "miss": 4782
+            },
+            {
+              "hit": 17912,
+              "wrong": 82,
+              "miss": 6
+            },
+            {
+              "hit": 17977,
+              "wrong": 23,
+              "miss": 0
+            }
+          ]
+        },
+        {
+          "level": 0.99,
+          "threshold": 0.07486907061122132,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 244,
+              "miss": 17756
+            },
+            {
+              "hit": 336,
+              "wrong": 246,
+              "miss": 17418
+            },
+            {
+              "hit": 11658,
+              "wrong": 248,
+              "miss": 6094
+            },
+            {
+              "hit": 17911,
+              "wrong": 82,
+              "miss": 7
+            },
+            {
+              "hit": 17977,
+              "wrong": 23,
+              "miss": 0
+            }
+          ]
+        },
+        {
+          "level": 0.995,
+          "threshold": 0.0764054540872134,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 142,
+              "miss": 17858
+            },
+            {
+              "hit": 255,
+              "wrong": 143,
+              "miss": 17602
+            },
+            {
+              "hit": 10821,
+              "wrong": 184,
+              "miss": 6995
+            },
+            {
+              "hit": 17908,
+              "wrong": 82,
+              "miss": 10
+            },
+            {
+              "hit": 17977,
+              "wrong": 23,
+              "miss": 0
+            }
+          ]
+        },
+        {
+          "level": 0.999,
+          "threshold": 0.08217329166320521,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 26,
+              "miss": 17974
+            },
+            {
+              "hit": 68,
+              "wrong": 26,
+              "miss": 17906
+            },
+            {
+              "hit": 7471,
+              "wrong": 64,
+              "miss": 10465
+            },
+            {
+              "hit": 17899,
+              "wrong": 81,
+              "miss": 20
+            },
+            {
+              "hit": 17977,
+              "wrong": 23,
+              "miss": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "method": "weighted",
+      "points": [
+        {
+          "level": 0.9,
+          "threshold": 0.004671755200472537,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 1858,
+              "miss": 16142
+            },
+            {
+              "hit": 1103,
+              "wrong": 1812,
+              "miss": 15085
+            },
+            {
+              "hit": 14452,
+              "wrong": 728,
+              "miss": 2820
+            },
+            {
+              "hit": 17921,
+              "wrong": 74,
+              "miss": 5
+            },
+            {
+              "hit": 17979,
+              "wrong": 21,
+              "miss": 0
+            }
+          ]
+        },
+        {
+          "level": 0.95,
+          "threshold": 0.005151539415829071,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 947,
+              "miss": 17053
+            },
+            {
+              "hit": 741,
+              "wrong": 933,
+              "miss": 16326
+            },
+            {
+              "hit": 13497,
+              "wrong": 508,
+              "miss": 3995
+            },
+            {
+              "hit": 17919,
+              "wrong": 74,
+              "miss": 7
+            },
+            {
+              "hit": 17979,
+              "wrong": 21,
+              "miss": 0
+            }
+          ]
+        },
+        {
+          "level": 0.975,
+          "threshold": 0.005621778637886121,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 477,
+              "miss": 17523
+            },
+            {
+              "hit": 509,
+              "wrong": 479,
+              "miss": 17012
+            },
+            {
+              "hit": 12491,
+              "wrong": 349,
+              "miss": 5160
+            },
+            {
+              "hit": 17919,
+              "wrong": 74,
+              "miss": 7
+            },
+            {
+              "hit": 17979,
+              "wrong": 21,
+              "miss": 0
+            }
+          ]
+        },
+        {
+          "level": 0.99,
+          "threshold": 0.006163843591993988,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 243,
+              "miss": 17757
+            },
+            {
+              "hit": 329,
+              "wrong": 240,
+              "miss": 17431
+            },
+            {
+              "hit": 11268,
+              "wrong": 229,
+              "miss": 6503
+            },
+            {
+              "hit": 17916,
+              "wrong": 74,
+              "miss": 10
+            },
+            {
+              "hit": 17979,
+              "wrong": 21,
+              "miss": 0
+            }
+          ]
+        },
+        {
+          "level": 0.995,
+          "threshold": 0.006552183793770863,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 147,
+              "miss": 17853
+            },
+            {
+              "hit": 240,
+              "wrong": 143,
+              "miss": 17617
+            },
+            {
+              "hit": 10329,
+              "wrong": 181,
+              "miss": 7490
+            },
+            {
+              "hit": 17912,
+              "wrong": 74,
+              "miss": 14
+            },
+            {
+              "hit": 17979,
+              "wrong": 21,
+              "miss": 0
+            }
+          ]
+        },
+        {
+          "level": 0.999,
+          "threshold": 0.007854148783460673,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 31,
+              "miss": 17969
+            },
+            {
+              "hit": 83,
+              "wrong": 31,
+              "miss": 17886
+            },
+            {
+              "hit": 7362,
+              "wrong": 66,
+              "miss": 10572
+            },
+            {
+              "hit": 17891,
+              "wrong": 71,
+              "miss": 38
+            },
+            {
+              "hit": 17979,
+              "wrong": 21,
+              "miss": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "method": "diagonal",
+      "points": [
+        {
+          "level": 0.9,
+          "threshold": 0.23856549430263777,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 1902,
+              "miss": 16098
+            },
+            {
+              "hit": 23,
+              "wrong": 1907,
+              "miss": 16070
+            },
+            {
+              "hit": 85,
+              "wrong": 1929,
+              "miss": 15986
+            },
+            {
+              "hit": 1246,
+              "wrong": 1994,
+              "miss": 14760
+            },
+            {
+              "hit": 14384,
+              "wrong": 927,
+              "miss": 2689
+            }
+          ]
+        },
+        {
+          "level": 0.95,
+          "threshold": 0.2464175675169049,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 1010,
+              "miss": 16990
+            },
+            {
+              "hit": 13,
+              "wrong": 1012,
+              "miss": 16975
+            },
+            {
+              "hit": 58,
+              "wrong": 1027,
+              "miss": 16915
+            },
+            {
+              "hit": 873,
+              "wrong": 1084,
+              "miss": 16043
+            },
+            {
+              "hit": 13703,
+              "wrong": 635,
+              "miss": 3662
+            }
+          ]
+        },
+        {
+          "level": 0.975,
+          "threshold": 0.2543935331361885,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 526,
+              "miss": 17474
+            },
+            {
+              "hit": 7,
+              "wrong": 520,
+              "miss": 17473
+            },
+            {
+              "hit": 30,
+              "wrong": 537,
+              "miss": 17433
+            },
+            {
+              "hit": 611,
+              "wrong": 557,
+              "miss": 16832
+            },
+            {
+              "hit": 12938,
+              "wrong": 423,
+              "miss": 4639
+            }
+          ]
+        },
+        {
+          "level": 0.99,
+          "threshold": 0.2636247904052101,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 223,
+              "miss": 17777
+            },
+            {
+              "hit": 2,
+              "wrong": 221,
+              "miss": 17777
+            },
+            {
+              "hit": 15,
+              "wrong": 231,
+              "miss": 17754
+            },
+            {
+              "hit": 385,
+              "wrong": 263,
+              "miss": 17352
+            },
+            {
+              "hit": 11913,
+              "wrong": 258,
+              "miss": 5829
+            }
+          ]
+        },
+        {
+          "level": 0.995,
+          "threshold": 0.27022326908046584,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 113,
+              "miss": 17887
+            },
+            {
+              "hit": 0,
+              "wrong": 115,
+              "miss": 17885
+            },
+            {
+              "hit": 9,
+              "wrong": 119,
+              "miss": 17872
+            },
+            {
+              "hit": 257,
+              "wrong": 136,
+              "miss": 17607
+            },
+            {
+              "hit": 11108,
+              "wrong": 174,
+              "miss": 6718
+            }
+          ]
+        },
+        {
+          "level": 0.999,
+          "threshold": 0.2908802524470439,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 12,
+              "miss": 17988
+            },
+            {
+              "hit": 0,
+              "wrong": 15,
+              "miss": 17985
+            },
+            {
+              "hit": 1,
+              "wrong": 16,
+              "miss": 17983
+            },
+            {
+              "hit": 92,
+              "wrong": 18,
+              "miss": 17890
+            },
+            {
+              "hit": 8309,
+              "wrong": 43,
+              "miss": 9648
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "method": "cubic",
+      "points": [
+        {
+          "level": 0.9,
+          "threshold": 0.07540539353872841,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 1792,
+              "miss": 16208
+            },
+            {
+              "hit": 1193,
+              "wrong": 1746,
+              "miss": 15061
+            },
+            {
+              "hit": 14848,
+              "wrong": 708,
+              "miss": 2444
+            },
+            {
+              "hit": 17913,
+              "wrong": 84,
+              "miss": 3
+            },
+            {
+              "hit": 17978,
+              "wrong": 22,
+              "miss": 0
+            }
+          ]
+        },
+        {
+          "level": 0.95,
+          "threshold": 0.07774664376401678,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 938,
+              "miss": 17062
+            },
+            {
+              "hit": 859,
+              "wrong": 936,
+              "miss": 16205
+            },
+            {
+              "hit": 14138,
+              "wrong": 514,
+              "miss": 3348
+            },
+            {
+              "hit": 17912,
+              "wrong": 84,
+              "miss": 4
+            },
+            {
+              "hit": 17978,
+              "wrong": 22,
+              "miss": 0
+            }
+          ]
+        },
+        {
+          "level": 0.975,
+          "threshold": 0.08045436099770524,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 459,
+              "miss": 17541
+            },
+            {
+              "hit": 563,
+              "wrong": 461,
+              "miss": 16976
+            },
+            {
+              "hit": 13038,
+              "wrong": 368,
+              "miss": 4594
+            },
+            {
+              "hit": 17911,
+              "wrong": 84,
+              "miss": 5
+            },
+            {
+              "hit": 17978,
+              "wrong": 22,
+              "miss": 0
+            }
+          ]
+        },
+        {
+          "level": 0.99,
+          "threshold": 0.0830967402292231,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 211,
+              "miss": 17789
+            },
+            {
+              "hit": 349,
+              "wrong": 216,
+              "miss": 17435
+            },
+            {
+              "hit": 11914,
+              "wrong": 230,
+              "miss": 5856
+            },
+            {
+              "hit": 17908,
+              "wrong": 84,
+              "miss": 8
+            },
+            {
+              "hit": 17978,
+              "wrong": 22,
+              "miss": 0
+            }
+          ]
+        },
+        {
+          "level": 0.995,
+          "threshold": 0.08468712193560958,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 144,
+              "miss": 17856
+            },
+            {
+              "hit": 260,
+              "wrong": 146,
+              "miss": 17594
+            },
+            {
+              "hit": 11100,
+              "wrong": 185,
+              "miss": 6715
+            },
+            {
+              "hit": 17907,
+              "wrong": 84,
+              "miss": 9
+            },
+            {
+              "hit": 17978,
+              "wrong": 22,
+              "miss": 0
+            }
+          ]
+        },
+        {
+          "level": 0.999,
+          "threshold": 0.08940974397302442,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 32,
+              "miss": 17968
+            },
+            {
+              "hit": 109,
+              "wrong": 32,
+              "miss": 17859
+            },
+            {
+              "hit": 8633,
+              "wrong": 90,
+              "miss": 9277
+            },
+            {
+              "hit": 17901,
+              "wrong": 84,
+              "miss": 15
+            },
+            {
+              "hit": 17978,
+              "wrong": 22,
+              "miss": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "method": "speed+2%",
+      "points": [
+        {
+          "level": 0.9,
+          "threshold": 0.06816133879554023,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 1843,
+              "miss": 16157
+            },
+            {
+              "hit": 1161,
+              "wrong": 1840,
+              "miss": 14999
+            },
+            {
+              "hit": 14418,
+              "wrong": 1092,
+              "miss": 2490
+            },
+            {
+              "hit": 17750,
+              "wrong": 247,
+              "miss": 3
+            },
+            {
+              "hit": 17917,
+              "wrong": 83,
+              "miss": 0
+            }
+          ]
+        },
+        {
+          "level": 0.95,
+          "threshold": 0.0703246043151999,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 1012,
+              "miss": 16988
+            },
+            {
+              "hit": 768,
+              "wrong": 1048,
+              "miss": 16184
+            },
+            {
+              "hit": 13672,
+              "wrong": 875,
+              "miss": 3453
+            },
+            {
+              "hit": 17750,
+              "wrong": 246,
+              "miss": 4
+            },
+            {
+              "hit": 17917,
+              "wrong": 83,
+              "miss": 0
+            }
+          ]
+        },
+        {
+          "level": 0.975,
+          "threshold": 0.07262273968729924,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 513,
+              "miss": 17487
+            },
+            {
+              "hit": 491,
+              "wrong": 551,
+              "miss": 16958
+            },
+            {
+              "hit": 12721,
+              "wrong": 666,
+              "miss": 4613
+            },
+            {
+              "hit": 17750,
+              "wrong": 246,
+              "miss": 4
+            },
+            {
+              "hit": 17917,
+              "wrong": 83,
+              "miss": 0
+            }
+          ]
+        },
+        {
+          "level": 0.99,
+          "threshold": 0.07486991212295735,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 254,
+              "miss": 17746
+            },
+            {
+              "hit": 324,
+              "wrong": 284,
+              "miss": 17392
+            },
+            {
+              "hit": 11678,
+              "wrong": 495,
+              "miss": 5827
+            },
+            {
+              "hit": 17750,
+              "wrong": 245,
+              "miss": 5
+            },
+            {
+              "hit": 17917,
+              "wrong": 83,
+              "miss": 0
+            }
+          ]
+        },
+        {
+          "level": 0.995,
+          "threshold": 0.07678429020574043,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 133,
+              "miss": 17867
+            },
+            {
+              "hit": 225,
+              "wrong": 160,
+              "miss": 17615
+            },
+            {
+              "hit": 10673,
+              "wrong": 385,
+              "miss": 6942
+            },
+            {
+              "hit": 17749,
+              "wrong": 244,
+              "miss": 7
+            },
+            {
+              "hit": 17917,
+              "wrong": 83,
+              "miss": 0
+            }
+          ]
+        },
+        {
+          "level": 0.999,
+          "threshold": 0.08068971742264427,
+          "outcomes": [
+            {
+              "hit": 0,
+              "wrong": 37,
+              "miss": 17963
+            },
+            {
+              "hit": 87,
+              "wrong": 43,
+              "miss": 17870
+            },
+            {
+              "hit": 8460,
+              "wrong": 224,
+              "miss": 9316
+            },
+            {
+              "hit": 17742,
+              "wrong": 242,
+              "miss": 16
+            },
+            {
+              "hit": 17917,
+              "wrong": 83,
+              "miss": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
