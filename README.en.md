@@ -8,6 +8,12 @@
 
 Click **EN** in the toolbar. Select a project from the top menu. Switching views in the side navigation retains the acquisition. The **Load example** button changes both the acquisition and the associated experiment. Click a heatmap to move the cursor, or enter coordinates in the control panel. Enable markers to reveal the supplied target positions.
 
+## Separate the cursor reading from the peak
+
+Run `node cli.mjs pixel refraction -9 11` to inspect the response at a fixed point. Then run `node cli.mjs report refraction` to locate the strongest response over the grid. Check the coordinates and grid spacing before comparing amplitudes.
+
+[Immersion case](examples/refraction.json) · [Ray solver](src/ray.mjs) · [Imaging](src/image.mjs) · [Results](docs/results.md)
+
 ## Explore
 
 - [Probe alignment](https://7w0nder5.github.io/018-echoloom/#drift) estimates element delays from an isolated target. Check the arrival-time residual before interpreting the refocused image.
@@ -50,3 +56,8 @@ node validation/steel.mjs steel.csv steel-replay.mjs
 The [results](docs/results.md) include a continuous five-hour ray study and a paired detection benchmark with 3,000 calibration frames and 18,000 independent holdout scenes. The [validation guide](docs/validation.md) provides the reproduction commands. [Hardware checks](docs/hardware.md) cover 4,096 frames, reduced-width formal checks and synthesis.
 
 The default model assumes longitudinal waves, a flat interface and linear point scattering. The scalar finite-difference solvers omit elastic mode conversion. No board-level acquisition or industrial acceptance qualification has been performed. Use for research and education.
+
+
+---
+
+[Project index](https://github.com/7w0nder5)　·　[CI runs](https://github.com/7w0nder5/018-echoloom/actions)
