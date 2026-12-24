@@ -131,6 +131,7 @@ validation/wave/summary.json
 web/app.mjs
 web/benchmarks.mjs
 web/experiment.mjs
+web/finder.mjs
 web/index.html
 web/plots.mjs
 web/style.css

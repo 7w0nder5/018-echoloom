@@ -1,9 +1,9 @@
 {
-  "utc": "2026-12-22T23:42:46+00:00",
+  "utc": "2026-12-24T05:55:41+00:00",
   "playwright": "1.66.1",
   "inputs": {
-    "docs/index.html": "6c5817b7822cb1fd05844e1ba518ce0ccffefb52960e09f3767ee3b607ed12bc",
-    "validation/browser.py": "269ebc5a45564d2ad2a977ab6a66b6bcab035abd3d27041964fbd71cfe000969"
+    "docs/index.html": "4775f523095453b2bad09f0bb7281dbe9352f1f5a54fec72474b99488012e5f2",
+    "validation/browser.py": "179013518051ac670d73accf17dec39263c75b22f62aa84dcb42c9473b216ed7"
   },
   "sweeps": [
     {
@@ -192,17 +192,17 @@
     }
   ],
   "shots": {
-    "overview": "0f16c9665ed6114242601d52dd151d61e3daeb401846628370648dcf79145345",
-    "drift": "bee13d1c5278aa506bd44231b35ce250a5edda404868ad0059ce231cb7ce025d",
-    "twin": "eb22c5c8d1a331fd166fd41cb2b0779a04ad36362145fac547f2ddf5175e823b",
-    "digital": "bb916cadfe584c08be0e65405b1be6f7a38865562837092fc76bbf658d155d3f",
-    "steel": "935026b92028552e0e3abebdce79ad3f57095e794b9ac071b14eebc74431a013",
-    "volume": "85737f31c11f11b705b0e0536671fd93c0e9d1a7b13861435b8361b76ead9ef0",
-    "migration": "728111bb5afcddf005c6323f9333b130dda76f14f73f1cab9923077bd7a4f5d3",
-    "inversion": "8cc4bb211cef6ab094cd4c076ed4c3cd63b4b99725faa53722df2d6f164ef870",
-    "holdout": "74ad88befc4470e7232e8539326f27e7fc461e8dcf5bf3f8968eb8c889e098ce",
-    "endurance": "6ec13951d254696627d974c975a46fb9c3b883d6e9ac5e48b4ffe96276710880",
-    "mobile": "1db1f72f5836a14bc3111db30a479c3be94f3113d11ccd9730e90ca35515ffb4"
+    "overview": "81bac71bffcc48aec2b98612b4189b8f8ba81049e353aed7bfaf925229ecf32f",
+    "drift": "49416934a3a20bbeedfe1bd82ea3cb4de8364a8461e029dd152df6d1ec15512f",
+    "twin": "439dae5d56ff9a8232b355feb23a0fb98b18c5443f335bb49f504ecfd4868e63",
+    "digital": "466a74a4cb5366962ad69ab312ea46ac4f27fec5d98ecaade2befe9c17b57db4",
+    "steel": "05431efe37c2a6f8b7daf125d20f82c79205f5690b38e469127521889df251fa",
+    "volume": "5fdf1543bbaa3b97dac4aa72e6f7e4b49f231b226c39db5d59f48296260dfd64",
+    "migration": "256841fef1faf1400980792e97842ad6b6c975263cdb8bedc021b4a4f883b32f",
+    "inversion": "10ba20654c55745f2217cd03d4885b7ef925db9e9b7d526b0ca3086db618a1b6",
+    "holdout": "872ae234b9ca3c6a5a5c0309c549b71e71abb090a96bb8f10af787208d2f8413",
+    "endurance": "c877b86fb98d8a1bd76ea04fa0785a7d95433cf8429f26f93491031efb428ae2",
+    "mobile": "3579063f415c56bb1f570c305a4a14b4549a21b1cc8d438d42513273baaa87cf"
   },
   "downloads": {
     "json": 467,
@@ -212,7 +212,7 @@
     "report": 955353,
     "png": 246911
   },
-  "edge": "159.0.4402.72",
+  "edge": "159.0.4402.78",
   "projects": [
     "refraction",
     "contact",
@@ -246,6 +246,6 @@
     "sizing",
     "steel"
   ],
-  "endUtc": "2026-12-22T23:44:02+00:00",
-  "elapsed": 75.93700000000172
+  "endUtc": "2026-12-24T05:56:58+00:00",
+  "elapsed": 76.8130000000092
 }

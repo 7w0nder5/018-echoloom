@@ -1,3 +1,4 @@
+import { bindFinder, findButton, labEnglish, rememberLanguage } from './finder.mjs'
 import { cases,preset,writeProject,checkProject,limits,bounded,requireValue } from '../src/project.mjs'
 import { capture } from '../src/acquire.mjs'
 import { scan,grid } from '../src/image.mjs'
@@ -13,7 +14,7 @@ import { blind,soak } from '../src/evidence.mjs'
 
 const $=s=>document.querySelector(s)
 const header=$('header'),main=$('main'),nav=$('nav'),aside=$('aside'),dialog=$('dialog')
-const state={en:false,cache:new Map(),id:'refraction',view:'focus',changed:false,plots:[]}
+const state={en:labEnglish(),cache:new Map(),id:'refraction',view:'focus',changed:false,plots:[]}
 let previous=null,steelImport=false
 const t=(zh,en)=>state.en?en:zh
 const words={
@@ -82,7 +83,7 @@ function drawHeader(){
     (changed?'<option selected value="">'+t('当前工程','Current project')+'</option>':'')+
     cases.map((q,i)=>'<option value="'+q[0]+'"'+(!changed&&q[0]===id?' selected':'')+'>'+String(i+1).padStart(2,'0')+'　'+q[en?3:2]+'</option>').join('')+
     '</select><div class="grow"></div><span class="status">'+(current()[0]==='proof'?t('验证记录','Evidence'):frame.origin==='simulation'?t('本地仿真','Simulation'):frame.origin+' · '+t('回放','Replay'))+'</span>'+
-    '<div class="actions">'+action('language',t('EN','中文'))+action('help',t('使用说明','Guide'),'','help',true).replace('class="hide-small"','hidden')+
+    '<div class="actions">'+findButton(en)+action('language',t('EN','中文'))+action('help',t('使用说明','Guide'),'','help',true).replace('class="hide-small"','hidden')+
     action('import',t('导入','Import'),'','upload',true)+action('export',t('导出','Export'),'primary','download',true)+
     action('settings',t('参数','Controls'),'mobile settings','settings',true)+'</div>'
 }
@@ -226,6 +227,7 @@ document.addEventListener('click',event=>{
   const el=event.target.closest('button,canvas[data-pick]')
   if(!el)return
   const {action:key,pick,remove,view}=el.dataset
+  if(key===undefined&&pick===undefined&&remove===undefined&&view===undefined)return
   if(view){change(()=>{state.view=view},true);return}
   if(remove!==undefined){change(()=>{
     const n=state.frame.p.points.length
@@ -263,7 +265,7 @@ document.addEventListener('click',event=>{
     return
   }
   change(()=>{
-    if(key==='language')state.en=!state.en
+    if(key==='language'){state.en=!state.en;rememberLanguage(state.en)}
     if(key==='load-witness'){
       setFrame(capture(scene(state.o.blindSeed,state.o.level)),true)
       state.o.density=0.5;state.o.marks='on';state.changed=true;state.view='sampling';state.o.method='cubic'
@@ -326,6 +328,10 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape')document.body.classList.remove('menu','settings')
   if(e.key==='Enter' && e.target.matches('input:not([type=file])'))e.target.blur()
 })
+bindFinder(()=>({
+  english:state.en,views,examples:cases.map(row=>[row[0],row[2],row[3]]),
+  go(key){change(()=>{state.view=key},true)}
+}))
 window.addEventListener('hashchange',()=>change(openHash,true))
 let resize
 let drag=null

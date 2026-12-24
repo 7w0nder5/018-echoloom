@@ -1,12 +1,14 @@
 # EchoLoom · Ultrasonic array imaging lab
 
-[Open the workbench](https://7w0nder5.github.io/018-echoloom/) · [Offline release](https://github.com/7w0nder5/018-echoloom/releases/latest) · [中文](README.md)
+[Open the workbench](https://7w0nder5.github.io/018-echoloom/?lang=en) · [Offline release](https://github.com/7w0nder5/018-echoloom/releases/latest) · [中文](README.md)
 
 **Does the brightest pixel mark a reflector?** In the default immersion experiment, straight paths put the strongest peak at (7, 25.5) mm, where the simulated specimen has no reflector. Reconstruct the same 400 traces with refracted travel times and the maximum moves to the programmed target at (2, 18) mm.
 
-[![Shared-scale comparison of two reconstructions](docs/overview.png)](https://7w0nder5.github.io/018-echoloom/#refraction)
+[![Shared-scale comparison of two reconstructions](docs/overview.png)](https://7w0nder5.github.io/018-echoloom/?lang=en#refraction)
 
 Click **EN** in the toolbar. Select a project from the top menu. Switching views in the side navigation retains the acquisition. The **Load example** button changes both the acquisition and the associated experiment. Click a heatmap to move the cursor, or enter coordinates in the control panel. Enable markers to reveal the supplied target positions.
+
+In the [web app](https://7w0nder5.github.io/018-echoloom/?lang=en), press `/` or select the search icon. Search in English or Chinese, then use the arrow keys and `Enter`. Switching views keeps your data. Built-in examples open in a separate tab.
 
 ## Separate the cursor reading from the peak
 
@@ -16,11 +18,11 @@ Run `node cli.mjs pixel refraction -9 11` to inspect the response at a fixed poi
 
 ## Explore
 
-- [Probe alignment](https://7w0nder5.github.io/018-echoloom/#drift) estimates element delays from an isolated target. Check the arrival-time residual before interpreting the refocused image.
-- [Sparse firing](https://7w0nder5.github.io/018-echoloom/#budget) compares equally spaced firing indices with a local exchange search. Inspect the aperture pattern and reconstructed sidelobes.
-- [MUSIC](https://7w0nder5.github.io/018-echoloom/#twin) uses the left singular vectors of the complex response at one frequency. Vary the assumed signal rank. Pseudospectrum heights have a different meaning from echo amplitude.
-- [Linked slices](https://7w0nder5.github.io/018-echoloom/#refraction/slice) and the [3D cloud](https://7w0nder5.github.io/018-echoloom/#refraction/cloud) use an independent simulated pulse-echo raster. Export thresholded voxel centers and region labels as ASCII PLY.
-- [Fixed point](https://7w0nder5.github.io/018-echoloom/#digital) exposes actual I/Q sample groups at the cursor. An eight-lane SystemVerilog module interpolates signed 16-bit samples with eight fractional delay bits and a 19-bit accumulator.
+- [Probe alignment](https://7w0nder5.github.io/018-echoloom/?lang=en#drift) estimates element delays from an isolated target. Check the arrival-time residual before interpreting the refocused image.
+- [Sparse firing](https://7w0nder5.github.io/018-echoloom/?lang=en#budget) compares equally spaced firing indices with a local exchange search. Inspect the aperture pattern and reconstructed sidelobes.
+- [MUSIC](https://7w0nder5.github.io/018-echoloom/?lang=en#twin) uses the left singular vectors of the complex response at one frequency. Vary the assumed signal rank. Pseudospectrum heights have a different meaning from echo amplitude.
+- [Linked slices](https://7w0nder5.github.io/018-echoloom/?lang=en#refraction/slice) and the [3D cloud](https://7w0nder5.github.io/018-echoloom/?lang=en#refraction/cloud) use an independent simulated pulse-echo raster. Export thresholded voxel centers and region labels as ASCII PLY.
+- [Fixed point](https://7w0nder5.github.io/018-echoloom/?lang=en#digital) exposes actual I/Q sample groups at the cursor. An eight-lane SystemVerilog module interpolates signed 16-bit samples with eight fractional delay bits and a 19-bit accumulator.
 
 The 39 bilingual views include interactive calculations and six fixed evidence views. The project list contains 30 synthetic cases and one empty template for the steel acquisition.
 
@@ -43,7 +45,7 @@ Units are mm, μs and MHz. Indices start at zero. Export JSON to retain acquisit
 
 ## Evidence
 
-The [steel benchmark](https://7w0nder5.github.io/018-echoloom/#steel) uses measured data published by [Xiaoyu Sun at the University of Bristol](https://github.com/ultrasunix/total-focusing-method-2d-python-example/tree/a025fa204eba3687c14a6ee8352a1959435882f3). On a 0.1 mm grid, the strongest peak occurs at 24.9 mm. Local quadratic refinement gives 24.928 mm for a nominal 25 mm side-drilled hole. This single peak discrepancy cannot establish instrument accuracy. Raw data is not redistributed. Download the pinned MAT file, then use Python with NumPy and SciPy.
+The [steel benchmark](https://7w0nder5.github.io/018-echoloom/?lang=en#steel) uses measured data published by [Xiaoyu Sun at the University of Bristol](https://github.com/ultrasunix/total-focusing-method-2d-python-example/tree/a025fa204eba3687c14a6ee8352a1959435882f3). On a 0.1 mm grid, the strongest peak occurs at 24.9 mm. Local quadratic refinement gives 24.928 mm for a nominal 25 mm side-drilled hole. This single peak discrepancy cannot establish instrument accuracy. Raw data is not redistributed. Download the pinned MAT file, then use Python with NumPy and SciPy.
 
 ```sh
 python validation/steel.py sdata-5mhz-els18-steel5850.mat steel.csv
@@ -51,7 +53,7 @@ node cli.mjs import steel steel.csv steel.eloom
 node validation/steel.mjs steel.csv steel-replay.mjs
 ```
 
-[Reverse-time migration](https://7w0nder5.github.io/018-echoloom/#refraction/migration) compares backpropagation with delay-and-sum on the same baseline-subtracted synthetic acquisition. [Waveform fitting](https://7w0nder5.github.io/018-echoloom/#refraction/inverse) evaluates 1,485 circular inclusion models on a coarser mesh. Thirty train pairs select the model. Fourteen held-out pairs from a separate transmitter exclude reciprocal overlap.
+[Reverse-time migration](https://7w0nder5.github.io/018-echoloom/?lang=en#refraction/migration) compares backpropagation with delay-and-sum on the same baseline-subtracted synthetic acquisition. [Waveform fitting](https://7w0nder5.github.io/018-echoloom/?lang=en#refraction/inverse) evaluates 1,485 circular inclusion models on a coarser mesh. Thirty train pairs select the model. Fourteen held-out pairs from a separate transmitter exclude reciprocal overlap.
 
 The [results](docs/results.md) include a continuous five-hour ray study and a paired detection benchmark with 3,000 calibration frames and 18,000 independent holdout scenes. The [validation guide](docs/validation.md) provides the reproduction commands. [Hardware checks](docs/hardware.md) cover 4,096 frames, reduced-width formal checks and synthesis.
 
