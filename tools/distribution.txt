@@ -78,6 +78,7 @@ tests/cli.test.mjs
 tests/fixed.test.mjs
 tests/formats.test.mjs
 tests/physics.test.mjs
+tests/sound-speed.test.mjs
 tests/volume.test.mjs
 tests/wave.test.mjs
 tools/build.mjs
