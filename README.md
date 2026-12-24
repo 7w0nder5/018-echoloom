@@ -6,6 +6,10 @@
 
 [![水浸三孔的直线与折射全聚焦对照](docs/overview.png)](https://7w0nder5.github.io/018-echoloom/#refraction)
 
+**[复算仿真](tests/sound-speed.test.mjs)** · `node --test tests/sound-speed.test.mjs`
+
+固定同一帧 20×20 通道回波，只把重建所用的下层声速改动 ±5%。观察最强峰的深度从 18 mm 移到 17 或 19 mm。
+
 点击任一幅图移动游标。两幅图共享色标，下面的剖面和声路随游标更新。在右侧打开「工程标记」就能看到仿真输入的三个位置。
 
 在[网页版](https://7w0nder5.github.io/018-echoloom/)，按 `/` 或点放大镜，用中文、英文或编号查找。用方向键选择，按 `Enter` 打开。切换视图会保留当前数据，内置示例会另开标签页。

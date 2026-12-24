@@ -6,6 +6,10 @@
 
 [![Shared-scale comparison of two reconstructions](docs/overview.png)](https://7w0nder5.github.io/018-echoloom/?lang=en#refraction)
 
+**[Reproduce the simulation](tests/sound-speed.test.mjs)** · `node --test tests/sound-speed.test.mjs`
+
+Reuse one 20×20 capture and vary the assumed lower-layer speed by ±5%. The strongest peak moves from 18 mm to 17 or 19 mm.
+
 Click **EN** in the toolbar. Select a project from the top menu. Switching views in the side navigation retains the acquisition. The **Load example** button changes both the acquisition and the associated experiment. Click a heatmap to move the cursor, or enter coordinates in the control panel. Enable markers to reveal the supplied target positions.
 
 In the [web app](https://7w0nder5.github.io/018-echoloom/?lang=en), press `/` or select the search icon. Search in English or Chinese, then use the arrow keys and `Enter`. Switching views keeps your data. Built-in examples open in a separate tab.
