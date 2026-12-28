@@ -65,6 +65,14 @@ test('exact last sample is in the acquisition gate and later depths are silent',
   const r=reconstructVolume({p:{h:0,a:1,b:2,fs:1},length:2,g,
     sites:[{x:0,y:0,data:Float32Array.of(0,0,3,4)}]})
   assert.deepEqual([...r.values],[5,0])
+  const weak=reconstructVolume({p:{h:0,a:1,b:2,fs:1},length:2,g,
+    sites:[{x:0,y:0,data:Float32Array.of(1,0,1e-20,0)}]})
+  assert.deepEqual([...weak.values],[Math.fround(1e-20),0])
+  const data=new Float32Array(482)
+  data[480]=1
+  const decimal=reconstructVolume({p:{h:0,a:1,b:5.85,fs:40},length:241,
+    g:{...g,z0:17.55},sites:[{x:0,y:0,data}]})
+  assert.deepEqual([...decimal.values],[1,0])
 })
 test('irregular pitch and missing columns match unshared radial interpolation',()=>{
   const project={...preset('dropout'),pitch:.637,span:12.37}

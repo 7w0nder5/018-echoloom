@@ -81,9 +81,11 @@ function delayPlan(g,sites,interval){
   function plane(z,p,length){
     for(const j of knots)table[j]=2*p.fs*ray(j*interval,z,p.h,p.a,p.b).t
     for(let i=0;i<count;i++){
-      const l=lower[i],s=table[l]+fraction[i]*(table[l+1]-table[l])
+      const l=lower[i],delay=table[l]+fraction[i]*(table[l+1]-table[l])
+      // A decimal depth can round a physical endpoint to 240.00000000000003.
+      const s=Math.abs(delay-(length-1))<=4*Number.EPSILON*length ? length-1 : delay
       if(s<0||s>length-1){index[i]=-1;continue}
-      const a=Math.min(length-2,Math.floor(s))
+      const a=Math.floor(s)
       index[i]=2*a
       mix[i]=s-a
     }
@@ -109,6 +111,12 @@ export function reconstructVolume(frame,interval=0.01){
         for(let col=0;col<w;col++,i++){
           const q=base+xs[col],j=plan.index[q]
           if(j<0)continue
+          // At the last sample there is no right neighbour. Reading it
+          // directly also avoids losing a weak return after a large echo.
+          if(j===2*(length-1)){
+            re[i]+=data[j];im[i]+=data[j+1]
+            continue
+          }
           const t=plan.mix[q]
           re[i]+=data[j]+t*(data[j+2]-data[j])
           im[i]+=data[j+1]+t*(data[j+3]-data[j+1])

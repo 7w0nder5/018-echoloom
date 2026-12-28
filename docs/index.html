@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'sha256-Qf/jSS4R808JKj0K5MVqCgFqmwrtt6uFj/V9FkDSddQ='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'sha256-pLfSUPxOUqjyogH20jtx6Uzra4BDVHbmjksFMAp6dE8='; base-uri 'none'; form-action 'none'">
 <title>EchoLoom · 018</title>
 <meta name="description" content="Offline ultrasonic array imaging lab. 超声阵列成像、折射校正、校准与无损检测实验。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d2535'/%3E%3Cpath d='M5 11Q16 34 27 11M9 9Q16 24 23 9M13 7Q16 13 19 7' fill='none' stroke='%2361f5d4' stroke-width='2.5'/%3E%3C/svg%3E">
@@ -2042,9 +2042,11 @@ function delayPlan(g,sites,interval){
   function plane(z,p,length){
     for(const j of knots)table[j]=2*p.fs*ray(j*interval,z,p.h,p.a,p.b).t
     for(let i=0;i<count;i++){
-      const l=lower[i],s=table[l]+fraction[i]*(table[l+1]-table[l])
+      const l=lower[i],delay=table[l]+fraction[i]*(table[l+1]-table[l])
+      // A decimal depth can round a physical endpoint to 240.00000000000003.
+      const s=Math.abs(delay-(length-1))<=4*Number.EPSILON*length ? length-1 : delay
       if(s<0||s>length-1){index[i]=-1;continue}
-      const a=Math.min(length-2,Math.floor(s))
+      const a=Math.floor(s)
       index[i]=2*a
       mix[i]=s-a
     }
@@ -2070,6 +2072,12 @@ function reconstructVolume(frame,interval=0.01){
         for(let col=0;col<w;col++,i++){
           const q=base+xs[col],j=plan.index[q]
           if(j<0)continue
+          // At the last sample there is no right neighbour. Reading it
+          // directly also avoids losing a weak return after a large echo.
+          if(j===2*(length-1)){
+            re[i]+=data[j];im[i]+=data[j+1]
+            continue
+          }
           const t=plan.mix[q]
           re[i]+=data[j]+t*(data[j+2]-data[j])
           im[i]+=data[j+1]+t*(data[j+3]-data[j+1])
