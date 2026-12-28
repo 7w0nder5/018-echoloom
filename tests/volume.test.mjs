@@ -56,3 +56,33 @@ test('missing y and invalid step rejected',()=>{
 test('dead columns are omitted',()=>{
   assert.equal(raster(preset('dropout')).sites.length,9*15)
 })
+test('regular raster shares offsets, including mirrored sites',()=>{
+  assert.ok(vol.delaysPerPlane<frame.sites.length*vol.g.w*vol.g.h/10)
+  assert.ok(vol.knotsPerPlane>1)
+})
+test('exact last sample is in the acquisition gate and later depths are silent',()=>{
+  const g={w:1,h:1,d:2,x0:0,y0:0,z0:1,dx:1,dy:1,dz:.01}
+  const r=reconstructVolume({p:{h:0,a:1,b:2,fs:1},length:2,g,
+    sites:[{x:0,y:0,data:Float32Array.of(0,0,3,4)}]})
+  assert.deepEqual([...r.values],[5,0])
+})
+test('irregular pitch and missing columns match unshared radial interpolation',()=>{
+  const project={...preset('dropout'),pitch:.637,span:12.37}
+  const f=raster(project,{...volumeDefaults(project),rows:3,step:.73})
+  const g={...f.g,w:7,h:5,d:3,x0:1.12,y0:-4.12,z0:17.3}
+  for(const interval of [.005,.117,.25]){
+    const r=reconstructVolume({...f,g},interval)
+    for(let i=0;i<r.values.length;i++){
+      const {x,y,z}=voxel(g,i)
+      const delay=k=>2*project.fs*ray(k*interval,z,project.h,project.a,project.b).t
+      let re=0,im=0
+      for(const s of f.sites){
+        const q=Math.hypot(x-s.x,y-s.y)/interval,l=Math.floor(q)
+        const t=delay(l)+(q-l)*(delay(l+1)-delay(l)),a=Math.floor(t),j=2*a
+        re+=s.data[j]+(t-a)*(s.data[j+2]-s.data[j])
+        im+=s.data[j+1]+(t-a)*(s.data[j+3]-s.data[j+1])
+      }
+      assert.equal(r.values[i],Math.fround(Math.sqrt(re**2+im**2)/f.sites.length))
+    }
+  }
+})

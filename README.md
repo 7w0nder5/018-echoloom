@@ -1,5 +1,7 @@
 # EchoLoom · 超声阵列成像实验台
 
+[三维扫查](docs/methods.md)把默认三孔算例每层的 386,100 次通道贡献按几何偏移分组，只计算 8,500 组延时地址。保留各测站独立回波，支持坏列和非整数阵元间距。用 `node --test tests/volume.test.mjs` 复核插值和采集边界。
+
 [打开在线实验台](https://7w0nder5.github.io/018-echoloom/)　·　[下载离线包](https://github.com/7w0nder5/018-echoloom/releases/latest)　·　[中文手册](docs/manual.md)　·　[English](README.en.md)
 
 **图上最亮的地方，真的有孔吗？** 在默认实验中，用直线传播时间重建，最强峰出现在 (7, 25.5) mm。那里没有设置反射体。对同一份 20 × 20 通道回波逐阵元做折射校正，最强峰移到 (2, 18) mm，与预设位置重合。左侧反射点的聚焦幅值也从 0.0186 恢复到 0.6250。

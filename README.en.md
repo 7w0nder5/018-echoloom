@@ -1,5 +1,7 @@
 # EchoLoom · Ultrasonic array imaging lab
 
+The default synthetic 3D scan reuses 8,500 delay addresses per plane across 386,100 trace contributions. Each site retains its own waveform. Run `node --test tests/volume.test.mjs` to compare against unshared interpolation with missing columns, irregular pitch and three table spacings.
+
 [Open the workbench](https://7w0nder5.github.io/018-echoloom/?lang=en) · [Offline release](https://github.com/7w0nder5/018-echoloom/releases/latest) · [中文](README.md)
 
 **Does the brightest pixel mark a reflector?** In the default immersion experiment, straight paths put the strongest peak at (7, 25.5) mm, where the simulated specimen has no reflector. Reconstruct the same 400 traces with refracted travel times and the maximum moves to the programmed target at (2, 18) mm.

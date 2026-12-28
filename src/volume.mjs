@@ -48,31 +48,71 @@ export function raster(p,opt=volumeDefaults(p)){
   }
   return {p,opt,g,length,sites,targets}
 }
-// In a horizontal isotropic stack only radius and depth affect time. Build a
-// compact radial table with a spacing of 0.01 mm and interpolate between rays.
+// A symmetric raster reuses the same offsets at many sites. Intern the
+// actual floating-point distances; rounding keys would move echo samples.
+function offsets(sites,axis,start,step,count){
+  const ids=new Map()
+  const indices=sites.map(site=>Uint32Array.from({length:count},(_,i)=>{
+    const d=Math.abs(start+i*step-site[axis])
+    if(!ids.has(d)) ids.set(d,ids.size)
+    return ids.get(d)
+  }))
+  return {indices,distances:Array.from(ids.keys())}
+}
+
+// Precompute just the two radial knots needed for each geometry. Delay
+// interpolation and sample addressing then run once per unique displacement
+// per plane. Only the actual trace values depend on the acquisition site.
+function delayPlan(g,sites,interval){
+  const x=offsets(sites,'x',g.x0,g.dx,g.w)
+  const y=offsets(sites,'y',g.y0,g.dy,g.h)
+  const width=x.distances.length,count=width*y.distances.length
+  const lower=new Uint32Array(count),fraction=new Float64Array(count)
+  const knots=new Set()
+  let i=0,largest=0
+  for(const dy of y.distances)for(const dx of x.distances){
+    const u=Math.hypot(dx,dy)/interval,l=Math.floor(u)
+    lower[i]=l;fraction[i++]=u-l
+    knots.add(l);knots.add(l+1)
+    largest=Math.max(largest,l+1)
+  }
+  const table=new Float64Array(largest+1)
+  const index=new Int32Array(count),mix=new Float64Array(count)
+  function plane(z,p,length){
+    for(const j of knots)table[j]=2*p.fs*ray(j*interval,z,p.h,p.a,p.b).t
+    for(let i=0;i<count;i++){
+      const l=lower[i],s=table[l]+fraction[i]*(table[l+1]-table[l])
+      if(s<0||s>length-1){index[i]=-1;continue}
+      const a=Math.min(length-2,Math.floor(s))
+      index[i]=2*a
+      mix[i]=s-a
+    }
+  }
+  return {plane,index,mix,width,x:x.indices,y:y.indices,count,knots:knots.size}
+}
+
 export function reconstructVolume(frame,interval=0.01){
   bounded(interval,0.005,0.25,'radial interval')
   const {p,g,length,sites}=frame,{w,h,d}=g
   const count=w*h*d,values=new Float32Array(count)
-  const rmax=Math.max(...sites.map(s=>Math.hypot(Math.abs(s.x)+p.span,Math.abs(s.y)+8)))
-  const size=2+Math.ceil(rmax/interval)
-  const table=new Float64Array(size)
-  const radial=sites.map(s=>Float64Array.from({length:w*h},(_,i)=>
-    Math.hypot(g.x0+(i%w)*g.dx-s.x,g.y0+Math.floor(i/w)*g.dy-s.y)/interval))
+  const plan=delayPlan(g,sites,interval)
   const re=new Float64Array(w*h),im=new Float64Array(w*h)
   let peak=0,index=0
   for(let k=0;k<d;k++){
     const z=g.z0+k*g.dz
-    for(let j=0;j<size;j++)table[j]=2*p.fs*ray(j*interval,z,p.h,p.a,p.b).t
+    plan.plane(z,p,length)
     re.fill(0);im.fill(0)
     for(let m=0;m<sites.length;m++){
-      const r=radial[m],data=sites[m].data
-      for(let i=0;i<r.length;i++){
-        const q=r[i],l=Math.floor(q),s=table[l]+(q-l)*(table[l+1]-table[l])
-        if(s<0||s>=length-1)continue
-        const a=Math.floor(s),t=s-a,j=2*a
-        re[i]+=data[j]+t*(data[j+2]-data[j])
-        im[i]+=data[j+1]+t*(data[j+3]-data[j+1])
+      const xs=plan.x[m],ys=plan.y[m],data=sites[m].data
+      for(let row=0,i=0;row<h;row++){
+        const base=ys[row]*plan.width
+        for(let col=0;col<w;col++,i++){
+          const q=base+xs[col],j=plan.index[q]
+          if(j<0)continue
+          const t=plan.mix[q]
+          re[i]+=data[j]+t*(data[j+2]-data[j])
+          im[i]+=data[j+1]+t*(data[j+3]-data[j+1])
+        }
       }
     }
     for(let j=0;j<w*h;j++){
@@ -81,7 +121,8 @@ export function reconstructVolume(frame,interval=0.01){
       if(values[i]>peak){peak=values[i];index=i}
     }
   }
-  return {g,values,peak:{...voxel(g,index),value:peak},interval,sites:sites.length}
+  return {g,values,peak:{...voxel(g,index),value:peak},interval,sites:sites.length,
+    delaysPerPlane:plan.count,knotsPerPlane:plan.knots}
 }
 export function voxel(g,index){
   const i=index%g.w,j=Math.floor(index/g.w)%g.h,k=Math.floor(index/(g.w*g.h))

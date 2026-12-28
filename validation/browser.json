@@ -1,8 +1,8 @@
 {
-  "utc": "2026-12-24T05:55:41+00:00",
+  "utc": "2026-12-28T22:36:10+00:00",
   "playwright": "1.66.1",
   "inputs": {
-    "docs/index.html": "4775f523095453b2bad09f0bb7281dbe9352f1f5a54fec72474b99488012e5f2",
+    "docs/index.html": "e3590da81181236d3876b40c39b7361fdbec994bd9876e9c9e22492d62049191",
     "validation/browser.py": "179013518051ac670d73accf17dec39263c75b22f62aa84dcb42c9473b216ed7"
   },
   "sweeps": [
@@ -202,7 +202,7 @@
     "inversion": "10ba20654c55745f2217cd03d4885b7ef925db9e9b7d526b0ca3086db618a1b6",
     "holdout": "872ae234b9ca3c6a5a5c0309c549b71e71abb090a96bb8f10af787208d2f8413",
     "endurance": "c877b86fb98d8a1bd76ea04fa0785a7d95433cf8429f26f93491031efb428ae2",
-    "mobile": "3579063f415c56bb1f570c305a4a14b4549a21b1cc8d438d42513273baaa87cf"
+    "mobile": "359ed4987c6d853b063d99a02d89deaa7049393b40614f19ea65f55fae74413f"
   },
   "downloads": {
     "json": 467,
@@ -246,6 +246,6 @@
     "sizing",
     "steel"
   ],
-  "endUtc": "2026-12-24T05:56:58+00:00",
-  "elapsed": 76.8130000000092
+  "endUtc": "2026-12-28T22:37:35+00:00",
+  "elapsed": 84.51600000000326
 }
