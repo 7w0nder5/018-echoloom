@@ -69,6 +69,8 @@ src/pipeline.mjs
 src/project.mjs
 src/ray.mjs
 src/signal.mjs
+src/steel-check.mjs
+src/steel-peaks.mjs
 src/steel.mjs
 src/subspace.mjs
 src/volume.mjs
@@ -79,6 +81,7 @@ tests/fixed.test.mjs
 tests/formats.test.mjs
 tests/physics.test.mjs
 tests/sound-speed.test.mjs
+tests/steel-check.test.mjs
 tests/volume.test.mjs
 tests/wave.test.mjs
 tools/build.mjs
@@ -122,6 +125,8 @@ validation/reference.json
 validation/reference.mjs
 validation/reference.py
 validation/soak.mjs
+validation/steel-check.py
+validation/steel-peaks.mjs
 validation/steel.mjs
 validation/steel.py
 validation/study.mjs

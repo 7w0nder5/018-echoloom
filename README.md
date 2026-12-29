@@ -39,6 +39,8 @@ EchoLoom 面向电子科学与技术、阵列信号处理和无损检测教学�
 
 [公开的钢件实验](https://github.com/ultrasunix/total-focusing-method-2d-python-example/tree/a025fa204eba3687c14a6ee8352a1959435882f3)由布里斯托大学 Xiaoyu Sun 提供。18 阵元、324 道实测波形在 0.1 mm 网格重建后的峰值深度为 **24.9 mm**。局部插值为 24.928 mm，距 25 mm 名义孔深约 0.072 mm。这是单份数据上的峰位差，不能据此确定仪器精度。[获取和复算原始数据](docs/formats.md)
 
+**[钢件标定为何在另一组阵元上变差？](https://7w0nder5.github.io/018-echoloom/#steel)** 固定名义孔深 25 mm，用外侧 8 阵元的 64 对实测到时拟合横坐标、声速和公共时零。宽门下，训练 RMS 从 284.18 降至 259.84 ns，中央 10 阵元的 100 对留出 RMS 却从 57.23 升至 207.71 ns。换用名义声路附近的窄门，只改变 3 个训练峰，拟合声速就从搜索下界移到上界。运行 `node cli.mjs steel-check` 对照[逐道残差和取峰条件](docs/formats.md)。这是同一记录内的到时外推，名义深度已知。
+
 在另一组独立的 C++ 波动方程实验中，模型包含一个半径 0.8 mm 的低声速圆形夹杂。去除完好基线后，全聚焦和逆时偏移的最强峰均偏离圆心超过 1 mm。打开[夹杂反演](https://7w0nder5.github.io/018-echoloom/#refraction/inverse)，查看按完整波形拟合的 1,485 组模型，以及未参与参数选择的发射通道误差。
 
 | [钢件复核](https://7w0nder5.github.io/018-echoloom/#steel) | [逆时偏移](https://7w0nder5.github.io/018-echoloom/#refraction/migration) |

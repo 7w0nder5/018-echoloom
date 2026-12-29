@@ -1,10 +1,41 @@
 import { steelRecord } from '../src/steel.mjs'
+import { steelCheck } from '../src/steel-check.mjs'
 import { WAVE_DEMO } from '../src/wave.mjs'
 import { blind,soak,inverse,curves } from '../src/evidence.mjs'
 import { migrationRecord } from '../src/migration.mjs'
 import { fmt } from './plots.mjs'
 import { trial,specimen } from '../validation/study.mjs'
 import { score,decide,scene } from '../validation/blind-case.mjs'
+
+function steelPanel(o,{t,control,choice,card,table,hint,two,plot}){
+  const r=steelCheck(o.steelSplit,o.steelGate)
+  const labels={nominal:t('名义','Nominal'),delay:t('仅时零','Delay'),median:t('中位时零','Median delay'),
+    position:t('横向 + 时零','Lateral + delay'),joint:t('三参数','Joint fit')}
+  const base=r.rows[0],joint=r.rows.at(-1)
+  const graph=(name,group)=>{
+    const a=base[group],b=joint[group]
+    return plot(name,Array.from(a.residualNs.keys()),[a.residualNs,b.residualNs],
+      [labels.nominal,labels.joint],{unit:t('收发对序号','Pair index')})
+  }
+  const worst=base.train.worst
+  const hit=joint.model.speed===5||joint.model.speed===7
+  return card(t('换一组阵元，峰到时还算得准吗？','Can the fitted travel times predict another aperture?'),
+    control(choice(t('拟合阵元','Training elements'),'steelSplit',[
+      ['outer',t('外侧 8 个','Outer 8')],['center',t('中央 10 个','Central 10')],
+      ['even',t('偶数编号','Even indices')],['odd',t('奇数编号','Odd indices')]]),
+      choice(t('取峰门','Peak gate'),'steelGate',[
+        ['broad','7.5–10.5 μs'],['tracked',t('名义到时 ±0.35 μs','Nominal ±0.35 μs')]]))+
+    '<p>'+t(`拟合 ${r.trainPairs} 对，留出 ${r.heldPairs} 对，排除跨组 ${r.excludedPairs} 对。拟合和留出的收发阵元完全分开。固定名义孔深 25 mm，比较预测到时与实测包络峰之差。`,
+      `Fit ${r.trainPairs} pairs, hold out ${r.heldPairs}, exclude ${r.excludedPairs} mixed pairs. No transducer appears on both sides. With depth fixed at 25 mm, compare predicted arrivals to measured envelope peaks.`)+'</p>'+
+    table([t('方法','Fit'),'x / mm','v / mm/μs',t('时零 / ns','Delay / ns'),t('拟合 RMS / ns','Train RMS / ns'),t('留出 RMS / ns','Test RMS / ns'),t('留出 MAE / ns','Test MAE / ns')],
+      r.rows.map(({model:m,train,held})=>[labels[m.method],fmt(m.x,2),fmt(m.speed,3),fmt(m.delayUs*1000,2),fmt(train.rmsNs,2),fmt(held.rmsNs,2),fmt(held.maeNs,2)]))+
+    '<p>'+t(`切换取峰门会改变 ${r.changedTrain} 个拟合峰、${r.changedHeld} 个留出峰。名义模型在拟合组偏差最大的是 T${worst.tx}R${worst.rx}，预测减观测为 ${fmt(worst.residualNs,2)} ns。`,
+      `Changing gates moves ${r.changedTrain} training and ${r.changedHeld} held-out peaks. The largest absolute nominal training error is at T${worst.tx}R${worst.rx}. Prediction minus observation is ${fmt(worst.residualNs,2)} ns.`)+'</p>')+
+    two(graph(t('拟合到时残差 / ns','Training residual / ns'),'train'),graph(t('留出到时残差 / ns','Held-out residual / ns'),'held'))+
+    hint((hit?t('联合拟合的声速已触及搜索边界。','The fitted speed is at a search limit. '):'')+
+      t('两图各用独立纵轴，按发射、接收编号递增排列。窄门使用名义几何先验。单个已知深度只能检查同一记录内的到时预测，无法独立确定材料声速或验证新工件的定位精度。',
+        'Each graph has its own vertical scale. Pairs are sorted by transmitter then receiver. The narrow gate uses nominal geometry. One known depth tests timing within this record only. It cannot establish material velocity or accuracy on new specimens.'),hit)
+}
 
 export function benchmark(state,ui){
   const {t,control,choice,metrics,card,table,hint,two,image,plot,button,field}=ui
@@ -21,7 +52,8 @@ export function benchmark(state,ui){
         card(t('七种重建条件','Seven reconstructions'),table([t('方法','Method'),'x / mm','z / mm'],results.map((q,i)=>[names[i],fmt(q.refined.x,3),fmt(q.refined.z,3)]))+
         '<p>'+t('钢件接触检测，18 × 18 通道，频率 5 MHz，采样率 100 MHz，名义声速 5.85 mm/μs。','Contact inspection · 18 × 18 pairs · 5 MHz · 100 MS/s · nominal speed 5.85 mm/μs.')+'</p>'))+
       hint(t('标注是孔的名义深度，峰位与孔中心可以不同。本例无法给出仪器精度。原始数据与作者说明见','Depth refers to the nominal hole position. Echo peaks can differ from the center. This is not an accuracy bound. Data and notes by')+
-        ' <a target="_blank" rel="noopener noreferrer" href="https://github.com/ultrasunix/total-focusing-method-2d-python-example/tree/a025fa204eba3687c14a6ee8352a1959435882f3">Xiaoyu Sun · University of Bristol</a>。')
+        ' <a target="_blank" rel="noopener noreferrer" href="https://github.com/ultrasunix/total-focusing-method-2d-python-example/tree/a025fa204eba3687c14a6ee8352a1959435882f3">Xiaoyu Sun · University of Bristol</a>.')+
+      steelPanel(o,ui)
   }
   if(view==='wave'){
     const {timeline,trace,arrival,config,dtUs}=WAVE_DEMO

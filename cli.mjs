@@ -14,8 +14,10 @@ import { DEFAULT_WAVE_CASE,solveWave,estimateArrival,fermatArrival } from './src
 import { trial,specimen,laws } from './validation/study.mjs'
 import { scene,score,decide } from './validation/blind-case.mjs'
 import { blind } from './src/evidence.mjs'
+import { steelCheck } from './src/steel-check.mjs'
 const help=`EchoLoom 1.0 · mm, μs, MHz · zero-based channels
   node cli.mjs list
+  node cli.mjs steel-check [outer|center|even|odd] [broad|tracked]
   node cli.mjs report SOURCE
   node cli.mjs scan SOURCE NEW.csv [fermat|straight|paraxial|weighted|diagonal|cubic]
   node cli.mjs capture PROJECT NEW.eloom
@@ -60,6 +62,10 @@ function arg(s){
 export function run(argv){
   const [cmd,name,u,v,w]=argv
   if(!cmd || cmd==='--help')return help
+  if(cmd==='steel-check'){
+    requireValue(argv.length<=3,'Expected split and gate only')
+    return steelCheck(name,u)
+  }
   const sizes={list:0,report:1,scan:2,capture:2,rf:2,import:3,trace:3,pixel:3,rays:3,align:4,speed:3,jitter:3,
     fixed:3,calibrate:4,detect:3,sparse:2,rank:1,music:3,wave:0,trial:1,volume:3,replay:2}
   requireValue(Object.hasOwn(sizes,cmd) && (argv.length===sizes[cmd]+1 || (['scan','volume','replay'].includes(cmd)&&argv.length===sizes[cmd]+2)),'Check command and argument count with --help')

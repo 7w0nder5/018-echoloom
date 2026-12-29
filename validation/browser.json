@@ -1,9 +1,9 @@
 {
-  "utc": "2026-12-28T22:46:31+00:00",
+  "utc": "2026-12-29T12:30:28+00:00",
   "playwright": "1.66.1",
   "inputs": {
-    "docs/index.html": "ae0bf59df838f8184a5907d5d763dddc0d6140c76b7df97a8695bd3921643638",
-    "validation/browser.py": "179013518051ac670d73accf17dec39263c75b22f62aa84dcb42c9473b216ed7"
+    "docs/index.html": "c1f0a60be68d9b7b2fae26e586de5135b291c972ef82cceeffdeab0069103134",
+    "validation/browser.py": "8e1b3faff5fb506ebe6a9505343de06e9c474d745dcd9c7bf0b24c5ca3b4f053"
   },
   "sweeps": [
     {
@@ -196,20 +196,20 @@
     "drift": "49416934a3a20bbeedfe1bd82ea3cb4de8364a8461e029dd152df6d1ec15512f",
     "twin": "439dae5d56ff9a8232b355feb23a0fb98b18c5443f335bb49f504ecfd4868e63",
     "digital": "466a74a4cb5366962ad69ab312ea46ac4f27fec5d98ecaade2befe9c17b57db4",
-    "steel": "05431efe37c2a6f8b7daf125d20f82c79205f5690b38e469127521889df251fa",
+    "steel": "bec0bb8b4ec9b8686bd677e2abd1ec7d2b539f56789b67a87e1c005a55a6fb81",
     "volume": "5fdf1543bbaa3b97dac4aa72e6f7e4b49f231b226c39db5d59f48296260dfd64",
     "migration": "256841fef1faf1400980792e97842ad6b6c975263cdb8bedc021b4a4f883b32f",
     "inversion": "10ba20654c55745f2217cd03d4885b7ef925db9e9b7d526b0ca3086db618a1b6",
     "holdout": "872ae234b9ca3c6a5a5c0309c549b71e71abb090a96bb8f10af787208d2f8413",
-    "endurance": "c877b86fb98d8a1bd76ea04fa0785a7d95433cf8429f26f93491031efb428ae2",
-    "mobile": "39695868fd6f157bfbddaaf5893fdd0d21b0323490cf565fcb78076a714dade3"
+    "endurance": "bd19ac7ec14fb2b504a878e28d25cbc9d70e7d83642efc7db8e08c73e8335778",
+    "mobile": "a142cab178d19bd2dcf42af48990efd6839978c4a1529a6b6fbc799aa7ac94d2"
   },
   "downloads": {
     "json": 467,
     "iq": 3248327,
     "csv": 5557907,
     "grid": 453412,
-    "report": 955353,
+    "report": 955406,
     "png": 246911
   },
   "edge": "159.0.4402.78",
@@ -246,6 +246,7 @@
     "sizing",
     "steel"
   ],
-  "endUtc": "2026-12-28T22:48:09+00:00",
-  "elapsed": 98.71899999999732
+  "steelHoldout": true,
+  "endUtc": "2026-12-29T12:31:50+00:00",
+  "elapsed": 81.375
 }

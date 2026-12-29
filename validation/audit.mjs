@@ -85,6 +85,7 @@ assert.ok(html.includes("'sha256-"+createHash('sha256').update(script).digest('b
 assert.ok(!html.includes('<script src='))
 if(!preview){
   const edge=json('browser')
+  assert.equal(edge.steelHoldout,true)
   sources(edge.inputs)
   assert.equal(edge.sweeps.length,4)
   for(const item of edge.sweeps)assert.deepEqual(item.views,views.map(v=>v[0]))

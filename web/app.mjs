@@ -11,6 +11,7 @@ import { fmt } from './plots.mjs'
 import { resetVolume,currentVolume,cloudFile } from './volume.mjs'
 import { scene } from '../validation/blind-case.mjs'
 import { blind,soak } from '../src/evidence.mjs'
+import { steelCheck } from '../src/steel-check.mjs'
 
 const $=s=>document.querySelector(s)
 const header=$('header'),main=$('main'),nav=$('nav'),aside=$('aside'),dialog=$('dialog')
@@ -53,7 +54,7 @@ function setFrame(frame,reset=false){
       firings:Math.ceil(p.n/3),bits:19,scale:16384,frameIndex:1}
     state.cursor={x:q?.x??0,z:q?.z??(p.top+p.bottom)/2}
   }
-  if(reset)Object.assign(state.o,{mesh:1,blindSeed:blind?.witnesses['2-4-1']??1500000000,level:0.12,raySeed:soak?.worst??30000000,quantile:0.99})
+  if(reset)Object.assign(state.o,{steelSplit:'outer',steelGate:'broad',mesh:1,blindSeed:blind?.witnesses['2-4-1']??1500000000,level:0.12,raySeed:soak?.worst??30000000,quantile:0.99})
   resetVolume(state,reset)
   const o=state.o
   o.tx=Math.min(p.n-1,o.tx);o.rx=Math.min(p.n-1,o.rx)
@@ -189,7 +190,10 @@ function exportFile(kind){
   if(kind==='grid')download('tfm.csv',exportImage(scan(frame,{},grid(frame.p,128*o.density+1,112*o.density+1)).das),'text/csv')
   if(kind==='packets')download('packets.json',JSON.stringify(hardwarePixel(frame,cursor.x,cursor.z,o.scale,o.bits)))
   if(kind==='report'){
-    download('EchoLoom-'+state.view+'.json',JSON.stringify({project:frame.p,origin:frame.origin,view:state.view,controls:o,cursor,
+    const metadata=state.view==='steel'
+      ?{project:preset('steel'),origin:'published-steel',steelCheck:steelCheck(o.steelSplit,o.steelGate)}
+      :{project:frame.p,origin:frame.origin}
+    download('EchoLoom-'+state.view+'.json',JSON.stringify({...metadata,view:state.view,controls:o,cursor,
       metrics:[...main.querySelectorAll('.metrics>div')].map(el=>el.innerText),tables:[...main.querySelectorAll('table')].map(el=>el.innerText),
       plots:state.plots.map(({data})=>data)},(k,v)=>ArrayBuffer.isView(v)?Array.from(v):v,2))
   }

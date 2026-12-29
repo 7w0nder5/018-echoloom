@@ -158,6 +158,22 @@ with sync_playwright() as pw:
     pg.locator('#error').wait_for(state='visible')
     pg.locator('#error').click()
     assert nav()=='steel'
+    assert '207.71' in pg.locator('main').inner_text()
+    pg.locator('[data-opt="steelGate"]').select_option('tracked')
+    assert '89.82' in pg.locator('main').inner_text()
+    pg.locator('[data-opt="steelSplit"]').select_option('center')
+    assert '63.5' in pg.locator('main').inner_text()
+    click('export')
+    with pg.expect_download() as result:
+        click('save-report')
+    path=target/'steel-holdout.json'
+    result.value.save_as(path)
+    saved=json.loads(path.read_text(encoding='utf8'))
+    assert saved['origin']=='published-steel'
+    study=saved['steelCheck']
+    assert study['gate']=='tracked' and study['split']=='center'
+    assert abs(study['rows'][-1]['held']['rmsNs']-63.497)<.001
+    report['steelHoldout']=True
     pg.locator('nav [data-view="migration"]').last.click()
     shot('migration')
     pg.locator('nav [data-view="inverse"]').last.click()

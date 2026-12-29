@@ -44,7 +44,7 @@ export const sections=[
  ['cloud','三维点云','3D cloud','旋转体数据，调整阈值并导出带连通域编号的 PLY 点云。','Rotate the volume, threshold the echoes and export labeled PLY data.']
 ]],
 ['proof','验证与实测','Evidence',[
- ['steel','钢件实测','Steel benchmark','公开的 18 阵元钢件实测数据。这里展示固定复算结果，不随工程参数改变。','Fixed replay of a public 18-element steel dataset, independent of project edits.'],
+ ['steel','钢件实测','Steel benchmark','对照公开钢件的七种重建结果，再按收发阵元拆分拟合和验证。独立于当前工程。','Compare seven reconstructions and hold out entire transducers on the public steel record. Independent of project edits.'],
  ['wave','波动方程','Wave solver','检查独立二维声学有限差分试验的波场与到时。','Inspect an independent 2D acoustic finite-difference benchmark.'],
  ['migration','逆时偏移','Reverse-time migration','用同一组差分波形对比两种成像方法。白圈标记圆形夹杂中心，两图各自归一化。','Compare images from the same baseline-subtracted data. A circle marks the inclusion center. Each image is normalized independently.'],
  ['inverse','夹杂反演','Waveform fitting','按拟合通道的全波形误差排序，另用独立发射位置检查结果。','Rank models by waveform misfit. Evaluate the selected model on a separate transmitter.'],

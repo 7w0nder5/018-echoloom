@@ -9,6 +9,16 @@ Node.js 22 或更高版本。无需安装 npm 依赖。从仓库根目录或解�
 - 所有位置单位为 mm，时间为 μs，频率为 MHz，阵元编号从 0 开始。
 - CSV 和二进制布局见[格式说明](formats.md)。
 
+## 钢件阵元留出
+
+```sh
+node cli.mjs steel-check
+node cli.mjs steel-check outer tracked
+node cli.mjs steel-check center broad
+```
+
+命令直接读取[派生到时](../src/steel-peaks.mjs)，不需要下载原始文件。第一个选项指定训练阵元，接受 `outer`、`center`、`even`、`odd`。第二个接受 `broad` 或 `tracked`。默认使用 `outer broad`。输出给出阵元编号、训练和验证对数、弃用对数及各模型参数。每行的 `train.residualNs` 和 `held.residualNs` 按本组发射阵元优先、接收阵元次之排序，单位 ns。切换窗口的影响见[钢件复算说明](formats.md)。
+
 ## 从工程到波形
 
 ```sh

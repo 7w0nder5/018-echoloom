@@ -24,6 +24,10 @@ Run `node cli.mjs pixel refraction -9 11` to inspect the response at a fixed poi
 
 ## Explore
 
+**[Does a better arrival-time fit transfer to other elements?](https://7w0nder5.github.io/018-echoloom/?lang=en#steel)** On the public 18-element steel record, fit 64 outer-to-outer pairs. Hold back the 100 inner-to-inner pairs and exclude both directions of every mixed pair. With depth fixed at 25 mm and the 7.5–10.5 μs gate, fitting lateral position, speed and delay lowers training RMS from 284.18 to 259.84 ns. Held-out RMS rises from 57.23 to 207.71 ns. Switching to ±0.35 μs around nominal travel time moves three training peaks and drives the speed from the lower search limit to the upper limit. These are timing errors within one record. The depth was supplied, and no new specimen was tested.
+
+Run `node cli.mjs steel-check outer broad` and `node cli.mjs steel-check outer tracked`. The [test](tests/steel-check.test.mjs) perturbs evaluation data and verifies unchanged fits. To reproduce from raw data follow the [steel CSV conversion](docs/formats.md), run `node validation/steel-peaks.mjs steel.csv`, then pass the original MAT file to [the independent SciPy check](validation/steel-check.py).
+
 - [Probe alignment](https://7w0nder5.github.io/018-echoloom/?lang=en#drift) estimates element delays from an isolated target. Check the arrival-time residual before interpreting the refocused image.
 - [Sparse firing](https://7w0nder5.github.io/018-echoloom/?lang=en#budget) compares equally spaced firing indices with a local exchange search. Inspect the aperture pattern and reconstructed sidelobes.
 - [MUSIC](https://7w0nder5.github.io/018-echoloom/?lang=en#twin) uses the left singular vectors of the complex response at one frequency. Vary the assumed signal rank. Pseudospectrum heights have a different meaning from echo amplitude.
