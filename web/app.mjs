@@ -10,7 +10,8 @@ import { kit } from './widgets.mjs'
 import { fmt } from './plots.mjs'
 import { resetVolume,currentVolume,cloudFile } from './volume.mjs'
 import { scene } from '../validation/blind-case.mjs'
-import { blind,soak } from '../src/evidence.mjs'
+import { depthReview } from './interior.mjs'
+import { blind,soak,interior } from '../src/evidence.mjs'
 import { steelCheck } from '../src/steel-check.mjs'
 import { immersionResults } from '../src/immersion-results.mjs'
 import { wallResults } from '../src/wall-results.mjs'
@@ -56,7 +57,7 @@ function setFrame(frame,reset=false){
       firings:Math.ceil(p.n/3),bits:19,scale:16384,frameIndex:1}
     state.cursor={x:q?.x??0,z:q?.z??(p.top+p.bottom)/2}
   }
-  if(reset)Object.assign(state.o,{steelSplit:'outer',steelGate:'broad',mesh:1,blindSeed:blind?.witnesses['2-4-1']??1500000000,level:0.12,raySeed:soak?.worst??30000000,quantile:0.99})
+  if(reset)Object.assign(state.o,{steelSplit:'outer',steelGate:'broad',interiorIndex:3,dropDb:12,toleranceMm:2,mesh:1,blindSeed:blind?.witnesses['2-4-1']??1500000000,level:0.12,raySeed:soak?.worst??30000000,quantile:0.99})
   resetVolume(state,reset)
   const o=state.o
   o.tx=Math.min(p.n-1,o.tx);o.rx=Math.min(p.n-1,o.rx)
@@ -194,7 +195,7 @@ function exportFile(kind){
   if(kind==='report'){
     const metadata=state.view==='steel'
       ?{project:preset('steel'),origin:'published-steel',steelCheck:steelCheck(o.steelSplit,o.steelGate),
-        immersionResults,wallResults}
+        immersionResults,wallResults,interior,depthReview:depthReview(o)}
       :{project:frame.p,origin:frame.origin}
     download('EchoLoom-'+state.view+'.json',JSON.stringify({...metadata,view:state.view,controls:o,cursor,
       metrics:[...main.querySelectorAll('.metrics>div')].map(el=>el.innerText),tables:[...main.querySelectorAll('table')].map(el=>el.innerText),

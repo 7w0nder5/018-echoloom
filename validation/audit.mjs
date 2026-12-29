@@ -3,7 +3,7 @@ import { readFileSync,existsSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { cases,preset,writeProject } from '../src/project.mjs'
 import { views } from '../web/views.mjs'
-import { soak,blind,inverse,curves,poseTransfer } from '../src/evidence.mjs'
+import { soak,blind,inverse,curves,poseTransfer,interior } from '../src/evidence.mjs'
 import { steelRecord } from '../src/steel.mjs'
 import { immersionResults } from '../src/immersion-results.mjs'
 import { wallResults } from '../src/wall-results.mjs'
@@ -91,6 +91,9 @@ if(!preview){
   sources(wallResults.sources)
   assert.deepEqual(poseTransfer,json('pose-transfer'))
   sources(poseTransfer.sources)
+  assert.deepEqual(interior,json('interior'))
+  sources(interior.sources)
+  assert.equal(edge.interiorReplay,true)
   assert.equal(edge.immersionReplay,true)
   assert.equal(edge.steelHoldout,true)
   sources(edge.inputs)

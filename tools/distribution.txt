@@ -10,6 +10,7 @@ docs/hardware.md
 docs/holdout.png
 docs/immersion.md
 docs/index.html
+docs/interior.md
 docs/inversion.png
 docs/manual.md
 docs/methods.md
@@ -66,6 +67,7 @@ src/fixed.mjs
 src/image.mjs
 src/immersion-results.mjs
 src/immersion.mjs
+src/interior.mjs
 src/io.mjs
 src/migration.mjs
 src/pipeline.mjs
@@ -84,9 +86,10 @@ tests/analysis.test.mjs
 tests/cli.test.mjs
 tests/fixed.test.mjs
 tests/formats.test.mjs
+tests/immersion.test.mjs
+tests/interior.test.mjs
 tests/physics.test.mjs
 tests/sound-speed.test.mjs
-tests/immersion.test.mjs
 tests/steel-check.test.mjs
 tests/volume.test.mjs
 tests/wave.test.mjs
@@ -119,6 +122,10 @@ validation/hardware/vectors.mjs
 validation/hardware/verify.py
 validation/immersion.mjs
 validation/immersion.py
+validation/interior-files.json
+validation/interior.json
+validation/interior.mjs
+validation/interior.py
 validation/inverse/config.json
 validation/inverse/grid.csv
 validation/inverse/result.json
@@ -151,6 +158,7 @@ web/benchmarks.mjs
 web/experiment.mjs
 web/finder.mjs
 web/index.html
+web/interior.mjs
 web/plots.mjs
 web/style.css
 web/views.mjs

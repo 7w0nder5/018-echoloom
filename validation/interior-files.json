@@ -1,0 +1,97 @@
+[
+  {
+    "sample": "A",
+    "name": "dataset_y-200.mfmc",
+    "extent": 92288494,
+    "y": -2.5,
+    "ranges": [
+      [
+        0,
+        92288494,
+        "afcd630ef63f3b70dd7826040ba52969df080edfd88afcdebc09de5df0b3b214"
+      ]
+    ]
+  },
+  {
+    "sample": "A",
+    "name": "dataset_y1720.mfmc",
+    "extent": 92675433,
+    "y": 21.5,
+    "ranges": [
+      [
+        0,
+        92675433,
+        "d8b32c694b09b2587093de55982691bdc8c65f0b96b978f7ceaba178f9ded3ed"
+      ]
+    ]
+  },
+  {
+    "sample": "B",
+    "name": "dataset_y-4560.mfmc",
+    "extent": 1064476107,
+    "y": -57.0,
+    "ranges": [
+      [
+        0,
+        696032,
+        "cebd0208f04665d2c5373b36ef41c2e1090fce3faa56a484692ddc01f9ba6cc3"
+      ],
+      [
+        34885864,
+        155976,
+        "3ec916c890f5552edd3f08a65b1552835d9d43a5303a18ff56a8db6bb1b8ca90"
+      ],
+      [
+        535479126,
+        107030770,
+        "dc1280f2e09200280ff7538ad4b44361f24e46cd1311487e53dd50c1f65427f4"
+      ]
+    ]
+  },
+  {
+    "sample": "B",
+    "name": "dataset_y-10680.mfmc",
+    "extent": 1021589926,
+    "y": -133.5,
+    "ranges": [
+      [
+        0,
+        696032,
+        "ebf27bd91bbf365fc261840995eb7dd977a4bba7bcd442fe08c2c102ebefbcb9"
+      ],
+      [
+        34028758,
+        155976,
+        "a98fbba8028f4f6e2905cf0251b2d035fae374b197d8cbc28963e763dd9c1917"
+      ],
+      [
+        514622389,
+        103480941,
+        "dd10a579fade2048579c9b12f2495bb98468456de7709e1ecae3c7a0a25af9c1"
+      ]
+    ]
+  },
+  {
+    "sample": "B",
+    "name": "dataset_y-16080.mfmc",
+    "extent": 1002617412,
+    "y": -201.0,
+    "ranges": [
+      [
+        0,
+        696032,
+        "cfcfd191012b134eece2b065bc2dd978118605faa479892311ddf2d45452efec"
+      ],
+      [
+        34268041,
+        155976,
+        "da65c2d017562bbdb57f92cce487b7da8366432f6c13d7825e5265c2b65a0e57"
+      ],
+      [
+        504853809,
+        99701158,
+        "b2afe8364f1998fe7a7ac3dd7b5bb20a0463506be1cad731d1e70d28b0d141d7"
+      ]
+    ]
+  }
+]

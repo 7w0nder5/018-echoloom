@@ -161,6 +161,17 @@ with sync_playwright() as pw:
     assert '207.71' in pg.locator('main').inner_text()
     for metric in ['15.76','21.51','57.34','19.86','843.34','440.65']:
         assert metric in pg.locator('main').inner_text()
+    for metric in ['23.75','19.75','19.25','12.82','21.68','3 / 1 / 5']:
+        assert metric in pg.locator('main').inner_text(),metric
+    pg.locator('[data-opt="dropDb"]').select_option('18')
+    for metric in ['2 / 0 / 3','4 / 0 / 15']:
+        assert metric in pg.locator('main').inner_text(),metric
+    pg.locator('[data-opt="interiorIndex"]').select_option('0')
+    assert '45.50, 5.00' in pg.locator('main').inner_text()
+    pg.locator('[data-opt="toleranceMm"]').select_option('0.5')
+    assert '4 / 0 / 15' not in pg.locator('main').inner_text()
+    pg.locator('[data-opt="toleranceMm"]').select_option('2')
+    pg.locator('[data-opt="interiorIndex"]').select_option('3')
     pg.locator('[data-opt="steelGate"]').select_option('tracked')
     assert '89.82' in pg.locator('main').inner_text()
     pg.locator('[data-opt="steelSplit"]').select_option('center')
@@ -175,6 +186,10 @@ with sync_playwright() as pw:
     assert len(saved['immersionResults']['records'])==2
     assert [r['test'] for r in saved['wallResults']['records']]==[528,528,2080,2080]
     report['immersionReplay']=True
+    assert len(saved['interior']['records'])==5
+    score=saved['depthReview'][1]['fermat']
+    assert (score['matched'],score['missing'],score['extra'])==(2,0,3)
+    report['interiorReplay']=True
     study=saved['steelCheck']
     assert study['gate']=='tracked' and study['split']=='center'
     assert abs(study['rows'][-1]['held']['rmsNs']-63.497)<.001

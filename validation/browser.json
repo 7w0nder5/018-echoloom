@@ -1,9 +1,9 @@
 {
-  "utc": "2026-12-29T13:33:40+00:00",
+  "utc": "2026-12-29T14:05:48+00:00",
   "playwright": "1.66.1",
   "inputs": {
-    "docs/index.html": "568665b0672592e9e12285772084efe90a841c423d17fc466dd3fbb396d7a5a8",
-    "validation/browser.py": "b66eca541f022875eabefc7e3a1081e55a5704c5611c8306a1269659b2127b4b"
+    "docs/index.html": "17b27f0a2efc72287aec59d352ac72311a7edf0d4f13f599abd04b0a07288327",
+    "validation/browser.py": "d2d1a5f4b72a8b3e00fd3ef43c9ad9e1f6a22f2f323ed3102985ba39512cca33"
   },
   "sweeps": [
     {
@@ -196,20 +196,20 @@
     "drift": "49416934a3a20bbeedfe1bd82ea3cb4de8364a8461e029dd152df6d1ec15512f",
     "twin": "439dae5d56ff9a8232b355feb23a0fb98b18c5443f335bb49f504ecfd4868e63",
     "digital": "466a74a4cb5366962ad69ab312ea46ac4f27fec5d98ecaade2befe9c17b57db4",
-    "steel": "e2de1aeb97bd1cf450294694fbe26da0e7f9f15633fdaa2757bfdd8544070c84",
+    "steel": "97d5a20ad61aa0ed0311d019d684890c939071719165bcb8ea75557050bdf9d5",
     "volume": "5fdf1543bbaa3b97dac4aa72e6f7e4b49f231b226c39db5d59f48296260dfd64",
     "migration": "256841fef1faf1400980792e97842ad6b6c975263cdb8bedc021b4a4f883b32f",
     "inversion": "10ba20654c55745f2217cd03d4885b7ef925db9e9b7d526b0ca3086db618a1b6",
     "holdout": "872ae234b9ca3c6a5a5c0309c549b71e71abb090a96bb8f10af787208d2f8413",
     "endurance": "c877b86fb98d8a1bd76ea04fa0785a7d95433cf8429f26f93491031efb428ae2",
-    "mobile": "a142cab178d19bd2dcf42af48990efd6839978c4a1529a6b6fbc799aa7ac94d2"
+    "mobile": "39695868fd6f157bfbddaaf5893fdd0d21b0323490cf565fcb78076a714dade3"
   },
   "downloads": {
     "json": 467,
     "iq": 3248327,
     "csv": 5557907,
     "grid": 453412,
-    "report": 955406,
+    "report": 955470,
     "png": 246911
   },
   "edge": "159.0.4402.78",
@@ -247,7 +247,8 @@
     "steel"
   ],
   "immersionReplay": true,
+  "interiorReplay": true,
   "steelHoldout": true,
-  "endUtc": "2026-12-29T13:34:59+00:00",
-  "elapsed": 78.57799999999406
+  "endUtc": "2026-12-29T14:07:35+00:00",
+  "elapsed": 107.78100000000268
 }

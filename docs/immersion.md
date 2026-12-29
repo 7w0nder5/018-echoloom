@@ -26,7 +26,7 @@
 | A → B | 843.34 | 437.01 | 19.86 |
 | B → A | 843.05 | 440.65 | 57.34 |
 
-即使阵元间距一致，公共平移也无法修正随阵元编号变化的误差。换件时可以先用前壁估计姿态，再用另一组通道检查剩余误差。模型仅描述局部平面，遇到曲面、多次反射或饱和应检查错峰。RMS 可以小于一个采样间隔，不能把它解释成仪器时间分辨率。两帧结果没有覆盖整个工件。此实验没有评价 A、B 的内部缺陷。
+即使阵元间距一致，公共平移也无法修正随阵元编号变化的误差。换件时可以先用前壁估计姿态，再用另一组通道检查剩余误差。模型仅描述局部平面，遇到曲面、多次反射或饱和应检查错峰。RMS 可以小于一个采样间隔，不能把它解释成仪器时间分辨率。两帧结果没有覆盖整个工件。前壁实验只比较到时。在[内部成像实验](interior.md)中，A 提供对照，B 使用同一位置的低增益帧确定姿态、高增益帧重建焊缝。
 
 [镜像预测](../src/wall.mjs) · [四条记录](../src/wall-results.mjs) · [双向迁移](../validation/pose-transfer.json)
 
@@ -79,4 +79,4 @@ python -B validation/wall.py DATA_DIRECTORY
 python -B validation/pose-transfer.py DATA_DIRECTORY
 ```
 
-[Immersion](../validation/immersion.py) checks all six peak amplitudes in double precision using horizontal slowness bisection for refraction and a fully expanded reciprocal matrix. The maximum difference was below 9 × 10⁻¹² in amplitude. This checks individual pixels, not the entire search. [Wall timing](../validation/wall.py) compares Node with an independent time-domain fit. [Pose transfer](../validation/pose-transfer.py) tests A → B and B → A with a frozen pose, an intercept update and a two-parameter local fit. Only the first case transfers the entire installation geometry unchanged. The measurements test front-wall timing. Internal imaging is evaluated separately on the 2019 aluminium records.
+[Immersion](../validation/immersion.py) checks all six peak amplitudes in double precision using horizontal slowness bisection for refraction and a fully expanded reciprocal matrix. The maximum difference was below 9 × 10⁻¹² in amplitude. This checks individual pixels, not the entire search. [Wall timing](../validation/wall.py) compares Node with an independent time-domain fit. [Pose transfer](../validation/pose-transfer.py) tests A → B and B → A with a frozen pose, an intercept update and a two-parameter local fit. Only the first case transfers the entire installation geometry unchanged. The measurements test front-wall timing. For internal imaging see the aluminium results above and the [stainless and ferritic steel experiment](interior.md).

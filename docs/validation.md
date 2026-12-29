@@ -1,6 +1,6 @@
 # 验证与复现
 
-[返回项目](../README.md) · [算法](methods.md) · [实测来源与转换](formats.md) · [硬件验证](hardware.md)
+[返回项目](../README.md) · [算法](methods.md) · [实测来源与转换](formats.md) · [两试样五截面复算](interior.md) · [硬件验证](hardware.md)
 
 正式结果见[计算记录汇总](results.md)。下列命令均在仓库根目录运行。命令行使用 Node.js 22 或更新版本。重算单独放在新的输出目录，避免改写发行证据。
 
@@ -8,6 +8,7 @@
 
 ```sh
 node --test
+node --test tests/interior.test.mjs
 node validation/audit.mjs
 node cli.mjs trial 30000000
 node cli.mjs report refraction

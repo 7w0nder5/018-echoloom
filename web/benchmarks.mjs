@@ -1,3 +1,4 @@
+import { interiorPanel } from './interior.mjs'
 import { steelRecord } from '../src/steel.mjs'
 import { steelCheck } from '../src/steel-check.mjs'
 import { immersionResults } from '../src/immersion-results.mjs'
@@ -82,7 +83,7 @@ export function benchmark(state,ui){
         '<p>'+t('钢件接触检测，18 × 18 通道，频率 5 MHz，采样率 100 MHz，名义声速 5.85 mm/μs。','Contact inspection · 18 × 18 pairs · 5 MHz · 100 MS/s · nominal speed 5.85 mm/μs.')+'</p>'))+
       hint(t('标注是孔的名义深度，峰位与孔中心可以不同。本例无法给出仪器精度。原始数据与作者说明见','Depth refers to the nominal hole position. Echo peaks can differ from the center. This is not an accuracy bound. Data and notes by')+
         ' <a target="_blank" rel="noopener noreferrer" href="https://github.com/ultrasunix/total-focusing-method-2d-python-example/tree/a025fa204eba3687c14a6ee8352a1959435882f3">Xiaoyu Sun · University of Bristol</a>.')+
-      steelPanel(o,ui)+immersionPanel(ui)
+      interiorPanel(o,ui)+steelPanel(o,ui)+immersionPanel(ui)
   }
   if(view==='wave'){
     const {timeline,trace,arrival,config,dtUs}=WAVE_DEMO

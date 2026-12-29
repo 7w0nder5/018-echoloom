@@ -24,6 +24,10 @@ Run `node cli.mjs pixel refraction -9 11` to inspect the response at a fixed poi
 
 ## Explore
 
+**[Why does the lower slag line disappear?](https://7w0nder5.github.io/018-echoloom/?lang=en#steel)** Find section b of weld B and keep the tolerance at ±2 mm. The 30.00 mm peak is 12.82 dB below the 19.75 mm peak. Lowering the cutoff from −12 to −18 dB retains the second response alongside three unassigned peaks in that section.
+
+Across three sections in one ferritic weld, the count changes from **3 matched design depths, 1 missed and 5 extra peaks** to **4 matched, 0 missed and 15 extra peaks**. A depth match alone cannot confirm a defect. Aluminium D has separate 2D centre distances. Stainless A provides a control for the peak amplitude comparison. [Measured data, terms and replay](docs/interior.md) · [Peak and scoring tests](tests/interior.test.mjs)
+
 **[Which parameters transfer between specimens?](https://7w0nder5.github.io/018-echoloom/?lang=en#steel)** Scroll down to the immersion results. Reusing Sample A's probe geometry on B gives **843.34 ns** front-wall RMS on 2,080 held-out pairs. Adjusting only the intercept gives 437.01 ns. Re-estimating stand-off and tilt on B's even elements gives **19.86 ns**. Reversing the test gives 843.05 and 57.34 ns. Water speed, peak picking and the mirror model stay fixed. Only odd elements enter the score.
 
 For two aluminium records, we also reconstructed 43,681 pixels from each 64-element half matrix. Refracted longitudinal peaks were **0.50 and 1.77 mm** from the nominal hole and notch centres, compared with 15.76 and 14.33 mm for straight rays. The shear view missed the notch by 21.51 mm. The two recordings count as a single group. [Data, licence and replay commands](docs/immersion.md) · [Regression tests](tests/immersion.test.mjs)
