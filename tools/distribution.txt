@@ -8,6 +8,7 @@ docs/endurance.png
 docs/formats.md
 docs/hardware.md
 docs/holdout.png
+docs/immersion.md
 docs/index.html
 docs/inversion.png
 docs/manual.md
@@ -63,6 +64,8 @@ src/diagnostics.mjs
 src/evidence.mjs
 src/fixed.mjs
 src/image.mjs
+src/immersion-results.mjs
+src/immersion.mjs
 src/io.mjs
 src/migration.mjs
 src/pipeline.mjs
@@ -74,6 +77,8 @@ src/steel-peaks.mjs
 src/steel.mjs
 src/subspace.mjs
 src/volume.mjs
+src/wall-results.mjs
+src/wall.mjs
 src/wave.mjs
 tests/analysis.test.mjs
 tests/cli.test.mjs
@@ -81,6 +86,7 @@ tests/fixed.test.mjs
 tests/formats.test.mjs
 tests/physics.test.mjs
 tests/sound-speed.test.mjs
+tests/immersion.test.mjs
 tests/steel-check.test.mjs
 tests/volume.test.mjs
 tests/wave.test.mjs
@@ -111,6 +117,8 @@ validation/domain.hpp
 validation/hardware/summary.json
 validation/hardware/vectors.mjs
 validation/hardware/verify.py
+validation/immersion.mjs
+validation/immersion.py
 validation/inverse/config.json
 validation/inverse/grid.csv
 validation/inverse/result.json
@@ -120,6 +128,8 @@ validation/invert.cpp
 validation/migrate.mjs
 validation/migration.cpp
 validation/operating.mjs
+validation/pose-transfer.json
+validation/pose-transfer.py
 validation/progress.mjs
 validation/reference.json
 validation/reference.mjs
@@ -130,6 +140,8 @@ validation/steel-peaks.mjs
 validation/steel.mjs
 validation/steel.py
 validation/study.mjs
+validation/wall.mjs
+validation/wall.py
 validation/wave/check.mjs
 validation/wave/demo.json
 validation/wave/generate-demo.mjs

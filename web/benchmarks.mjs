@@ -1,7 +1,9 @@
 import { steelRecord } from '../src/steel.mjs'
 import { steelCheck } from '../src/steel-check.mjs'
+import { immersionResults } from '../src/immersion-results.mjs'
+import { wallResults } from '../src/wall-results.mjs'
 import { WAVE_DEMO } from '../src/wave.mjs'
-import { blind,soak,inverse,curves } from '../src/evidence.mjs'
+import { blind,soak,inverse,curves,poseTransfer } from '../src/evidence.mjs'
 import { migrationRecord } from '../src/migration.mjs'
 import { fmt } from './plots.mjs'
 import { trial,specimen } from '../validation/study.mjs'
@@ -37,6 +39,33 @@ function steelPanel(o,{t,control,choice,card,table,hint,two,plot}){
         'Each graph has its own vertical scale. Pairs are sorted by transmitter then receiver. The narrow gate uses nominal geometry. One known depth tests timing within this record only. It cannot establish material velocity or accuracy on new specimens.'),hit)
 }
 
+function immersionPanel({t,card,table,hint}){
+  const names=[t('侧钻孔','Side hole'),t('刻槽','Notch'),'A','B']
+  const source=(id,label)=>'<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.5523/bris.'+id+'">'+label+'</a>'
+  return card(t('从接触钢件换到水浸铝件','From contact steel to immersed aluminium'),
+    '<p>'+t('64 阵元，2,080 对实采通道。固定材料声速，前壁回波确定探头姿态。每幅图搜索 43,681 个网格点，选出最强峰后才和名义中心 (46, 20) mm 比较。',
+      '64 elements, 2,080 recorded pairs. Material speeds stay fixed. Front-wall echoes set the probe pose. Each search covers 43,681 pixels before comparing the strongest peak to the nominal centre (46, 20) mm.')+'</p>'+
+    table([t('记录','Record'),t('声路','Path'),'x / mm','z / mm',t('距中心 / mm','Offset / mm')],
+      immersionResults.records.flatMap((record,i)=>record.rows.map(r=>[names[i],
+        r.mode+' '+(r.model==='straight'?t('直线','straight'):t('折射','refracted')),
+        fmt(r.x,2),fmt(r.z,2),fmt(r.distance,2)])))+
+    '<p>'+t('L 表示铝中纵波，T 表示横波。刻槽的横波最强峰落在目标外。两条铝件记录归为一组，不能用峰位差推断仪器精度。',
+      'L denotes longitudinal and T shear propagation in aluminium. The strongest shear peak misses the notch. The two aluminium records form one group. Peak offsets do not establish instrument accuracy.')+'</p>')+
+    card(t('新工件的前壁到时','Front-wall arrivals on other specimens'),
+      '<p>'+t('每条记录只用偶数阵元的自发自收回波估计前壁。用未参加拟合的奇数阵元检查到时。对照项忽略横向间距。A、B 为另一项研究的两个实体试样。',
+        'Fit each surface using only even-element pulse echoes. Check arrivals on disjoint odd pairs. The baseline ignores lateral separation. A and B are two specimens from a separate study.')+'</p>'+
+      table([t('记录','Record'),t('拟合','Fit'),t('留出','Test'),t('忽略间距 RMS / ns','Baseline RMS / ns'),t('镜像 RMS / ns','Mirror RMS / ns')],
+        wallResults.records.map((r,i)=>[names[i],r.train,r.test,fmt(r.verticalRmsNs,2),fmt(r.rmsNs,2)]))+
+      '<p>'+t('换工件后，在相同的 2,080 对留出通道上比较三种安装参数。保留原几何时不读取新工件的训练通道。以下均为到时 RMS，单位 ns。',
+        'Change specimens and evaluate three poses on the same 2,080 held-out pairs. The frozen pose uses no training data from the new specimen. All RMS times below are in ns.')+'</p>'+
+      table([t('方向','Direction'),t('原几何','Frozen'),t('仅截距','Intercept only'),t('重估姿态','Local pose')],
+        [poseTransfer.AtoB,poseTransfer.BtoA].map((r,i)=>[i?'B → A':'A → B',fmt(r.frozenNs),fmt(r.interceptOnlyNs),fmt(r.localNs)]))+
+      '<p>University of Bristol · '+source('2plergoban2sh2dhqy1q122e1d','Wilcox et al. 2019')+' · '+
+      source('1c46xjhyp8dz221zsfg622y8r9','Wilcox et al. 2020')+'. Contains information licensed under the <a target="_blank" rel="noopener noreferrer" href="https://www.nationalarchives.gov.uk/doc/non-commercial-government-licence/version/2/">Non-Commercial Government Licence v2.0</a>.</p>')+
+    hint(t('表中为公开记录的离线复算。前壁预测不衡量内部缺陷检出。原始波形未打包，复算方法见 docs/immersion.md。',
+      'Offline replay of public recordings. Front-wall timing does not test internal defect detection. Raw traces are excluded. See docs/immersion.md to reproduce.'))
+}
+
 export function benchmark(state,ui){
   const {t,control,choice,metrics,card,table,hint,two,image,plot,button,field}=ui
   const {view,o}=state
@@ -53,7 +82,7 @@ export function benchmark(state,ui){
         '<p>'+t('钢件接触检测，18 × 18 通道，频率 5 MHz，采样率 100 MHz，名义声速 5.85 mm/μs。','Contact inspection · 18 × 18 pairs · 5 MHz · 100 MS/s · nominal speed 5.85 mm/μs.')+'</p>'))+
       hint(t('标注是孔的名义深度，峰位与孔中心可以不同。本例无法给出仪器精度。原始数据与作者说明见','Depth refers to the nominal hole position. Echo peaks can differ from the center. This is not an accuracy bound. Data and notes by')+
         ' <a target="_blank" rel="noopener noreferrer" href="https://github.com/ultrasunix/total-focusing-method-2d-python-example/tree/a025fa204eba3687c14a6ee8352a1959435882f3">Xiaoyu Sun · University of Bristol</a>.')+
-      steelPanel(o,ui)
+      steelPanel(o,ui)+immersionPanel(ui)
   }
   if(view==='wave'){
     const {timeline,trace,arrival,config,dtUs}=WAVE_DEMO

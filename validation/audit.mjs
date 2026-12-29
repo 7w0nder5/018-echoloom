@@ -3,8 +3,10 @@ import { readFileSync,existsSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { cases,preset,writeProject } from '../src/project.mjs'
 import { views } from '../web/views.mjs'
-import { soak,blind,inverse,curves } from '../src/evidence.mjs'
+import { soak,blind,inverse,curves,poseTransfer } from '../src/evidence.mjs'
 import { steelRecord } from '../src/steel.mjs'
+import { immersionResults } from '../src/immersion-results.mjs'
+import { wallResults } from '../src/wall-results.mjs'
 import { migrationRecord } from '../src/migration.mjs'
 import { WAVE_DEMO,DEFAULT_WAVE_CASE,estimateArrival,solveWave } from '../src/wave.mjs'
 import { read,json,close,sources,endurance,holdout } from './checks.mjs'
@@ -85,6 +87,11 @@ assert.ok(html.includes("'sha256-"+createHash('sha256').update(script).digest('b
 assert.ok(!html.includes('<script src='))
 if(!preview){
   const edge=json('browser')
+  sources(immersionResults.sources)
+  sources(wallResults.sources)
+  assert.deepEqual(poseTransfer,json('pose-transfer'))
+  sources(poseTransfer.sources)
+  assert.equal(edge.immersionReplay,true)
   assert.equal(edge.steelHoldout,true)
   sources(edge.inputs)
   assert.equal(edge.sweeps.length,4)

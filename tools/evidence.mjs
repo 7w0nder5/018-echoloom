@@ -6,5 +6,5 @@ const soak=ready('continuous')?{config:read('continuous/config'),...read('contin
 const blind=ready('blind')?{config:read('blind/config'),thresholds:read('blind/thresholds'),...read('blind/result')}:null
 const inverse=ready('inverse')?inversion():null
 const curves=ready('curves')?read('curves/result').curves:null
-const records={soak,blind,inverse,curves}
+const records={soak,blind,inverse,curves,poseTransfer:read('pose-transfer')}
 writeFileSync('src/evidence.mjs',Object.entries(records).map(([name,data])=>'export const '+name+'='+JSON.stringify(data)+'\n').join(''))

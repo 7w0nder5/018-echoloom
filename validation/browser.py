@@ -159,6 +159,8 @@ with sync_playwright() as pw:
     pg.locator('#error').click()
     assert nav()=='steel'
     assert '207.71' in pg.locator('main').inner_text()
+    for metric in ['15.76','21.51','57.34','19.86','843.34','440.65']:
+        assert metric in pg.locator('main').inner_text()
     pg.locator('[data-opt="steelGate"]').select_option('tracked')
     assert '89.82' in pg.locator('main').inner_text()
     pg.locator('[data-opt="steelSplit"]').select_option('center')
@@ -170,6 +172,9 @@ with sync_playwright() as pw:
     result.value.save_as(path)
     saved=json.loads(path.read_text(encoding='utf8'))
     assert saved['origin']=='published-steel'
+    assert len(saved['immersionResults']['records'])==2
+    assert [r['test'] for r in saved['wallResults']['records']]==[528,528,2080,2080]
+    report['immersionReplay']=True
     study=saved['steelCheck']
     assert study['gate']=='tracked' and study['split']=='center'
     assert abs(study['rows'][-1]['held']['rmsNs']-63.497)<.001

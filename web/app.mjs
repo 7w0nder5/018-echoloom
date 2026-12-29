@@ -12,6 +12,8 @@ import { resetVolume,currentVolume,cloudFile } from './volume.mjs'
 import { scene } from '../validation/blind-case.mjs'
 import { blind,soak } from '../src/evidence.mjs'
 import { steelCheck } from '../src/steel-check.mjs'
+import { immersionResults } from '../src/immersion-results.mjs'
+import { wallResults } from '../src/wall-results.mjs'
 
 const $=s=>document.querySelector(s)
 const header=$('header'),main=$('main'),nav=$('nav'),aside=$('aside'),dialog=$('dialog')
@@ -191,7 +193,8 @@ function exportFile(kind){
   if(kind==='packets')download('packets.json',JSON.stringify(hardwarePixel(frame,cursor.x,cursor.z,o.scale,o.bits)))
   if(kind==='report'){
     const metadata=state.view==='steel'
-      ?{project:preset('steel'),origin:'published-steel',steelCheck:steelCheck(o.steelSplit,o.steelGate)}
+      ?{project:preset('steel'),origin:'published-steel',steelCheck:steelCheck(o.steelSplit,o.steelGate),
+        immersionResults,wallResults}
       :{project:frame.p,origin:frame.origin}
     download('EchoLoom-'+state.view+'.json',JSON.stringify({...metadata,view:state.view,controls:o,cursor,
       metrics:[...main.querySelectorAll('.metrics>div')].map(el=>el.innerText),tables:[...main.querySelectorAll('table')].map(el=>el.innerText),

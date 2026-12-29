@@ -1,0 +1,16 @@
+{
+  "sources": {
+    "validation/pose-transfer.py": "85a30292710a7933d7ff7567b39c047910fb2b2c1deeaa2a2771b8e2558ecd65",
+    "validation/wall.py": "301f289fd3ae28ec419498f0e01eb0ed7e0dc2c79aec416b54ca9b4d07ce1343"
+  },
+  "AtoB": {
+    "frozenNs": 843.3436553383729,
+    "interceptOnlyNs": 437.00674904929497,
+    "localNs": 19.85524962253192
+  },
+  "BtoA": {
+    "frozenNs": 843.0458322219977,
+    "interceptOnlyNs": 440.64821123818984,
+    "localNs": 57.335327898642326
+  }
+}

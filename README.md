@@ -35,7 +35,13 @@ EchoLoom 面向电子科学与技术、阵列信号处理和无损检测教学�
 | 能沿第三个方向检查吗？ | [正交切片](https://7w0nder5.github.io/018-echoloom/#refraction/slice) · [回波点云](https://7w0nder5.github.io/018-echoloom/#refraction/cloud) | 三维机械扫查仿真、深度门、连通域和 PLY 导出 |
 | 把浮点运算搬到硬件会损失多少？ | [定点流水线](https://7w0nder5.github.io/018-echoloom/#digital) · [RTL 验证](docs/hardware.md) | 分数延迟、输入削顶、累加饱和和逐批向量 |
 
-## 一块钢件和一个合成夹杂
+## 现场换工件后，哪些参数需要重测？
+
+[打开实测对照](https://7w0nder5.github.io/018-echoloom/#steel)并滚到下方。用布里斯托大学公开试样 A 的安装参数预测试样 B，2,080 对留出通道的前壁到时 RMS 为 **843.34 ns**。只调截距后为 437.01 ns。用 B 的偶数阵元重新估计高度和倾角后为 **19.86 ns**。反向换件从 843.05 降至 57.34 ns。两次都固定水速、取峰方法和镜像声路，评估只用奇数阵元。这项试验量化了重新估计姿态的影响，不能据此给出内部缺陷检出率。
+
+在水浸铝件上，64 阵元采集了 2,080 道半矩阵回波。固定纵波声速，在 43,681 个网格点中找最强峰。使用折射声路后，侧钻孔和刻槽的峰位距名义中心分别为 **0.50 和 1.77 mm**，直线声路为 15.76 和 14.33 mm。改用横波时，刻槽最强峰偏出 21.51 mm。两条记录按同一组处理。[数据、许可和完整复算步骤](docs/immersion.md) · [算法回归](tests/immersion.test.mjs)
+
+## 接触钢件与合成夹杂
 
 [公开的钢件实验](https://github.com/ultrasunix/total-focusing-method-2d-python-example/tree/a025fa204eba3687c14a6ee8352a1959435882f3)由布里斯托大学 Xiaoyu Sun 提供。18 阵元、324 道实测波形在 0.1 mm 网格重建后的峰值深度为 **24.9 mm**。局部插值为 24.928 mm，距 25 mm 名义孔深约 0.072 mm。这是单份数据上的峰位差，不能据此确定仪器精度。[获取和复算原始数据](docs/formats.md)
 
