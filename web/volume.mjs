@@ -33,7 +33,7 @@ export function volumeView(state,ui){
   const edits=control(...frame.p.points.map((_,i)=>field('P'+(i+1)+' · y','y'+i,-8,8,0.5)))
   const caption='x '+fmt(x,1)+' · y '+fmt(y,1)+' · z '+fmt(z,1)+' mm'
   const plan=image(t('门内最大幅值','Gated maximum'),xy,ref,'XY',{cursor:{x,z:y},axis:['x / mm','y'],pick:'plan',caption})
-  const note=hint(t('独立合成的同阵元机械扫查。每个 x 位置沿 y 平移采集，逐体素按往返时延叠加。P 编号对应工程反射体，y 坐标只用于本组视图。','Separate synthetic pulse-echo raster. Stations translate along y and focus with round-trip delays. P labels follow project reflectors. Their y coordinates apply only here.'))
+  const note=hint(t('这里单独模拟机械扫查。每个 x 位置的阵元沿 y 移动，自发自收。重建时按每个体素的往返时延叠加回波。P 编号对应工程中的反射体，修改 y 坐标只影响这组三维视图。','This simulation moves each element along y at a fixed x. Each element records its own echo. Focusing sums the echoes at the round-trip delays for each voxel. The P labels identify project reflectors. Their y coordinates apply only to these 3D views.'))
   const stats=metrics([t('扫查位置','Stations'),vol.sites],[t('体素数','Voxels'),vol.values.length],[t('最大幅值','Peak'),fmt(ref,4)],[t('体峰深度','Peak depth'),fmt(vol.peak.z),'mm'])
   if(view==='slice'||view==='cscan'){
     const vertical=image(t('纵切面','Longitudinal'),xz,ref,'XZ',{cursor:{x,z},caption})
@@ -49,5 +49,5 @@ export function volumeView(state,ui){
     field(t('俯角','Tilt')+' °','tilt',0,80),button('cloud','PLY ↓'))+panel+
     metrics([t('连通域','Regions'),result.objects.length],[t('幅值门限','Threshold'),fmt(result.threshold,4)],[t('体素体积','Voxel'),fmt(vol.g.dx*vol.g.dy*vol.g.dz,4),'mm³'])+
     card(t('六邻域 · 能量质心 · 前 30 项','Six-connected · energy centroids · top 30'),table(['#','x','y','z','N','mm³',t('触边','Edge')],rows))+
-    hint(t('体积按阈值内体素数换算。声束宽度与门限都会改变这个量，不能据此直接判定缺陷尺寸。','Support volume depends on beam width and threshold. It does not measure physical flaw volume.'),true)+edits+note
+    hint(t('表中体积等于保留的体素数乘以单个体素的体积。声束宽度和门限都会影响结果，不能直接用它估算缺陷尺寸。','The volume equals the retained voxel count times the volume of one voxel. Beam width and threshold both affect this estimate, so it cannot establish flaw size.'),true)+edits+note
 }

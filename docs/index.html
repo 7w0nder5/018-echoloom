@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'sha256-dnJyxDyllbCdA1LAf63TxhaF4l51LSJfw8BRhgWLeso='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'sha256-WCAP/ZcST9tBVGPZjS28/EDSqQoiWYuGk7nkVv9MkHs='; base-uri 'none'; form-action 'none'">
 <title>EchoLoom · 018</title>
 <meta name="description" content="Offline ultrasonic array imaging lab. 超声阵列成像、折射校正、校准与无损检测实验。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f7f7f3'/%3E%3Cpath d='M5 11Q16 34 27 11M9 9Q16 24 23 9M13 7Q16 13 19 7' fill='none' stroke='%239f351c' stroke-width='2.5'/%3E%3C/svg%3E">
@@ -984,55 +984,55 @@ const module9=(()=>{
 // [id, Chinese title, English title, Chinese description, English description]
 const sections=[
 ['image','聚焦成像','Imaging',[
- ['focus','折射校正','Refraction correction','两幅图取自同一帧回波，共用色标。点选一处，两条声路的幅值和横向剖面会一起更新。','Two reconstructions of one frame share a scale. Pick a position to compare amplitudes and lateral cuts.'],
- ['rays','界面声路','Ray paths','追踪声束穿过平面界面的位置与到达时间。','Trace the crossing point and travel time of each ray.'],
- ['delays','延迟法则','Delay laws','比较费马路径、直线与近轴展开的单程传播时间。','Compare Fermat, straight and paraxial one-way times.'],
- ['mode','采集模式','Acquisition modes','同一帧分别取对角、非对角或上三角通道。','Restrict the same capture to diagonal, cross or triangular pairs.'],
- ['coherence','相干权重','Coherence factor','对齐后相位仍然分散的回波会被抑制，弱信号也可能变暗。','Phase spread suppresses the weighted output, including some weak reflectors.'],
- ['sampling','分数延迟','Interpolation','比较最近样点、线性插值与三次插值。','Compare nearest, linear and cubic delay sampling.'],
- ['gain','深度补偿','Depth gain','按深度补偿双程衰减，同时观察深部噪声增长。','Depth-dependent compensation also boosts late noise.']
+ ['focus','折射校正','Refraction correction','两图用同一帧回波，共用色标。点选任一位置，比较该点的幅值和同一深度的横向剖面。','Both images use the same echoes and color scale. Click either image to compare amplitudes at that point and profiles at that depth.'],
+ ['rays','界面声路','Ray paths','选一对收发阵元，查看声路与界面的交点和预计的回波到时。','Choose a transmitter and receiver to see where each ray crosses the interface and when the echo arrives.'],
+ ['delays','延迟法则','Delay laws','以费马声路为准，逐个阵元读出直线近似和近轴近似的单程时差。','For each element, compare the one-way travel times from the straight and paraxial models with the Fermat time.'],
+ ['mode','采集模式','Acquisition modes','从同一帧里选出对角线、非对角线或上三角通道，与全矩阵成像对照。','Compare the full matrix with just the diagonal, the off-diagonal pairs or the upper triangle.'],
+ ['coherence','相干权重','Coherence factor','延时对齐后，相位越分散，相干权重越小。对照两图，留意哪些弱回波也变暗了。','The coherence factor gives less weight to echoes whose phases still differ after alignment. Some weak echoes also fade.'],
+ ['sampling','分数延迟','Interpolation','延迟落在两个采样点之间时，可以取最近的样点，也可以做线性或三次插值。','When a delay falls between samples, compare the nearest sample with linear and cubic interpolation.'],
+ ['gain','深度补偿','Depth gain','调高补偿系数，深处的回波和噪声都会增强。增益按双程衰减计算。','Gain compensates for loss on the round trip. Increasing it also amplifies noise at greater depths.']
 ]],
 ['signal','波形与采集','Acquisition',[
- ['ascan','单通道波形','A-scan','选择发射和接收阵元，查看正交数据与预测双程时间。','Choose a pair and inspect quadratures and predicted arrival.'],
- ['bscan','接收道集','B-scan','固定一个发射阵元，观察所有接收阵元的包络随时间变化。','Inspect all receiver envelopes for one transmitter.'],
- ['matrix','全矩阵采集','FMC matrix','每格为一条复数 A 扫的均方根，点击矩阵选择通道。','Each cell is the RMS of one complex trace. Click a cell to select a pair.'],
- ['spectrum','频谱与带宽','Spectrum','对同相分量做零填充 FFT，估算主峰附近的 −6 dB 带宽。','Zero-pad and transform the real signal to estimate its −6 dB bandwidth.'],
- ['pulse','激励脉冲','Pulse source','观察高斯调制正弦的持续时间与频谱宽度。此视图仅使用激励参数。','Inspect the Gaussian pulse duration and spectrum using source parameters only.'],
- ['gate','时间门','Time gate','围绕游标到时截取窗口，比较门内峰值与门外均方根。','Gate around the predicted arrival and compare peak to off-gate RMS.'],
- ['health','通道健康','Channel health','查找同时失去收发能量的阵元，比较去除前后的幅值。','Identify silent transmit and receive channels and compare masked amplitude.'],
- ['reciprocity','互易性','Reciprocity','逐对交换发射与接收通道，统计完整波形之差。','Swap transmit and receive pairs and measure waveform mismatch.']
+ ['ascan','单通道波形','A-scan','选一对收发阵元。竖线标出预计的回波到时，下图展开时间门内的 I、Q 分量和包络。','Choose a transmit–receive pair. The vertical line marks the predicted arrival. The detail plot shows I, Q and the envelope inside the gate.'],
+ ['bscan','接收道集','B-scan','固定发射阵元，每行显示一个接收阵元的包络。点一行查看这条通道的波形。','Each row shows one receiver’s envelope over time for the same transmitter. Click a row to see its waveform.'],
+ ['matrix','全矩阵采集','FMC matrix','左图每格对应一个收发对，颜色表示复数 A 扫波形的均方根值。点选格子查看波形。','Each cell on the left gives the RMS of a complex A-scan. Select a cell to see the waveform for that pair.'],
+ ['spectrum','频谱与带宽','Spectrum','同相分量补零后做 FFT。主峰两侧的 −6 dB 交点用来估算带宽。','The FFT uses the zero-padded in-phase signal. The two −6 dB crossings around the main peak give the estimated bandwidth.'],
+ ['pulse','激励脉冲','Pulse source','这里只用激励参数。改变高斯调制正弦脉冲的包络标准差，观察脉冲宽度和频谱的变化。','This view uses only the source settings. Change the Gaussian envelope width of the sinusoidal pulse to see how its duration and spectrum change.'],
+ ['gate','时间门','Time gate','时间门以游标处的预计到时为中心。调整半窗宽度，比较门内峰值和门外均方根值。','The gate is centered on the predicted arrival at the cursor. Adjust its half-width to compare the peak inside with the RMS outside.'],
+ ['health','通道健康','Channel health','找出发射和接收信号都很弱的阵元，比较屏蔽前后游标处的聚焦幅值。','Look for elements with weak signals on both transmit and receive. Compare the amplitude at the cursor before and after masking them.'],
+ ['reciprocity','互易性','Reciprocity','交换发射和接收阵元，逐对计算整段波形之差。点选矩阵中的格子，对照两条波形。','Each pair is compared with its reciprocal over the full trace. Click a cell to see the two waveforms.']
 ]],
 ['measure','测量与反演','Metrology',[
- ['detect','峰值检出','Peak detection','用图像中位数设门限，合并相邻峰。结果仅供复查。','Threshold against the image median and suppress nearby peaks. Review every indication.'],
- ['localize','亚像素定位','Peak refinement','用峰值附近 3 × 3 个对数幅值做局部二次插值。','Fit a local quadratic to a 3 × 3 log-amplitude neighborhood.'],
- ['profile','剖面测宽','Line profiles','在游标处取横向和轴向剖面。−6 dB 宽度以该剖面最强峰为准。','Measure the −6 dB widths of the strongest peaks on both cursor cuts.'],
- ['resolution','双峰分辨','Two-point resolution','在游标深度找最强的两个局部峰并测量峰间谷深。','Measure the valley between the two strongest lateral maxima.'],
- ['speed','声速扫描','Speed sweep','保持采集不变，在已知标靶坐标寻找幅值最大的试件声速。','Sweep reconstruction speed at a known target without changing the capture.'],
- ['align','通道时偏','Channel alignment','从已知单孔的门内峰值反演阵元时偏，并重新聚焦。','Estimate element delays from a known isolated target and refocus.'],
- ['calibrate','双深度标定','Two-depth fit','用两个已知轴上反射体求解声速和公共触发偏移。','Fit speed and trigger offset from two known on-axis reflectors.'],
- ['thickness','回波间距','Echo separation','用同一阵元的两个峰估计法向间距，斜入射时会有偏差。','Infer normal spacing from two echoes. Oblique incidence introduces bias.']
+ ['detect','峰值检出','Peak detection','以图像幅值的中位数为基准设门限。相距过近的峰只留强峰，保留位置还需逐个核对。','Set the threshold relative to the median amplitude. For peaks closer than the minimum spacing, the stronger one takes priority. Check each location.'],
+ ['localize','亚像素定位','Peak refinement','在最强峰周围取 3 × 3 个网格点，用对数幅值做二次插值，估计网格之间的峰位。','A quadratic fit to the log amplitudes in a 3 × 3 patch around the strongest peak estimates its position between grid points.'],
+ ['profile','剖面测宽','Line profiles','两条剖面都经过游标。横向和轴向的 −6 dB 宽度分别以各自的最强峰为准。','Both profiles pass through the cursor. Each −6 dB width uses the strongest peak on that profile as its reference.'],
+ ['resolution','双峰分辨','Two-point resolution','在游标所在深度找出横向剖面上的两个最强局部峰，测量谷底比弱峰低多少。','At the cursor depth, find the two strongest local peaks and measure how far the valley falls below the weaker one.'],
+ ['speed','声速扫描','Speed sweep','把游标放在已知标靶上。用同一帧回波试算不同声速，找出该点聚焦幅值最大的试件声速。','Place the cursor on a known target. The sweep reuses one frame to find the sound speed that gives the largest focused amplitude there.'],
+ ['align','通道时偏','Channel alignment','将游标移到已知单孔的位置。用时间门内的峰值到时估算各阵元的时偏，再重新聚焦。','Place the cursor on a known isolated hole. The arrival times of peaks inside the gate give the element delays used to refocus the image.'],
+ ['calibrate','双深度标定','Two-depth fit','输入轴线上两个反射体的已知深度，用两次回波的到时求出试件声速和公共触发偏移。','Enter the depths of two known on-axis reflectors. Their echo times determine the sound speed and common trigger offset.'],
+ ['thickness','回波间距','Echo separation','同一个阵元发射并接收。用两个回波的时间差估算法向间距，斜入射会使估计值产生偏差。','One element transmits and receives both echoes. Their time difference gives an estimate of normal spacing, which oblique incidence can bias.']
 ]],
 ['array','阵列设计','Array design',[
- ['pitch','阵元间距','Array pitch','检查入射介质内的单程远场方向图与空间混叠。','Inspect one-way far-field response in the incident medium.'],
- ['aperture','孔径加窗','Apodization','比较矩形窗与边缘衰减窗对聚焦和旁瓣的影响。','Compare uniform and tapered apertures for imaging and sidelobes.'],
- ['sparse','稀疏发射','Sparse firing','在 ±45° 范围搜索发射子集。接收端保留全部阵元。','Search transmit subsets in ±45° while retaining every receiver.'],
- ['rank','响应矩阵秩','Singular spectrum','用中心频率处的复响应矩阵分解各阶能量。','Decompose the complex response at the carrier frequency.'],
- ['music','子空间成像','MUSIC imaging','改变信号子空间维数，检查窄带伪谱。两图各自归一化。','Change signal rank and inspect the narrowband pseudospectrum. Each panel has its own scale.'],
- ['robust','时钟敏感性','Timing robustness','在游标处独立抽取阵元时偏，并叠加单程样点量化。','Simulate per-element skew and one-way delay rounding at the cursor.'],
- ['fixed','定点流水线','Fixed-point path','把游标处每八对通道的实部和虚部分批送入位真模型。','Run real and imaginary samples through the eight-lane bit-accurate model.']
+ ['pitch','阵元间距','Array pitch','改变偏转角，查看入射介质中的单程远场方向图。将实际阵元间距与栅瓣边界对照。','Change the steering angle and inspect the one-way far-field pattern in the incident medium. Compare the array pitch with the grating-lobe limit.'],
+ ['aperture','孔径加窗','Apodization','把矩形窗换成边缘权重较低的 Hann 窗或 Hamming 窗，比较焦点和旁瓣的变化。','Compare the focus and sidelobes of a uniform aperture with those of a Hann or Hamming taper.'],
+ ['sparse','稀疏发射','Sparse firing','固定发射次数，在 ±45° 内比较不同发射阵元组合的旁瓣。所有阵元都参与接收。','For a fixed number of firings, compare sidelobes within ±45° as the search swaps transmit elements. All receivers stay active.'],
+ ['rank','响应矩阵秩','Singular spectrum','对中心频率处的复响应矩阵做奇异值分解，查看各阶模态占总能量的比例。','The singular values of the complex response matrix at the center frequency give each mode’s share of the energy.'],
+ ['music','子空间成像','MUSIC imaging','改变信号秩，比较窄带 MUSIC 伪谱和全聚焦图的峰位。两图分别归一化。','Vary the signal rank and compare peak positions in the narrowband MUSIC pseudospectrum and the TFM image. Each has its own scale.'],
+ ['robust','时钟敏感性','Timing robustness','各阵元的时偏独立抽样，单程延迟取到最近的采样点。曲线显示游标处的相干幅值如何变化。','Each element has an independent timing error. The curves show its effect on coherent amplitude at the cursor when one-way delays round to the nearest sample.'],
+ ['fixed','定点流水线','Fixed-point path','游标处的收发通道每八对分为一组，实部和虚部分别送入位真模型，与浮点结果对照。','The bit-accurate model processes eight transmit–receive pairs at a time, with separate passes for I and Q. Compare its output at the cursor with the floating-point value.']
 ]],
 ['volume','体积成像','Volume',[
- ['cscan','深度门 C 扫','Gated C-scan','沿 y 轴合成机械扫查，显示深度窗内的最强回波及其深度。','Scan along y and map the largest amplitude and its depth within a gate.'],
- ['slice','正交切片','Linked slices','点击任一切片，联动查看另外两个方向。读数吸附到最近体素。','Select a slice to update orthogonal views at the nearest voxel.'],
- ['cloud','三维点云','3D cloud','旋转体数据，调整阈值并导出带连通域编号的 PLY 点云。','Rotate the volume, threshold the echoes and export labeled PLY data.']
+ ['cscan','深度门 C 扫','Gated C-scan','沿 y 轴模拟机械扫查。两幅俯视图分别显示深度窗内的最大幅值和对应深度。','A simulated mechanical scan follows the y axis. The two plan views show the largest amplitude in the depth gate and the depth of that echo.'],
+ ['slice','正交切片','Linked slices','点击任一切片，另外两个方向的切片随之更新。读数取自最近的体素。','Click any slice to move the other two to the nearest voxel.'],
+ ['cloud','三维点云','3D cloud','拖动点云旋转视角。调整幅值门限后，可将保留的体素和连通域编号导出为 PLY 文件。','Drag to rotate the cloud. Set an amplitude threshold and export the retained voxels and their region labels as a PLY file.']
 ]],
 ['proof','验证与实测','Evidence',[
- ['steel','钢件实测','Steel benchmark','布里斯托大学公开水浸记录。两种声路使用同一组 128 × 128 条波形，深度从钢板前壁起算。','Bristol immersion data. Both paths use the same 128 × 128 measured traces. Depth starts at the front wall.'],
- ['wave','波动方程','Wave solver','检查独立二维声学有限差分试验的波场与到时。','Inspect an independent 2D acoustic finite-difference benchmark.'],
- ['migration','逆时偏移','Reverse-time migration','用同一组差分波形对比两种成像方法。白圈标记圆形夹杂中心，两图各自归一化。','Compare images from the same baseline-subtracted data. A circle marks the inclusion center. Each image is normalized independently.'],
- ['inverse','夹杂反演','Waveform fitting','按拟合通道的全波形误差排序，另用独立发射位置检查结果。','Rank models by waveform misfit. Evaluate the selected model on a separate transmitter.'],
- ['blind','留出实验','Held-out detection','在固定独立样本上比较六种算法的检出与误报。','Compare detection and false alarms across six methods on held-out scenes.'],
- ['soak','五小时长测','Endurance','双层折射的两种独立算法，逐条检查传播时间与折射残差。','Two independent two-layer solutions checked for timing and Snell residual.']
+ ['steel','钢件实测','Steel benchmark','布里斯托大学公开的水浸实测数据。直线和折射成像使用同一组 128 × 128 条波形，深度从钢板前壁算起。','Both images use the same 128 × 128 traces from the University of Bristol immersion experiment. Depth is measured from the front wall.'],
+ ['wave','波动方程','Wave solver','切换波场时刻，对照接收波形的峰值到时与射线预测。波场由独立的二维声学有限差分模型计算。','Step through the wavefield from an independent 2D acoustic finite-difference model. Compare the time of the receiver peak with the ray prediction.'],
+ ['migration','逆时偏移','Reverse-time migration','先扣除完好试件的回波，再用同一组波形做全聚焦和逆时偏移。白圈标出夹杂圆心，两图分别归一化。','Both methods use the same traces after subtraction of the intact specimen’s response. The white circle marks the inclusion center. Each image has its own scale.'],
+ ['inverse','夹杂反演','Waveform fitting','按拟合通道的全波形误差对模型排序，再换一个未参与拟合的发射阵元复核。','Rank the models by their waveform errors on the fitting channels. Check the best fit with a transmitter left out of that step.'],
+ ['blind','留出实验','Held-out detection','用同一批留出样本比较六种方法，分别看有反射体时的定位结果和空帧中的误报。','Compare six methods on the same held-out scenes. Check how often each locates a reflector and how often it reports one in an empty frame.'],
+ ['soak','五小时长测','Endurance','两种独立算法求解双层介质中的折射声路。逐条核对传播时间和斯涅尔定律的残差。','Two independent solvers trace rays across the same interface. Each path is checked for agreement in travel time and for the residual in Snell’s law.']
 ]]
 ]
 const views=sections.flatMap(s=>s[3])
@@ -1695,10 +1695,10 @@ function boundary(selected,{t,card,two,image}){
       caption,readout:'−18 dB'})
   }
   return card(t('焊件 B · b 截面上沿的三个峰','Three peaks at the top edge of B · b'),
-    '<p>'+t('固定下限 −18 dB。两图都只取 x = 35–61 mm 的浅层，白圈是局部峰。右图向上多算了六行，虚线是原来第一行的位置。',
-      'Fixed cutoff −18 dB. These shallow strips span x = 35–61 mm. Circles mark local peaks. The second image includes six extra rows above the dashed line.')+'</p>'+
+    '<p>'+t('这里把下限固定在 −18 dB，只截取 x = 35–61 mm 的浅层。白圈标出局部峰。第二幅图往上多算了六行，虚线标出原图的第一行。',
+      'Both strips cover x = 35–61 mm at a fixed cutoff of −18 dB. White circles mark local peaks. In the second strip the dashed line marks the original top row, with six new rows above it.')+'</p>'+
     two(show(before,null),show(after,before.map.g.z0))+
-    '<p>'+t('原网格的 24,805 个位置逐点重算，幅值与原值逐字节一致。最上面一行原先没有上方邻点。补齐 1.5 mm 后，再按横向和深度各 ±1.5 mm 找局部最大值，之前三个 5.00 mm 的点都落选了。两幅完整图各有五个峰，只有 19.75 和 30.00 mm 两处没变。','All 24,805 overlapping amplitudes are byte-identical. The first row originally lacked neighbors above it. Extending the image by one search radius (1.5 mm) removes all three peaks at 5.00 mm. Both full maps have five peaks. Only the 19.75 and 30.00 mm peaks stay put.')+'</p>')
+    '<p>'+t('重算后，原网格上 24,805 个点的幅值逐字节相同。找峰时，每个点都和横向、深度各 ±1.5 mm 内的点比较，超出网格的部分不计。原来第一行上方没有数据。向上补算 1.5 mm 后，5.00 mm 深处的三个点附近都有了更强的回波。两幅完整图各有五个峰，位置没变的只有 19.75 和 30.00 mm 处的两个。','All 24,805 amplitudes on the original grid are byte-for-byte identical after reconstruction. The peak search compares neighbors within ±1.5 mm in both directions and stops at the grid boundary. Extending the grid upward by 1.5 mm exposed stronger neighbors for all three peaks at 5.00 mm. Both full maps contain five peaks. Only the peaks at 19.75 and 30.00 mm kept their positions.')+'</p>')
 }
 
 function interiorPanel(o,ui){
@@ -1728,7 +1728,7 @@ function interiorPanel(o,ui){
   const second=selected.maps.fermat.upper?selected.maps.fermat.peaks[1]:null
   const threshold=second?t('深度 '+fmt(second.z)+' mm 处比主峰低 '+second.dropDb.toFixed(6)+' dB。',
     'The peak at '+fmt(second.z)+' mm is '+second.dropDb.toFixed(6)+' dB below the maximum. ')+
-      (peaks.includes(second)?t('当前下限保留了这个峰。','This peak passes the cutoff.'):t('当前下限把它排除了。','This peak falls below the cutoff.')):''
+      (peaks.includes(second)?t('这个峰在表内。','This peak passes the cutoff.'):t('这个峰低于当前下限，未列入表中。','This peak falls below the cutoff.')):''
   const peakRows=peaks.map((p,i)=>{
     const match=current?.fermat.matches.indexOf(p)??-1
     const assignment=current?(match>=0?fmt(current.depths[match])+ ' mm':t('未配对','Extra')):t('无标注','Unlabeled')
@@ -1744,13 +1744,13 @@ function interiorPanel(o,ui){
     choice(t('深度容差','Tolerance'),'toleranceMm',[.5,1,2,3].map(n=>[n,'±'+n+' mm'])),
     choice(t('显示','Display'),'weldGrid',[['grid',t('原网格','Full grid')],['preview',t('2 × 2 预览','2 × 2 preview')]]))
   return controls+
-    '<p class="retained" role="status">'+t('折射图保留 '+peaks.length+' 个峰。',peaks.length+(peaks.length===1?' peak':' peaks')+' retained on the refracted map. ')+threshold+'</p>'+
+    '<p class="retained" role="status">'+t('折射峰表共 '+peaks.length+' 个峰。',peaks.length+(peaks.length===1?' peak':' peaks')+' in the refracted peak table. ')+threshold+'</p>'+
     two(show('straight',t('直线声路','Straight path')),show('fermat',t('折射声路','Refracted path')))+
-    '<p class="readout">'+t('两图各按本幅主峰归一化。读数来自 0.25 mm 网格，显示值按 0.25 dB 取整。点击折射图或峰序号可移到最近的保留峰。',
-      'Each image uses its own maximum. Readings use the 0.25 mm grid. Display colors are rounded to 0.25 dB. Pick a peak number or select the nearest retained peak on the refracted map.')+'</p>'+
+    '<p class="readout">'+t('两图各以自己的主峰为 0 dB。热图颜色按 0.25 dB 分档，筛峰用的是 0.25 mm 原网格上量化前的幅值。点表中序号定位该峰，或点折射图选最近的保留峰。',
+      'Each image sets its own peak to 0 dB. Colors use 0.25 dB steps. The cutoff uses unrounded amplitudes from the 0.25 mm grid. Click a row number to locate a peak, or click the refracted image to select the nearest listed peak.')+'</p>'+
     card(caption,table(['#','(x, z) / mm','dB',t('设计深度','Design z'),t('距边界 / mm','Edge / mm')],peakRows)+
       '<p>'+
-      (current?t('每个设计深度在容差内只取最强的一个峰。','Each design depth accepts only its strongest peak within tolerance.'):
+      (current?t('每个设计深度只与容差范围内最强的峰配对。','Only the strongest peak within tolerance counts as a match for each design depth.'):
         t('试样 A 缺少该截面的质心标注，不计算位置误差。','Sample A has no registered centroid for this section, so no position error is available.'))+'</p>')+
     card(tally,table([t('截面','Section'),t('设计深度 / mm','Design / mm'),t('直线主峰 / mm','Straight / mm'),
         t('折射主峰 / mm','Refracted / mm'),t('直线统计','Straight counts'),t('折射统计','Refracted counts')],
@@ -1758,11 +1758,11 @@ function interiorPanel(o,ui){
           const maps=records[i+2].maps
           return [title(i+2),r.depths.join(' · '),fmt(maps.straight.peaks[0].z),fmt(maps.fermat.peaks[0].z),score(r.straight),score(r.fermat)]
         }).concat([[t('三截面合计','All sections'),'','', '',totals('straight'),totals('fermat')]]))+
-      '<p>'+t('统计按匹配深度数 / 未匹配深度数 / 额外峰数排列。三个截面来自同一焊件。只核对设计深度，无法确定峰的物理来源。',
-        'Counts give matched depths / missed depths / extra peaks. All sections come from one weld. Agreement in depth cannot establish a reflector’s origin.')+'</p>')+
+      '<p>'+t('三项统计依次为匹配的设计深度数、未匹配的设计深度数和额外峰数。三个截面来自同一焊件。即使深度吻合，也无法仅凭峰位确定反射来源。',
+        'The three counts are matched design depths, unmatched design depths and extra peaks, in that order. All three sections come from one weld. A depth match alone cannot identify what caused a reflection.')+'</p>')+
     boundary(selected,ui)+
-    hint(t('试样 A 的裂纹截面主峰比对照区高 ','The crack section peak on A exceeds the control by ')+fmt(gap)+' dB'+
-      t('。两幅图各有自己的最大值，不能从颜色直接比较幅值。',' while each image uses its own peak for normalization.'))+
+    hint(t('试样 A 的裂纹截面主峰比对照区高 ','The peak in the crack section of sample A exceeds the control peak by ')+fmt(gap)+' dB'+
+      t('。两幅图各有自己的最大值，不能从颜色直接比较幅值。','. Compare the amplitudes directly because each image has its own color scale.'))+
     '<p class="credit">University of Bristol, Paul Wilcox, Anthony Croxford, Jie Zhang, Rhodri Bevan and Nicolas Budyn. '+
     '<a href="https://doi.org/10.5523/bris.1c46xjhyp8dz221zsfg622y8r9" target="_blank" rel="noopener noreferrer">'+t('数据集','Dataset')+'</a>. Contains information licensed under the '+
     '<a href="https://www.nationalarchives.gov.uk/doc/non-commercial-government-licence/version/2/" target="_blank" rel="noopener noreferrer">Non-Commercial Government Licence v2.0</a>. '+t('数据与衍生图仅供非商业使用。','For non-commercial use only.')+'</p>'
@@ -2470,15 +2470,15 @@ function steelPanel(o,{t,control,choice,card,table,hint,two,plot}){
       ['even',t('偶数编号','Even indices')],['odd',t('奇数编号','Odd indices')]]),
       choice(t('取峰门','Peak gate'),'steelGate',[
         ['broad','7.5–10.5 μs'],['tracked',t('名义到时 ±0.35 μs','Nominal ±0.35 μs')]]))+
-    '<p>'+t(`拟合 ${r.trainPairs} 对，留出 ${r.heldPairs} 对，排除跨组 ${r.excludedPairs} 对。拟合和留出的收发阵元完全分开。固定名义孔深 25 mm，比较预测到时与实测包络峰之差。`,
-      `Fit ${r.trainPairs} pairs, hold out ${r.heldPairs}, exclude ${r.excludedPairs} mixed pairs. No transducer appears on both sides. With depth fixed at 25 mm, compare predicted arrivals to measured envelope peaks.`)+'</p>'+
+    '<p>'+t(`固定名义孔深 25 mm，用 ${r.trainPairs} 对收发通道拟合，另留 ${r.heldPairs} 对检查预测到时与实测包络峰到时的差。两组不共用阵元，跨组的 ${r.excludedPairs} 对不计入。`,
+      `With the hole depth fixed at 25 mm, the fit uses ${r.trainPairs} pairs. Another ${r.heldPairs} pairs test the predicted arrival times against measured envelope peaks. The two sets share no elements, so the ${r.excludedPairs} mixed pairs are excluded.`)+'</p>'+
     table([t('方法','Fit'),'x / mm','v / mm/μs',t('时零 / ns','Delay / ns'),t('拟合 RMS / ns','Train RMS / ns'),t('留出 RMS / ns','Test RMS / ns'),t('留出 MAE / ns','Test MAE / ns')],
       r.rows.map(({model:m,train,held})=>[labels[m.method],fmt(m.x,2),fmt(m.speed,3),fmt(m.delayUs*1000,2),fmt(train.rmsNs,2),fmt(held.rmsNs,2),fmt(held.maeNs,2)]))+
     '<p>'+t(`切换取峰门会改变 ${r.changedTrain} 个拟合峰、${r.changedHeld} 个留出峰。名义模型在拟合组偏差最大的是 T${worst.tx}R${worst.rx}，预测减观测为 ${fmt(worst.residualNs,2)} ns。`,
-      `Changing gates moves ${r.changedTrain} training and ${r.changedHeld} held-out peaks. The largest absolute nominal training error is at T${worst.tx}R${worst.rx}. Prediction minus observation is ${fmt(worst.residualNs,2)} ns.`)+'</p>')+
+      `Switching gates changes the arrival picks for ${r.changedTrain} training pairs and ${r.changedHeld} held-out pairs. The largest absolute nominal training error is at T${worst.tx}R${worst.rx}. Prediction minus observation is ${fmt(worst.residualNs,2)} ns.`)+'</p>')+
     two(graph(t('拟合到时残差 / ns','Training residual / ns'),'train'),graph(t('留出到时残差 / ns','Held-out residual / ns'),'held'))+
     hint((hit?t('联合拟合的声速已触及搜索边界。','The fitted speed is at a search limit. '):'')+
-      t('两图各用独立纵轴，按发射、接收编号递增排列。窄门使用名义几何先验。单个已知深度只能检查同一记录内的到时预测，无法独立确定材料声速或验证新工件的定位精度。',
+      t('两图的纵轴刻度不同。横轴先按发射编号、再按接收编号排序。窄门以名义几何尺寸算出的到时为中心。只用一个已知孔深，可以检查同一记录中的到时预测，无法独立确定材料声速或验证新工件的定位精度。',
         'Each graph has its own vertical scale. Pairs are sorted by transmitter then receiver. The narrow gate uses nominal geometry. One known depth tests timing within this record only. It cannot establish material velocity or accuracy on new specimens.'),hit)
 }
 
@@ -2486,8 +2486,8 @@ function immersionPanel({t,card,table,hint}){
   const names=[t('侧钻孔','Side hole'),t('刻槽','Notch'),'A','B']
   const source=(id,label)=>'<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.5523/bris.'+id+'">'+label+'</a>'
   return card(t('水浸铝件 D · 侧钻孔和刻槽','Immersed aluminium D · hole and notch'),
-    '<p>'+t('64 阵元，2,080 对实采通道。固定材料声速，前壁回波确定探头姿态。每幅图搜索 43,681 个网格点，选出最强峰后才和名义中心 (46, 20) mm 比较。',
-      '64 elements, 2,080 recorded pairs. Material speeds stay fixed. Front-wall echoes set the probe pose. Each search covers 43,681 pixels before comparing the strongest peak to the nominal centre (46, 20) mm.')+'</p>'+
+    '<p>'+t('64 个阵元共记录 2,080 对收发通道。材料声速固定，探头高度和倾角由前壁回波估算。在每幅图的 43,681 个网格点中找出最强峰，再量它到名义中心 (46, 20) mm 的距离。',
+      'The 64-element array recorded 2,080 pairs. Front-wall echoes give the probe height and tilt at fixed material speeds. The search finds the strongest peak among 43,681 grid points in each image before measuring its distance from the nominal center at (46, 20) mm.')+'</p>'+
     table([t('记录','Record'),t('声路','Path'),'x / mm','z / mm',t('距中心 / mm','Offset / mm')],
       immersionResults.records.flatMap((record,i)=>record.rows.map(r=>[names[i],
         r.mode+' '+(r.model==='straight'?t('直线','straight'):t('折射','refracted')),
@@ -2495,18 +2495,18 @@ function immersionPanel({t,card,table,hint}){
     '<p>'+t('L 表示铝中纵波，T 表示横波。刻槽的横波最强峰落在目标外。两条铝件记录归为一组，不能用峰位差推断仪器精度。',
       'L denotes longitudinal and T shear propagation in aluminium. The strongest shear peak misses the notch. The two aluminium records form one group. Peak offsets do not establish instrument accuracy.')+'</p>')+
     card(t('换件前后的前壁到时','Front-wall arrivals after changing specimens'),
-      '<p>'+t('每条记录只用偶数阵元的自发自收回波估计前壁。用未参加拟合的奇数阵元检查到时。对照项忽略横向间距。A、B 为另一项研究的两个实体试样。',
-        'Fit each surface using only even-element pulse echoes. Check arrivals on disjoint odd pairs. The baseline ignores lateral separation. A and B are two specimens from a separate study.')+'</p>'+
+      '<p>'+t('只用偶数编号阵元自发自收的回波拟合前壁，再用奇数编号阵元的收发对核对到时。对照算法忽略阵元的横向间距。A 和 B 是另一项研究中的两个实物试样。',
+        'Only pulse echoes from even-numbered elements enter the front-wall fit. The timing check uses pairs of odd-numbered elements. The baseline ignores lateral separation. A and B are physical specimens from a separate study.')+'</p>'+
       table([t('记录','Record'),t('拟合','Fit'),t('留出','Test'),t('忽略间距 RMS / ns','Baseline RMS / ns'),t('镜像 RMS / ns','Mirror RMS / ns')],
         wallResults.records.map((r,i)=>[names[i],r.train,r.test,fmt(r.verticalRmsNs,2),fmt(r.rmsNs,2)]))+
-      '<p>'+t('换工件后，在相同的 2,080 对留出通道上比较三种安装参数。保留原几何时不读取新工件的训练通道。以下均为到时 RMS，单位 ns。',
-        'Change specimens and evaluate three poses on the same 2,080 held-out pairs. The frozen pose uses no training data from the new specimen. All RMS times below are in ns.')+'</p>'+
+      '<p>'+t('换件后，三种方法用相同的 2,080 对留出通道计算到时误差的均方根值（ns）。沿用原工件的安装参数时，计算不读取新工件的拟合通道。',
+        'After each specimen change, all three methods use the same 2,080 held-out pairs to measure RMS timing error in ns. Reusing the original geometry requires no fitting data from the new specimen.')+'</p>'+
       table([t('方向','Direction'),t('原几何','Frozen'),t('仅截距','Intercept only'),t('重估姿态','Local pose')],
         [poseTransfer.AtoB,poseTransfer.BtoA].map((r,i)=>[i?'B → A':'A → B',fmt(r.frozenNs),fmt(r.interceptOnlyNs),fmt(r.localNs)]))+
       '<p>University of Bristol · '+source('2plergoban2sh2dhqy1q122e1d','Wilcox et al. 2019')+' · '+
       source('1c46xjhyp8dz221zsfg622y8r9','Wilcox et al. 2020')+'. Contains information licensed under the <a target="_blank" rel="noopener noreferrer" href="https://www.nationalarchives.gov.uk/doc/non-commercial-government-licence/version/2/">Non-Commercial Government Licence v2.0</a>.</p>')+
-    hint(t('表中为公开记录的离线复算。前壁预测不衡量内部缺陷检出。原始波形未打包，复算方法见 docs/immersion.md。',
-      'Offline replay of public recordings. Front-wall timing does not test internal defect detection. Raw traces are excluded. See docs/immersion.md to reproduce.'))
+    hint(t('这些结果由公开记录离线复算。前壁到时误差无法说明内部缺陷的检出率。离线包不含原始波形，复算步骤见 docs/immersion.md。',
+      'These results come from an offline reconstruction of public recordings. Front-wall timing alone cannot establish a detection rate for internal flaws. The archive omits the raw traces. See docs/immersion.md for reproduction steps.'))
 }
 
 function benchmark(state,ui){
@@ -2525,7 +2525,7 @@ function benchmark(state,ui){
       two(image(t('侧钻孔回波','Measured · normalized'),map,1,'FMC',{pick:'',cursor:peak,readout:'5 MHz',caption:t('预览网格 0.25 mm · 读数网格 0.10 mm','Preview 0.25 mm · analysis 0.10 mm')}),
         card(t('七种重建条件','Seven reconstructions'),table([t('方法','Method'),'x / mm','z / mm'],results.map((q,i)=>[names[i],fmt(q.refined.x,3),fmt(q.refined.z,3)]))+
         '<p>'+t('钢件接触检测，18 × 18 通道，频率 5 MHz，采样率 100 MHz，名义声速 5.85 mm/μs。','Contact inspection · 18 × 18 pairs · 5 MHz · 100 MS/s · nominal speed 5.85 mm/μs.')+'</p>'))+
-      hint(t('标注是孔的名义深度，峰位与孔中心可以不同。本例无法给出仪器精度。原始数据与作者说明见','Depth refers to the nominal hole position. Echo peaks can differ from the center. This is not an accuracy bound. Data and notes by')+
+      hint(t('标注给出的是名义孔深，回波峰未必落在孔中心。单次峰位差不能代表仪器精度。原始数据和说明见','The nominal depth refers to the hole center. The echo peak can lie elsewhere, so one offset cannot establish instrument accuracy. Data and notes by')+
         ' <a target="_blank" rel="noopener noreferrer" href="https://github.com/ultrasunix/total-focusing-method-2d-python-example/tree/a025fa204eba3687c14a6ee8352a1959435882f3">Xiaoyu Sun · University of Bristol</a>.')+
       steelPanel(o,ui)+immersionPanel(ui)
   }
@@ -2541,7 +2541,7 @@ function benchmark(state,ui){
         plot(t('接收波形','Receiver'),trace.timesUs,[trace.pressure],[t('声压','Pressure')],{markers:[arrival.fermatUs,timeUs],unit:'μs'}))+
       metrics(['Δt',fmt(dtUs*1000,3),'ns'],[t('绝对峰到时','Absolute peak'),fmt(arrival.measuredUs,4),'μs'],
         [t('射线到时','Fermat time'),fmt(arrival.fermatUs,4),'μs'],[t('到时差','Difference'),fmt(arrival.errorUs*1000,2),'ns'])+
-      hint(t('固定二维算例。每帧按最大绝对值单独归一化，蓝色为负，橙色为正。两条竖线表示当前时刻与射线到时。','Fixed 2D case. Each frame is normalized independently. Blue is negative, orange is positive. Markers show snapshot and ray times.'))
+      hint(t('这个二维算例的每一帧都按本帧声压绝对值的最大值归一化，蓝色为负，橙色为正。两条竖线分别标出当前时刻和射线预测到时。','Each frame of this 2D case uses its own maximum absolute pressure. Blue indicates negative pressure and orange indicates positive pressure. The lines mark the snapshot time and the predicted ray arrival.'))
   }
   if(view==='migration'){
     const {g,results}=migrationRecord
@@ -2564,7 +2564,7 @@ function benchmark(state,ui){
     return metrics([t('模型数','Models'),result.count],[t('拟合相对残差','Fit NRMSE'),fmt(q.fit,4)],[t('留出相对残差','Held NRMSE'),fmt(q.held,4)])+
       two(image(t('位置拟合分数','Location score'),map,1,'',{linear:true,pixel:true,pick:'',cursor:{x:q.x_mm,z:q.z_mm},caption:'1 / (1 + min NRMSE)'}),
         card(t('按拟合误差排序','Ranked by training error'),table(['x','z','r','c / c₀',t('拟合','Fit'),t('留出','Held')],top.map(a=>[a.x_mm,a.z_mm,a.r_mm,a.ratio,fmt(a.fit,3),fmt(a.held,3)]))))+
-      hint(t('0.05 mm 网格生成合成观测，0.10 mm 网格反演。训练采用 T1、T14 的 30 对通道，留出 T7 的 14 对通道，已去除互易重叠。空间范围和圆形先验已知。','Synthetic data on a 0.05 mm mesh, fitting on 0.10 mm. Training uses 30 pairs on T1 and T14. T7 contributes 14 held pairs without reciprocal overlap. The search region and circular shape are prior information.'))
+      hint(t('仿真网格间距为 0.05 mm，反演网格为 0.10 mm。用 T1、T14 的 30 对通道拟合，剔除互易重复后，用 T7 的 14 对通道复核。反演前已限定搜索范围，并假定夹杂为圆形。','The simulation uses a 0.05 mm mesh. The inversion fits 30 pairs from T1 and T14 on a 0.10 mm mesh. After excluding reciprocal pairs, 14 pairs from T7 remain for testing. The search assumes a known region and a circular inclusion.'))
   }
   if(view==='soak'){
     if(!soak)return pending
@@ -2593,7 +2593,7 @@ function benchmark(state,ui){
       (curves?control(choice(t('空帧分位数','Training quantile'),'quantile',curves[0].points.map(a=>[a.level,(100*a.level).toFixed(1)+'%']))):'')+
       card(t('空帧误报与各幅度正确定位率','False alarms and localization by amplitude'),table([t('方法','Method'),t('门限','Threshold'),t('空帧误报','False alarms'),...config.amplitudes.slice(1).map(x=>'A='+x)],
         config.methods.map((name,i)=>[name,fmt(thresholds[i],5),pct(stats[0][i].wrong),...stats.slice(1).map(q=>pct(q[i].hit))])))+
-      hint(t('同一种子跨幅度复用噪声，门限仅由训练空帧的全图峰值确定。检出要求超门限且最强峰距真值不超过 1 mm。预设主分析为 99%，其他档位用于敏感性分析。','Noise is shared across amplitudes. Training maxima set thresholds. Hits must exceed threshold and peak within 1 mm. The primary analysis uses 99%. Other levels explore sensitivity.'))+
+      hint(t('固定种子后，各档幅度共用同一份噪声。门限只用标定空帧的全图最大值计算。最强峰超过门限，且离目标不超过 1 mm，才算正确定位。主分析取第 99 百分位，其余档位用于检查结果对门限的敏感性。','For a given seed, every amplitude uses the same noise. Only maxima from empty calibration frames set the thresholds. A hit requires the strongest peak to exceed the threshold and fall within 1 mm of the target. The main comparison uses the 99th percentile. The other settings test sensitivity to that choice.'))+
       control(field(t('留出种子','Held-out seed'),'blindSeed',config.holdout,config.holdout+N-1),
         choice(t('幅度','Level'),'level',config.amplitudes.map(v=>[v,String(v)])),button('load-witness',t('载入插值对照','Compare interpolation')))+
       card(t('重算本组 · 65 × 57 网格','Live replay · 65 × 57 grid'),
@@ -2850,7 +2850,7 @@ function volumeView(state,ui){
   const edits=control(...frame.p.points.map((_,i)=>field('P'+(i+1)+' · y','y'+i,-8,8,0.5)))
   const caption='x '+fmt(x,1)+' · y '+fmt(y,1)+' · z '+fmt(z,1)+' mm'
   const plan=image(t('门内最大幅值','Gated maximum'),xy,ref,'XY',{cursor:{x,z:y},axis:['x / mm','y'],pick:'plan',caption})
-  const note=hint(t('独立合成的同阵元机械扫查。每个 x 位置沿 y 平移采集，逐体素按往返时延叠加。P 编号对应工程反射体，y 坐标只用于本组视图。','Separate synthetic pulse-echo raster. Stations translate along y and focus with round-trip delays. P labels follow project reflectors. Their y coordinates apply only here.'))
+  const note=hint(t('这里单独模拟机械扫查。每个 x 位置的阵元沿 y 移动，自发自收。重建时按每个体素的往返时延叠加回波。P 编号对应工程中的反射体，修改 y 坐标只影响这组三维视图。','This simulation moves each element along y at a fixed x. Each element records its own echo. Focusing sums the echoes at the round-trip delays for each voxel. The P labels identify project reflectors. Their y coordinates apply only to these 3D views.'))
   const stats=metrics([t('扫查位置','Stations'),vol.sites],[t('体素数','Voxels'),vol.values.length],[t('最大幅值','Peak'),fmt(ref,4)],[t('体峰深度','Peak depth'),fmt(vol.peak.z),'mm'])
   if(view==='slice'||view==='cscan'){
     const vertical=image(t('纵切面','Longitudinal'),xz,ref,'XZ',{cursor:{x,z},caption})
@@ -2866,7 +2866,7 @@ function volumeView(state,ui){
     field(t('俯角','Tilt')+' °','tilt',0,80),button('cloud','PLY ↓'))+panel+
     metrics([t('连通域','Regions'),result.objects.length],[t('幅值门限','Threshold'),fmt(result.threshold,4)],[t('体素体积','Voxel'),fmt(vol.g.dx*vol.g.dy*vol.g.dz,4),'mm³'])+
     card(t('六邻域 · 能量质心 · 前 30 项','Six-connected · energy centroids · top 30'),table(['#','x','y','z','N','mm³',t('触边','Edge')],rows))+
-    hint(t('体积按阈值内体素数换算。声束宽度与门限都会改变这个量，不能据此直接判定缺陷尺寸。','Support volume depends on beam width and threshold. It does not measure physical flaw volume.'),true)+edits+note
+    hint(t('表中体积等于保留的体素数乘以单个体素的体积。声束宽度和门限都会影响结果，不能直接用它估算缺陷尺寸。','The volume equals the retained voxel count times the volume of one voxel. Beam width and threshold both affect this estimate, so it cannot establish flaw size.'),true)+edits+note
 }
 
 return {currentVolume,resetVolume,cloudFile,volumeView}
@@ -2939,8 +2939,8 @@ function experiment(state,ui){
       pairImages(first,A,last,B)+
       metrics([t('游标处 A','At cursor A'),fmt(a.das,4)],[t('游标处 B','At cursor B'),fmt(b.das,4)],[t('相干因子','Coherence'),fmt(b.cf,3)],['B / A',ratio,'dB'])+
       two(cross(A,B,['A','B']),rays())+
-      hint(law==='straight'?t('A 将直线路径按两层厚度分段。B 对每个阵元分别求最短传播时间。','A splits the straight path by layer thickness. B minimizes travel time for each element.'):
-        t('A 用近轴展开估算传播时间。B 对每个阵元分别求最短传播时间。','A uses a paraxial approximation. B minimizes travel time for each element.'))
+      hint(law==='straight'?t('A 假定声路不拐弯，按两层各自的声速分段计时。B 为每个阵元寻找传播时间最短的声路。','A follows a straight line and uses the speed in each layer. B finds the fastest path for each element.'):
+        t('A 用近轴展开估算传播时间。B 为每个阵元寻找传播时间最短的声路。','A approximates travel time near the axis. B finds the fastest path for each element.'))
   }
   if(view==='rays'||view==='delays'){
     const straight=pos.map(e=>timeOf(x-e,z,p.h,p.a,p.b,'straight'))
@@ -2957,7 +2957,7 @@ function experiment(state,ui){
     let controls='',opt={},name='',extra=''
     if(view==='coherence'){
       name='TFM × CF'
-      extra=hint(t('CF 是相干和的模平方与加权平均能量之比。低相干部分乘以较小的因子。','CF divides squared coherent magnitude by weighted energy. Low-coherence regions receive smaller factors.'))
+      extra=hint(t('CF 等于相干叠加结果的模平方除以加权平均能量。相干性越低，加权后的幅值就越小。','CF is the squared magnitude of the coherent sum divided by the weighted mean energy. A lower CF reduces the displayed amplitude.'))
     }
     if(view==='mode'){
       const modes=[['diagonal',t('仅对角','Diagonal')],['cross',t('仅非对角','Cross')],['half',t('上三角','Upper triangle')]]
@@ -2966,7 +2966,7 @@ function experiment(state,ui){
     if(view==='gain'){
       controls=control(field(t('补偿系数','Compensation')+' dB/(mm·MHz)','gain',0,1,0.005))
       opt={gain:o.gain};name=t('补偿后','Compensated')
-      extra=hint(t('按垂直深度计算往返增益，上限 60 dB。斜程与噪声不会被准确反演。','Vertical-depth gain is capped at 60 dB. This cannot undo noise or correct every oblique path.'))
+      extra=hint(t('往返增益按垂直深度计算，最高 60 dB。斜向声路的实际长度不同，补偿后仍有偏差，噪声也会被放大。','Round-trip gain uses vertical depth and stops at 60 dB. It also boosts noise and cannot fully correct an oblique path.'))
     }
     if(view==='sampling'){
       controls=control(choice(t('对比方法','Compare'),'method',[['nearest',t('最近','Nearest')],['cubic',t('三次','Cubic')]]))
@@ -3010,7 +3010,7 @@ function experiment(state,ui){
       const a=at().das,b=silent.length<n?at({exclude:silent}).das:null
       return metrics([t('静默阵元','Silent'),silent.length],[t('未屏蔽','All pairs'),fmt(a,4)],[t('屏蔽后','Masked'),fmt(b,4)])+
         two(matrix(t('通道能量 RMS','Channel RMS'),energy),plot(t('阵元 RMS','Element RMS'),ids,[te,re],['Tx','Rx'],{min:0}))+
-        hint(t('收发 RMS 均不超过最大值的 0.1% 视为静默。编号 ','Both RMS values ≤ 0.1% of maximum. Indices ')+(silent.join(', ')||'—'))
+        hint(t('若某阵元的发射与接收 RMS 都不超过全阵列最大值的 0.1%，则标为静默。静默阵元编号 ','An element counts as silent when its transmit and receive RMS values are both at or below 0.1% of the array maximum. Silent element indices ')+(silent.join(', ')||'—'))
     }
     return pair+two(matrix(t('通道 RMS','Channel RMS'),energy),matrix(t('互易差 RMS','Swap error RMS'),difference))+
       (view==='matrix'?wave():plot(t('互换波形','Swapped pair'),series.us,[series.re,trace(frame,rx,tx).re],['T'+tx+' R'+rx,'T'+rx+' R'+tx],{unit:'μs'}))+
@@ -3043,7 +3043,7 @@ function analysisViews(state,ui,k){
       return control(field(t('高于中位数','Above median')+' dB','margin',0,80),field(t('最小间距','Suppression')+' mm','radius',0.1,15,0.1))+
         metrics([t('中位幅值','Median'),fit(r.floor)],[t('门限','Threshold'),fit(r.threshold)],[t('局部峰','Maxima'),r.count],[t('显示峰','Shown'),r.points.length])+
         two(image(t('检出位置','Indications'),A,null,'',{marks:r.points}),card(t('最多显示 24 个峰','Up to 24 peaks'),table(['x / mm','z / mm',amp,'Δ dB'],r.points.map(a=>[fit(a.x),fit(a.z),fit(a.value),fmt(a.above,1)]))))+
-        hint(t('忽略边界像素。中位数为零时，所有正峰均进入筛选。此处门限与独立留出实验的统计门限分开。','Boundary pixels are excluded. A zero median admits all positive peaks. This threshold is separate from the held-out study.'))
+        hint(t('本页不在图像边界找峰。中位数为零时，所有正峰都进入间距筛选。「留出实验」另用空帧统计门限。','This search skips boundary pixels. If the median is zero, all positive peaks enter the spacing check. Held-out detection uses a separate threshold from empty frames.'))
     }
     const coarse=A.peak
     return metrics([t('横向步长','Δx'),fit(A.g.dx),'mm'],[t('深度步长','Δz'),fit(A.g.dz),'mm'],[t('插值','Refined'),q.refined?t('成功','Yes'):t('未采用','No')])+
@@ -3065,13 +3065,13 @@ function analysisViews(state,ui,k){
     const valley=b?Math.min(...y.slice(a.k,b.k+1)):0
     return two(image(beam,A),X.body)+(b?metrics([t('左峰','Left'),fit(pos[a.k]),'mm'],[t('右峰','Right'),fit(pos[b.k]),'mm'],
       [t('间距','Spacing'),fit(pos[b.k]-pos[a.k]),'mm'],[t('相对较弱峰','Valley / weaker'),fmt(db(valley,Math.min(a.value,b.value))),'dB']):bad)+
-      hint(t('这里按幅值自动挑峰，旁瓣也可能被选中。请结合图像核对。','Peak selection uses magnitude. A sidelobe may be selected. Check the image.'))
+      hint(t('自动选峰只看幅值和峰间距。对照图像检查两个峰是否都来自目标，较强的旁瓣也会入选。','The search uses amplitude and peak spacing. Check both peaks against the image, as a strong sidelobe can also qualify.'))
   }
   if(view==='speed'){
     const q=sweepSpeed(frame,x,z,1,7,241)
     return metrics([t('工程声速','Project'),p.b,'mm/μs'],[t('拟合声速','Fitted'),fit(q.estimate),'mm/μs'],['Δb',q.estimate?fit(q.estimate-p.b):'—','mm/μs'])+
       two(image(t('选择参考点','Reference point'),full(),null,'',{marks:mark}),plot(t('幅值与相干因子','Amplitude and coherence'),q.speed,[q.das,q.cf],[amp,'CF'],{min:0,markers:[p.b],unit:'mm/μs'}))+
-      hint(t('只在已知坐标且触发已校准时解释拟合值。改变游标位置可看到位置误差与声速的耦合。','Interpret only at a known point with calibrated timing. Move the cursor to see the position–speed tradeoff.'))
+      hint(t('用拟合结果估计声速前，须确认标靶位置并校准触发时间。把游标移离标靶，观察拟合声速怎样变化。','The estimate requires a known target position and calibrated trigger timing. Move the cursor away from the target to see how position error affects the fitted speed.'))
   }
   if(view==='align'){
     const q=align(frame,x,z,o.gate)
@@ -3093,7 +3093,7 @@ function analysisViews(state,ui,k){
       (!q?bad:metrics(['t₁',fit(q.first),'μs'],['t₂',fit(q.last),'μs'],...(cal?[[t('拟合声速','Fitted speed'),fit(q.b),'mm/μs'],[t('触发偏移','Trigger'),fit(q.offset),'μs']]:
         [['Δt',fit(q.dt),'μs'],[t('法向间距','Spacing'),fit(q.normalSpacing),'mm']]))+
       (cal?pairImages(t('原始','Original'),full(),t('校准后','Calibrated'),maps({b:q.b,offset:q.offset}).das):''))+
-      hint(t('算法选择满足间隔的两个最强包络局部峰。更换工程后请核对峰的位置及深度输入。','The two strongest separated local maxima are used. Verify peak identities and depths after changing projects.'))
+      hint(t('先取包络最强峰，再找与它至少相隔指定时间的最强局部峰。换工程后请核对两处峰位和标定用的深度。','The search takes the strongest local peak in the envelope, then the strongest remaining peak at least the chosen interval away. Check both peaks and any calibration depths after switching projects.'))
   }
   if(view==='pitch'){
     const w=pattern(p,ids,'rect',o.steer),v=pattern(p,ids,'hann',o.steer)
@@ -3128,7 +3128,7 @@ function analysisViews(state,ui,k){
     const r=jitterStudy(p,x,z)
     return metrics([t('每档重复','Draws per level'),r.draws],[t('时偏档位','Levels'),r.mean.length],[t('单程采样','Sample period'),fmt(1000/p.fs),'ns'])+
       plot(t('归一化相干幅值','Normalized amplitude'),r.sigma,[r.mean,r.q05,r.loss],[t('均值','Mean'),'P05',t('低于一半的比例','Fraction below half')],{min:0,max:1,unit:'σ / ns'})+
-      hint(t('仅模拟窄带相位。时偏为独立高斯变量，失效阵元不参与归一化。','Narrowband phase only. Independent Gaussian timing errors. Silent elements excluded.'))
+      hint(t('这里只模拟窄带相位误差。每个阵元的时偏独立服从高斯分布，归一化时只计有效阵元。','The simulation models narrowband phase errors with independent Gaussian delays. Only active elements count toward normalization.'))
   }
   if(view==='fixed'){
     const q=hardwarePixel(frame,x,z,o.scale,o.bits)
@@ -3137,7 +3137,7 @@ function analysisViews(state,ui,k){
       plot(t('八通道分组累加','Packet sums'),q.packets.filter(a=>!a.plane).map((_,i)=>i),[0,1].map(i=>q.packets.filter(a=>a.plane===i).map(v=>v.sum)),['I','Q'])+
       card(t('首批同相分量','First in-phase group'),table(['Lane','s₀','s₁','Q0.8','out'],q.packets[0].interpolated.map((v,i)=>{
         const a=q.packets[0].input;return [i,a.sample0[i],a.sample1[i],a.fractionQ8[i],v]
-      })))+hint(t('输入削顶样点数 ','Clipped inputs ')+q.clipped+' · '+t('组间以软件全精度相加。','Group sums combined in software.'))+
+      })))+hint(t('输入削顶样点数 ','Clipped inputs ')+q.clipped+' · '+t('各组的累加结果由软件按全精度相加。','Software adds the group sums at full precision.'))+
       control(button('packets',t('导出逐批向量','Export packet vectors')))
   }
   throw Error('Unknown view')
@@ -3317,7 +3317,7 @@ function drawControls(){
   const outline=view==='steel'?'<div class="outline"><h3>'+t('本页记录','On this page')+'</h3></div>':''
   aside.innerHTML='<h2>'+(fixed?t('验证记录','Evidence'):t('实验参数','Controls'))+button('reset',t('重置','Reset'),'ghost')+'</h2>'+
     (previous?button('undo',t('↶ 恢复上次工程','↶ Previous project'),'ghost'):'')+
-    (fixed?outline+hint(t('本组读数取自已保存的记录。工程参数只影响仿真和导入的数据。','These records are fixed. Project settings apply to simulated and imported data.'))+
+    (fixed?outline+hint(t('调整工程参数只会影响仿真和导入的数据，这里的验证记录保持不变。','Project settings affect simulations and imported data. The saved records here stay the same.'))+
       '<div class="actions">'+(view==='steel'?button('steel-import',t('导入钢件 CSV','Import steel CSV')):'')+button('jump-focus',t('返回成像','Go to imaging'))+'</div>':(
     block('cursor',t('测量游标','Probe cursor'),coords+choice(t('工程标记','Markers'),'marks',[['off',t('隐藏','Hide')],['on',t('显示','Show')]])+
       choice(t('动态范围','Range'),'range',[24,36,42,54,72].map(q=>[q,q+' dB']))+
@@ -3341,7 +3341,7 @@ function render(){
   const ui=kit(state),view=views.find(q=>q[0]===state.view)
   const sec=current()
   const {p}=state.frame
-  const body=(state.id==='steel' && !state.changed && sec[0]!=='proof'?ui.hint(t('钢件工程是空白导入模板。选择实测复核查看已存读数，或导入原始 CSV。','The steel project is an empty template. See the steel benchmark for stored results or import the data.'),true):'')+experiment(state,ui)
+  const body=(state.id==='steel' && !state.changed && sec[0]!=='proof'?ui.hint(t('钢件工程是空白模板。打开「验证与实测」下的「钢件实测」查看已存读数，或导入原始 CSV 自行重建。','The steel project starts empty. Open Steel benchmark under Evidence to review the saved results, or import the original CSV to reconstruct the image.'),true):'')+experiment(state,ui)
   const row=cases.find(q=>q[1]===state.view)
   document.documentElement.lang=t('zh-CN','en')
   document.title=t(view[1],view[2])+' · EchoLoom 018'
@@ -3515,10 +3515,10 @@ dialog.addEventListener('close',()=>dialog.classList.remove('large'))
 function modal(kind){
   const {button}=kit(state)
   const help=kind==='help'
-  const body=help?'<p>'+t('从顶部选择实验工程。左侧切换方法会保留当前数据，“载入配套示例”会换成对应工程。点击图像移动游标，也可以直接输入坐标。','Choose a project at the top. Navigation retains data. Load example switches projects. Click an image or enter coordinates to move the cursor.')+'</p>'+
-    '<p>'+t('导入 .json 工程、.eloom 复数采集文件或 RF CSV。CSV 使用当前工程的通道数与采样率，首行为 time_us,T0R0,T0R1,…，按发射优先排列。原始工程和波形须分开保存。','Import .json, .eloom complex data or RF CSV. CSV uses the current channel count and rate. Header starts time_us,T0R0,T0R1,… in transmitter-major order. Save project and capture separately.')+'</p>'+
+  const body=help?'<p>'+t('从顶部选择实验工程。切换视图会保留当前数据，点「载入配套示例」会换到对应工程。点图像或直接输入坐标即可移动游标。','Choose a project at the top. Switching views keeps your data. Load example opens the project for that view. Click an image or enter coordinates to move the cursor.')+'</p>'+
+    '<p>'+t('可导入 .json 工程、.eloom 复数采集文件或 RF CSV。导入 RF CSV 前，请核对当前工程的通道数和采样率。首行按发射阵元优先排列，以 time_us,T0R0,T0R1,… 开头。工程和波形需分开保存。','Import a .json project, a complex .eloom capture or an RF CSV file. For CSV, match the channel count and sample rate to the current project. Group the columns by transmitter, starting with time_us,T0R0,T0R1,… Save the project and capture separately.')+'</p>'+
     '<p>'+t('验证与实测组显示独立记录，工程变化不会改变这些记录。成像横轴为 x，纵轴为界面以下深度 z。','Evidence views show fixed records. Image axes are x and depth z below the interface.')+'</p>':
-    '<p>'+t('工程文件只保存参数。复数文件保留整帧数据。图像 CSV 始终导出基准折射 TFM，当前对比数值请选视图报告。','Project files store parameters. IQ files retain samples. Image CSV uses the baseline refracted TFM. Use the view report for comparisons.')+'</p><div class="two">'+
+    '<p>'+t('「工程 JSON」只保存参数，「采集 .eloom」保存整帧复数数据。「基准图像 CSV」始终导出折射 TFM 基准图。要保留当前的对比数值，请选「视图报告 JSON」。','Project JSON saves parameters only. Capture .eloom saves every complex sample. Baseline CSV always exports the reference TFM image with refraction correction. Choose View report JSON to save the current comparison.')+'</p><div class="two">'+
     [['json',t('工程 JSON','Project JSON')],['iq',t('采集 .eloom','Capture .eloom')],['csv','RF CSV'],['grid',t('基准图像 CSV','Baseline CSV')],['report',t('视图报告 JSON','View report JSON')],['png',t('图表 PNG','Plots PNG')]].filter(([id])=>(current()[0]!=='proof'||['report','png'].includes(id)) && (id!=='png'||main.querySelector('canvas'))).map(([id,label])=>button('save-'+id,label)).join('')+'</div>'
   dialog.innerHTML='<div class="stack"><div class="bar"><h2 id="dialog-title">'+t(help?'使用说明':'导出数据',help?'Guide':'Export')+'</h2>'+button('close',t('关闭','Close'))+'</div>'+body+'</div>'
   dialog.showModal()

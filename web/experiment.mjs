@@ -64,8 +64,8 @@ export function experiment(state,ui){
       pairImages(first,A,last,B)+
       metrics([t('游标处 A','At cursor A'),fmt(a.das,4)],[t('游标处 B','At cursor B'),fmt(b.das,4)],[t('相干因子','Coherence'),fmt(b.cf,3)],['B / A',ratio,'dB'])+
       two(cross(A,B,['A','B']),rays())+
-      hint(law==='straight'?t('A 将直线路径按两层厚度分段。B 对每个阵元分别求最短传播时间。','A splits the straight path by layer thickness. B minimizes travel time for each element.'):
-        t('A 用近轴展开估算传播时间。B 对每个阵元分别求最短传播时间。','A uses a paraxial approximation. B minimizes travel time for each element.'))
+      hint(law==='straight'?t('A 假定声路不拐弯，按两层各自的声速分段计时。B 为每个阵元寻找传播时间最短的声路。','A follows a straight line and uses the speed in each layer. B finds the fastest path for each element.'):
+        t('A 用近轴展开估算传播时间。B 为每个阵元寻找传播时间最短的声路。','A approximates travel time near the axis. B finds the fastest path for each element.'))
   }
   if(view==='rays'||view==='delays'){
     const straight=pos.map(e=>timeOf(x-e,z,p.h,p.a,p.b,'straight'))
@@ -82,7 +82,7 @@ export function experiment(state,ui){
     let controls='',opt={},name='',extra=''
     if(view==='coherence'){
       name='TFM × CF'
-      extra=hint(t('CF 是相干和的模平方与加权平均能量之比。低相干部分乘以较小的因子。','CF divides squared coherent magnitude by weighted energy. Low-coherence regions receive smaller factors.'))
+      extra=hint(t('CF 等于相干叠加结果的模平方除以加权平均能量。相干性越低，加权后的幅值就越小。','CF is the squared magnitude of the coherent sum divided by the weighted mean energy. A lower CF reduces the displayed amplitude.'))
     }
     if(view==='mode'){
       const modes=[['diagonal',t('仅对角','Diagonal')],['cross',t('仅非对角','Cross')],['half',t('上三角','Upper triangle')]]
@@ -91,7 +91,7 @@ export function experiment(state,ui){
     if(view==='gain'){
       controls=control(field(t('补偿系数','Compensation')+' dB/(mm·MHz)','gain',0,1,0.005))
       opt={gain:o.gain};name=t('补偿后','Compensated')
-      extra=hint(t('按垂直深度计算往返增益，上限 60 dB。斜程与噪声不会被准确反演。','Vertical-depth gain is capped at 60 dB. This cannot undo noise or correct every oblique path.'))
+      extra=hint(t('往返增益按垂直深度计算，最高 60 dB。斜向声路的实际长度不同，补偿后仍有偏差，噪声也会被放大。','Round-trip gain uses vertical depth and stops at 60 dB. It also boosts noise and cannot fully correct an oblique path.'))
     }
     if(view==='sampling'){
       controls=control(choice(t('对比方法','Compare'),'method',[['nearest',t('最近','Nearest')],['cubic',t('三次','Cubic')]]))
@@ -135,7 +135,7 @@ export function experiment(state,ui){
       const a=at().das,b=silent.length<n?at({exclude:silent}).das:null
       return metrics([t('静默阵元','Silent'),silent.length],[t('未屏蔽','All pairs'),fmt(a,4)],[t('屏蔽后','Masked'),fmt(b,4)])+
         two(matrix(t('通道能量 RMS','Channel RMS'),energy),plot(t('阵元 RMS','Element RMS'),ids,[te,re],['Tx','Rx'],{min:0}))+
-        hint(t('收发 RMS 均不超过最大值的 0.1% 视为静默。编号 ','Both RMS values ≤ 0.1% of maximum. Indices ')+(silent.join(', ')||'—'))
+        hint(t('若某阵元的发射与接收 RMS 都不超过全阵列最大值的 0.1%，则标为静默。静默阵元编号 ','An element counts as silent when its transmit and receive RMS values are both at or below 0.1% of the array maximum. Silent element indices ')+(silent.join(', ')||'—'))
     }
     return pair+two(matrix(t('通道 RMS','Channel RMS'),energy),matrix(t('互易差 RMS','Swap error RMS'),difference))+
       (view==='matrix'?wave():plot(t('互换波形','Swapped pair'),series.us,[series.re,trace(frame,rx,tx).re],['T'+tx+' R'+rx,'T'+rx+' R'+tx],{unit:'μs'}))+
@@ -168,7 +168,7 @@ function analysisViews(state,ui,k){
       return control(field(t('高于中位数','Above median')+' dB','margin',0,80),field(t('最小间距','Suppression')+' mm','radius',0.1,15,0.1))+
         metrics([t('中位幅值','Median'),fit(r.floor)],[t('门限','Threshold'),fit(r.threshold)],[t('局部峰','Maxima'),r.count],[t('显示峰','Shown'),r.points.length])+
         two(image(t('检出位置','Indications'),A,null,'',{marks:r.points}),card(t('最多显示 24 个峰','Up to 24 peaks'),table(['x / mm','z / mm',amp,'Δ dB'],r.points.map(a=>[fit(a.x),fit(a.z),fit(a.value),fmt(a.above,1)]))))+
-        hint(t('忽略边界像素。中位数为零时，所有正峰均进入筛选。此处门限与独立留出实验的统计门限分开。','Boundary pixels are excluded. A zero median admits all positive peaks. This threshold is separate from the held-out study.'))
+        hint(t('本页不在图像边界找峰。中位数为零时，所有正峰都进入间距筛选。「留出实验」另用空帧统计门限。','This search skips boundary pixels. If the median is zero, all positive peaks enter the spacing check. Held-out detection uses a separate threshold from empty frames.'))
     }
     const coarse=A.peak
     return metrics([t('横向步长','Δx'),fit(A.g.dx),'mm'],[t('深度步长','Δz'),fit(A.g.dz),'mm'],[t('插值','Refined'),q.refined?t('成功','Yes'):t('未采用','No')])+
@@ -190,13 +190,13 @@ function analysisViews(state,ui,k){
     const valley=b?Math.min(...y.slice(a.k,b.k+1)):0
     return two(image(beam,A),X.body)+(b?metrics([t('左峰','Left'),fit(pos[a.k]),'mm'],[t('右峰','Right'),fit(pos[b.k]),'mm'],
       [t('间距','Spacing'),fit(pos[b.k]-pos[a.k]),'mm'],[t('相对较弱峰','Valley / weaker'),fmt(db(valley,Math.min(a.value,b.value))),'dB']):bad)+
-      hint(t('这里按幅值自动挑峰，旁瓣也可能被选中。请结合图像核对。','Peak selection uses magnitude. A sidelobe may be selected. Check the image.'))
+      hint(t('自动选峰只看幅值和峰间距。对照图像检查两个峰是否都来自目标，较强的旁瓣也会入选。','The search uses amplitude and peak spacing. Check both peaks against the image, as a strong sidelobe can also qualify.'))
   }
   if(view==='speed'){
     const q=sweepSpeed(frame,x,z,1,7,241)
     return metrics([t('工程声速','Project'),p.b,'mm/μs'],[t('拟合声速','Fitted'),fit(q.estimate),'mm/μs'],['Δb',q.estimate?fit(q.estimate-p.b):'—','mm/μs'])+
       two(image(t('选择参考点','Reference point'),full(),null,'',{marks:mark}),plot(t('幅值与相干因子','Amplitude and coherence'),q.speed,[q.das,q.cf],[amp,'CF'],{min:0,markers:[p.b],unit:'mm/μs'}))+
-      hint(t('只在已知坐标且触发已校准时解释拟合值。改变游标位置可看到位置误差与声速的耦合。','Interpret only at a known point with calibrated timing. Move the cursor to see the position–speed tradeoff.'))
+      hint(t('用拟合结果估计声速前，须确认标靶位置并校准触发时间。把游标移离标靶，观察拟合声速怎样变化。','The estimate requires a known target position and calibrated trigger timing. Move the cursor away from the target to see how position error affects the fitted speed.'))
   }
   if(view==='align'){
     const q=align(frame,x,z,o.gate)
@@ -218,7 +218,7 @@ function analysisViews(state,ui,k){
       (!q?bad:metrics(['t₁',fit(q.first),'μs'],['t₂',fit(q.last),'μs'],...(cal?[[t('拟合声速','Fitted speed'),fit(q.b),'mm/μs'],[t('触发偏移','Trigger'),fit(q.offset),'μs']]:
         [['Δt',fit(q.dt),'μs'],[t('法向间距','Spacing'),fit(q.normalSpacing),'mm']]))+
       (cal?pairImages(t('原始','Original'),full(),t('校准后','Calibrated'),maps({b:q.b,offset:q.offset}).das):''))+
-      hint(t('算法选择满足间隔的两个最强包络局部峰。更换工程后请核对峰的位置及深度输入。','The two strongest separated local maxima are used. Verify peak identities and depths after changing projects.'))
+      hint(t('先取包络最强峰，再找与它至少相隔指定时间的最强局部峰。换工程后请核对两处峰位和标定用的深度。','The search takes the strongest local peak in the envelope, then the strongest remaining peak at least the chosen interval away. Check both peaks and any calibration depths after switching projects.'))
   }
   if(view==='pitch'){
     const w=pattern(p,ids,'rect',o.steer),v=pattern(p,ids,'hann',o.steer)
@@ -253,7 +253,7 @@ function analysisViews(state,ui,k){
     const r=jitterStudy(p,x,z)
     return metrics([t('每档重复','Draws per level'),r.draws],[t('时偏档位','Levels'),r.mean.length],[t('单程采样','Sample period'),fmt(1000/p.fs),'ns'])+
       plot(t('归一化相干幅值','Normalized amplitude'),r.sigma,[r.mean,r.q05,r.loss],[t('均值','Mean'),'P05',t('低于一半的比例','Fraction below half')],{min:0,max:1,unit:'σ / ns'})+
-      hint(t('仅模拟窄带相位。时偏为独立高斯变量，失效阵元不参与归一化。','Narrowband phase only. Independent Gaussian timing errors. Silent elements excluded.'))
+      hint(t('这里只模拟窄带相位误差。每个阵元的时偏独立服从高斯分布，归一化时只计有效阵元。','The simulation models narrowband phase errors with independent Gaussian delays. Only active elements count toward normalization.'))
   }
   if(view==='fixed'){
     const q=hardwarePixel(frame,x,z,o.scale,o.bits)
@@ -262,7 +262,7 @@ function analysisViews(state,ui,k){
       plot(t('八通道分组累加','Packet sums'),q.packets.filter(a=>!a.plane).map((_,i)=>i),[0,1].map(i=>q.packets.filter(a=>a.plane===i).map(v=>v.sum)),['I','Q'])+
       card(t('首批同相分量','First in-phase group'),table(['Lane','s₀','s₁','Q0.8','out'],q.packets[0].interpolated.map((v,i)=>{
         const a=q.packets[0].input;return [i,a.sample0[i],a.sample1[i],a.fractionQ8[i],v]
-      })))+hint(t('输入削顶样点数 ','Clipped inputs ')+q.clipped+' · '+t('组间以软件全精度相加。','Group sums combined in software.'))+
+      })))+hint(t('输入削顶样点数 ','Clipped inputs ')+q.clipped+' · '+t('各组的累加结果由软件按全精度相加。','Software adds the group sums at full precision.'))+
       control(button('packets',t('导出逐批向量','Export packet vectors')))
   }
   throw Error('Unknown view')

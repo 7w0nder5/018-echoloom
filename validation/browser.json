@@ -1,8 +1,8 @@
 {
-  "utc": "2026-12-30T15:09:50+00:00",
+  "utc": "2026-12-30T18:45:10+00:00",
   "playwright": "1.66.1",
   "inputs": {
-    "docs/index.html": "97d2a5a591530ad943c049c38c1a93cf33dcb5ea176c1573e5a7b13a294604d5",
+    "docs/index.html": "4fbd92bc7f016e9d8c1ef27dc95b257fb5922b27cd21c1ba9e7c6df5a61fef8d",
     "validation/browser.py": "359e1f8f302c25ea87256843264861d83c5b85cc7495c841f3f2076dffe0bad3"
   },
   "sweeps": [
@@ -192,17 +192,17 @@
     }
   ],
   "shots": {
-    "overview": "dce2c0eec3eb6265d260896a3802d46cf44ee1c4328957f235cb5e54f761a8c9",
-    "drift": "e6f6a3608b2dcc3fc8b76d2f06d6535ed08ee0325ec8092d3ab9cf0ad61b7131",
-    "twin": "b06ade25c2b1633438dbdb99925db64de1dfe52c5323f3cdbcca9360242a9592",
-    "digital": "f398c7a19e8d1669e7c22e6fffd556310507eadebec10e3817171a4844fb2d16",
-    "steel": "f16ebe237a461395f80502bcb788c2655234df93c73a1e5408af7d2137016d35",
-    "volume": "7a02a2b33adf6be120cd85af71447dee3b48dc780e711fd54dd186e974647337",
-    "migration": "2f5929503b798d593b2b845acea098752a2dc6189616282d87e69063e6ae119f",
-    "inversion": "d68cbb68f61e059da3677fbba7556316441b048157ace9115ab83c3fea561bbf",
-    "holdout": "ac4de2a82d85c1f7318464310fb80cf58ffd2c737a252b09ac50ea9c5fe39cdc",
-    "endurance": "c646abdfe0d89cc8a45b02be6062e903bcc05c4dc7244cf086b3c1cc36dd3a2b",
-    "mobile": "422937fd0cf7d6be70444cb6a9cebbe5f348de9175f13d2210809c335fba9129"
+    "overview": "46b754ff2e94a389f8269d2510b5c8d3601690f924d31028676763642060eb2b",
+    "drift": "9f299cb8708491d67ebefe72b6cefa7386a071e9d900c3557a221925ed3e70ab",
+    "twin": "27e71d215b993c5384ef42eac265929bd08b508d502779a4941c7e03105289f9",
+    "digital": "354d51adce349847a43a393641bd605c3e9e4a2ca412740aa56b04f729046ec1",
+    "steel": "4a5385429f0e535e039af4e3bfc8c2253cfa751ef16b1b2a7ae172ec173dfb68",
+    "volume": "0bf4da5dba2b51b8f1796f16bcc2537128340191e42c5d89e421c96ef81f95f8",
+    "migration": "f9ed824228cd5803ddb57f6990a0eb67c5cefec0557595ede2ea5d5070539277",
+    "inversion": "d32ed4fb66ab0e91f5fc8648a175b0d9b188b2251048ddcf72e8179917a9a960",
+    "holdout": "1c2982a593effe5ff1b8e84fc164f05e85464863936d5773681a897699b5fb8d",
+    "endurance": "633869d752cdf26ae1556ff6cbbc699e9ae6e74f6d1a83df402b2047bbe162a5",
+    "mobile": "bd2a3e462eb19ac9edeb13520b017881d086f194858446c44a655a9ed32c556b"
   },
   "downloads": {
     "json": 467,
@@ -250,6 +250,6 @@
   "immersionReplay": true,
   "interiorReplay": true,
   "steelHoldout": true,
-  "endUtc": "2026-12-30T15:11:10+00:00",
-  "elapsed": 80.34400000000096
+  "endUtc": "2026-12-30T18:46:29+00:00",
+  "elapsed": 79.29700000000048
 }

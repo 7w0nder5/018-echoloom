@@ -120,7 +120,7 @@ function drawControls(){
   const outline=view==='steel'?'<div class="outline"><h3>'+t('本页记录','On this page')+'</h3></div>':''
   aside.innerHTML='<h2>'+(fixed?t('验证记录','Evidence'):t('实验参数','Controls'))+button('reset',t('重置','Reset'),'ghost')+'</h2>'+
     (previous?button('undo',t('↶ 恢复上次工程','↶ Previous project'),'ghost'):'')+
-    (fixed?outline+hint(t('本组读数取自已保存的记录。工程参数只影响仿真和导入的数据。','These records are fixed. Project settings apply to simulated and imported data.'))+
+    (fixed?outline+hint(t('调整工程参数只会影响仿真和导入的数据，这里的验证记录保持不变。','Project settings affect simulations and imported data. The saved records here stay the same.'))+
       '<div class="actions">'+(view==='steel'?button('steel-import',t('导入钢件 CSV','Import steel CSV')):'')+button('jump-focus',t('返回成像','Go to imaging'))+'</div>':(
     block('cursor',t('测量游标','Probe cursor'),coords+choice(t('工程标记','Markers'),'marks',[['off',t('隐藏','Hide')],['on',t('显示','Show')]])+
       choice(t('动态范围','Range'),'range',[24,36,42,54,72].map(q=>[q,q+' dB']))+
@@ -144,7 +144,7 @@ function render(){
   const ui=kit(state),view=views.find(q=>q[0]===state.view)
   const sec=current()
   const {p}=state.frame
-  const body=(state.id==='steel' && !state.changed && sec[0]!=='proof'?ui.hint(t('钢件工程是空白导入模板。选择实测复核查看已存读数，或导入原始 CSV。','The steel project is an empty template. See the steel benchmark for stored results or import the data.'),true):'')+experiment(state,ui)
+  const body=(state.id==='steel' && !state.changed && sec[0]!=='proof'?ui.hint(t('钢件工程是空白模板。打开「验证与实测」下的「钢件实测」查看已存读数，或导入原始 CSV 自行重建。','The steel project starts empty. Open Steel benchmark under Evidence to review the saved results, or import the original CSV to reconstruct the image.'),true):'')+experiment(state,ui)
   const row=cases.find(q=>q[1]===state.view)
   document.documentElement.lang=t('zh-CN','en')
   document.title=t(view[1],view[2])+' · EchoLoom 018'
@@ -318,10 +318,10 @@ dialog.addEventListener('close',()=>dialog.classList.remove('large'))
 function modal(kind){
   const {button}=kit(state)
   const help=kind==='help'
-  const body=help?'<p>'+t('从顶部选择实验工程。左侧切换方法会保留当前数据，“载入配套示例”会换成对应工程。点击图像移动游标，也可以直接输入坐标。','Choose a project at the top. Navigation retains data. Load example switches projects. Click an image or enter coordinates to move the cursor.')+'</p>'+
-    '<p>'+t('导入 .json 工程、.eloom 复数采集文件或 RF CSV。CSV 使用当前工程的通道数与采样率，首行为 time_us,T0R0,T0R1,…，按发射优先排列。原始工程和波形须分开保存。','Import .json, .eloom complex data or RF CSV. CSV uses the current channel count and rate. Header starts time_us,T0R0,T0R1,… in transmitter-major order. Save project and capture separately.')+'</p>'+
+  const body=help?'<p>'+t('从顶部选择实验工程。切换视图会保留当前数据，点「载入配套示例」会换到对应工程。点图像或直接输入坐标即可移动游标。','Choose a project at the top. Switching views keeps your data. Load example opens the project for that view. Click an image or enter coordinates to move the cursor.')+'</p>'+
+    '<p>'+t('可导入 .json 工程、.eloom 复数采集文件或 RF CSV。导入 RF CSV 前，请核对当前工程的通道数和采样率。首行按发射阵元优先排列，以 time_us,T0R0,T0R1,… 开头。工程和波形需分开保存。','Import a .json project, a complex .eloom capture or an RF CSV file. For CSV, match the channel count and sample rate to the current project. Group the columns by transmitter, starting with time_us,T0R0,T0R1,… Save the project and capture separately.')+'</p>'+
     '<p>'+t('验证与实测组显示独立记录，工程变化不会改变这些记录。成像横轴为 x，纵轴为界面以下深度 z。','Evidence views show fixed records. Image axes are x and depth z below the interface.')+'</p>':
-    '<p>'+t('工程文件只保存参数。复数文件保留整帧数据。图像 CSV 始终导出基准折射 TFM，当前对比数值请选视图报告。','Project files store parameters. IQ files retain samples. Image CSV uses the baseline refracted TFM. Use the view report for comparisons.')+'</p><div class="two">'+
+    '<p>'+t('「工程 JSON」只保存参数，「采集 .eloom」保存整帧复数数据。「基准图像 CSV」始终导出折射 TFM 基准图。要保留当前的对比数值，请选「视图报告 JSON」。','Project JSON saves parameters only. Capture .eloom saves every complex sample. Baseline CSV always exports the reference TFM image with refraction correction. Choose View report JSON to save the current comparison.')+'</p><div class="two">'+
     [['json',t('工程 JSON','Project JSON')],['iq',t('采集 .eloom','Capture .eloom')],['csv','RF CSV'],['grid',t('基准图像 CSV','Baseline CSV')],['report',t('视图报告 JSON','View report JSON')],['png',t('图表 PNG','Plots PNG')]].filter(([id])=>(current()[0]!=='proof'||['report','png'].includes(id)) && (id!=='png'||main.querySelector('canvas'))).map(([id,label])=>button('save-'+id,label)).join('')+'</div>'
   dialog.innerHTML='<div class="stack"><div class="bar"><h2 id="dialog-title">'+t(help?'使用说明':'导出数据',help?'Guide':'Export')+'</h2>'+button('close',t('关闭','Close'))+'</div>'+body+'</div>'
   dialog.showModal()
