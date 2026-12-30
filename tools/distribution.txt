@@ -84,6 +84,7 @@ src/wall.mjs
 src/wave.mjs
 tests/analysis.test.mjs
 tests/cli.test.mjs
+tests/display.test.mjs
 tests/fixed.test.mjs
 tests/formats.test.mjs
 tests/immersion.test.mjs

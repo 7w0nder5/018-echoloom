@@ -57,7 +57,7 @@ function setFrame(frame,reset=false){
       firings:Math.ceil(p.n/3),bits:19,scale:16384,frameIndex:1}
     state.cursor={x:q?.x??0,z:q?.z??(p.top+p.bottom)/2}
   }
-  if(reset)Object.assign(state.o,{steelSplit:'outer',steelGate:'broad',interiorIndex:3,dropDb:12,toleranceMm:2,mesh:1,blindSeed:blind?.witnesses['2-4-1']??1500000000,level:0.12,raySeed:soak?.worst??30000000,quantile:0.99})
+  if(reset)Object.assign(state.o,{steelSplit:'outer',steelGate:'broad',interiorIndex:3,weldGrid:'grid',weldPeak:0,dropDb:12,toleranceMm:2,mesh:1,blindSeed:blind?.witnesses['2-4-1']??1500000000,level:0.12,raySeed:soak?.worst??30000000,quantile:0.99})
   resetVolume(state,reset)
   const o=state.o
   o.tx=Math.min(p.n-1,o.tx);o.rx=Math.min(p.n-1,o.rx)
@@ -99,7 +99,7 @@ function drawNav(){
     const start=offset;offset+=items.length
     return '<button class="section'+(active?' active':'')+'" data-view="'+(active?state.view:items[0][0])+'" aria-expanded="'+active+'">'+icon(key)+t(zh,en)+'<small>'+String(items.length).padStart(2,'0')+'</small></button>'+
       (active?'<div class="sub">'+items.map(([id,a,b],i)=>'<button data-view="'+id+'"'+(id===state.view?' aria-current="page"':'')+'><span>'+String(start+i+1).padStart(2,'0')+'</span>'+t(a,b)+'</button>').join('')+'</div>':'')
-  }).join('')+'<div class="note">FMC　/　TFM　/　NDT<br>v1.0.0　·　'+views.length+' '+t('视图','views')+'</div>'
+  }).join('')+'<div class="note">EchoLoom 018<br>'+views.length+' '+t('视图','views')+'</div>'
 }
 function drawControls(){
   const {frame,cursor,view,o}=state
@@ -117,10 +117,11 @@ function drawControls(){
     '<button aria-label="'+t('移除','Remove')+' P'+(i+1)+'" data-remove="'+i+'">×</button></div>').join('')
   const keys='<div class="point"><small>x / mm</small><small>z / mm</small><small>'+t('幅值','Level')+'</small></div>'
   const fixed=current()[0]==='proof'
-  aside.innerHTML='<h2>'+t('实验参数','Controls')+button('reset',t('重置','Reset'),'ghost')+'</h2>'+
+  const outline=view==='steel'?'<div class="outline"><h3>'+t('本页记录','On this page')+'</h3></div>':''
+  aside.innerHTML='<h2>'+(fixed?t('验证记录','Evidence'):t('实验参数','Controls'))+button('reset',t('重置','Reset'),'ghost')+'</h2>'+
     (previous?button('undo',t('↶ 恢复上次工程','↶ Previous project'),'ghost'):'')+
-    (fixed?hint(t('独立验证记录。切换至成像视图后可编辑工程。','Fixed evidence. Switch to imaging to edit the project.'))+
-      '<div class="actions">'+(view==='steel'?button('steel-import',t('导入钢件 CSV','Import steel CSV')):'')+button('jump-focus',t('查看当前工程','View project'))+'</div>':(
+    (fixed?outline+hint(t('本组读数取自已保存的记录。工程参数只影响仿真和导入的数据。','These records are fixed. Project settings apply to simulated and imported data.'))+
+      '<div class="actions">'+(view==='steel'?button('steel-import',t('导入钢件 CSV','Import steel CSV')):'')+button('jump-focus',t('返回成像','Go to imaging'))+'</div>':(
     block('cursor',t('测量游标','Probe cursor'),coords+choice(t('工程标记','Markers'),'marks',[['off',t('隐藏','Hide')],['on',t('显示','Show')]])+
       choice(t('动态范围','Range'),'range',[24,36,42,54,72].map(q=>[q,q+' dB']))+
       (current()[0]==='volume'?'<p>65 × 33 × 57 SAFT</p>':choice(t('成像网格','Grid'),'density',[[0.5,'65 × 57'],[1,'129 × 113'],[2,'257 × 225']])))+
@@ -148,10 +149,29 @@ function render(){
   document.documentElement.lang=t('zh-CN','en')
   document.title=t(view[1],view[2])+' · EchoLoom 018'
   drawHeader();drawNav();drawControls()
-  main.innerHTML='<div class="title"><div><div class="eyebrow">'+t(sec[1],sec[2])+'　/　'+sec[0].toUpperCase()+'　'+String(views.indexOf(view)+1).padStart(2,'0')+'</div><h1>'+t(view[1],view[2])+'</h1><p>'+t(view[3],view[4])+'</p></div>'+
+  nav.setAttribute('aria-label',t('分析视图','Analysis views'))
+  document.body.dataset.view=state.view
+  for(const name of ['menu','settings']){
+    header.querySelector('[data-action="'+name+'"]').setAttribute('aria-expanded',String(document.body.classList.contains(name)))
+  }
+  main.innerHTML='<div class="title"><div><div class="eyebrow">'+t(sec[1],sec[2])+'　'+String(views.indexOf(view)+1).padStart(2,'0')+'</div><h1>'+t(view[1],view[2])+'</h1><p>'+t(view[3],view[4])+'</p></div>'+
     (row && row[0]!==state.id && sec[0]!=='proof'?action('demo',t('载入配套示例','Load example')):'')+'</div>'+
     '<div class="stack">'+body+'</div><footer>'+(sec[0]==='proof'?'EchoLoom · 018':sec[0]==='volume'?'SAFT · '+p.f+' MHz':p.n+' × '+p.n+' FMC　·　'+p.f+' MHz　·　'+state.frame.length+' '+t('样点 / 道','samples / trace'))+
     '<span class="grow"></span>'+t('研究与教学用途 · 不用于工件放行','Research and teaching only · No acceptance decisions')+'</footer>'
+  const outline=aside.querySelector('.outline')
+  if(outline){
+    const targets=[main.querySelector('.control'),...main.querySelectorAll('section.card>h2, h2.break')]
+    for(const el of targets){
+      const item=document.createElement('button')
+      item.textContent=el.tagName==='H2'?el.textContent:t('水浸截面','Immersion sections')
+      item.addEventListener('click',()=>{
+        panels()
+        el.scrollIntoView({block:'start'})
+        el.tabIndex=-1;el.focus({preventScroll:true})
+      })
+      outline.append(item)
+    }
+  }
   state.plots=ui.plots
   paint()
 }
@@ -159,7 +179,18 @@ function showError(e){
   const box=$('#error')
   box.textContent=String(e.message||e).slice(0,220)+'　×';box.hidden=false
 }
+function panels(next){
+  for(const name of ['menu','settings']){
+    const open=name===next&&!document.body.classList.contains(name)
+    document.body.classList.toggle(name,open)
+    header.querySelector('[data-action="'+name+'"]').setAttribute('aria-expanded',String(open))
+  }
+}
 function change(fn,top=false){
+  const ref=document.activeElement
+  const match=['data-opt','data-key','data-cursor','data-action','data-peak'].find(key=>ref?.hasAttribute(key))
+  const table=ref?.closest('.tablewrap')
+  const oldPosition=table&&[table.scrollTop,table.scrollLeft]
   const saved={...state,o:{...state.o},cursor:{...state.cursor}}
   const last=previous
   try{
@@ -168,7 +199,19 @@ function change(fn,top=false){
     render()
     const hash='#'+state.id+'/'+state.view
     if(location.hash!==hash)history.replaceState(null,'',hash)
-    if(top){scrollTo(0,0);document.body.classList.remove('menu','settings')}
+    if(top){
+      scrollTo(0,0);panels()
+      if(ref!==document.body)main.focus({preventScroll:true})
+    }else if(match){
+      const key=ref.getAttribute(match)
+      const after=[...document.querySelectorAll('['+match+']')].find(el=>el.getAttribute(match)===key)
+      const nextTable=after?.closest('.tablewrap')
+      if(oldPosition&&nextTable){
+        nextTable.scrollTop=oldPosition[0]
+        nextTable.scrollLeft=oldPosition[1]
+      }
+      after?.focus({preventScroll:true})
+    }
   }catch(e){
     previous=last;Object.assign(state,saved);state.cache.clear()
     render();showError(e)
@@ -202,22 +245,76 @@ function exportFile(kind){
       plots:state.plots.map(({data})=>data)},(k,v)=>ArrayBuffer.isView(v)?Array.from(v):v,2))
   }
   if(kind==='png'){
-    const plots=[...main.querySelectorAll('canvas')]
+    // Render anew at a known size. A phone export has the same samples,
+    // axes and type size as an export made on a wide monitor.
+    const plots=[...main.querySelectorAll('canvas')].map(el=>{
+      const {fn,data}=state.plots[Number(el.dataset.plot)]
+      const page=document.createElement('canvas')
+      page.exportWidth=760
+      fn(page,data)
+      const figure=el.closest('figure')
+      const readout=figure?.querySelector('.panelhead small')?.innerText??''
+      const caption=figure?.querySelector('figcaption')?.innerText??''
+      const legend=[...(figure?.querySelectorAll('.legend span')??[])].map(s=>({
+        label:s.innerText,color:s.querySelector('i').style.backgroundColor
+      }))
+      return {page,title:el.getAttribute('aria-label'),note:[readout,caption].filter(Boolean).join('   '),legend}
+    })
     requireValue(plots.length,t('本视图没有画布','No canvas'))
+    const extra=state.view==='steel'?[
+      'University of Bristol, Paul Wilcox, Anthony Croxford, Jie Zhang, Rhodri Bevan and Nicolas Budyn. Contact steel data by Xiaoyu Sun.',
+      'Contains information licensed under the Non-Commercial Government Licence v2.0.',
+      'https://www.nationalarchives.gov.uk/doc/non-commercial-government-licence/version/2/',
+      'https://doi.org/10.5523/bris.1c46xjhyp8dz221zsfg622y8r9'
+    ]:[]
     const canvas=document.createElement('canvas')
-    canvas.width=Math.max(...plots.map(el=>el.width),620)
-    canvas.height=plots.reduce((h,el)=>h+el.height+46,0)
+    canvas.width=1600
+    canvas.height=plots.reduce((h,q)=>h+q.page.height+90,126+extra.length*34)
     const c=canvas.getContext('2d')
     c.fillStyle='#fff';c.fillRect(0,0,canvas.width,canvas.height)
-    c.font='18px sans-serif';c.fillStyle='#123345'
-    let y=0
-    for(const el of plots){
-      c.fillText('EchoLoom   /   '+el.getAttribute('aria-label'),18,y+29)
-      c.drawImage(el,0,y+46);y+=el.height+46
+    c.fillStyle='#24363b';c.font='600 34px Cambria,"Noto Serif SC",serif'
+    c.fillText(document.title,40,58)
+    if(state.view==='steel'){
+      const params=[...main.querySelectorAll('.control select')].map(el=>el.selectedOptions[0].textContent)
+      c.font='24px "Noto Sans SC",sans-serif'
+      c.fillText(params.join('    '),520,58,1040)
     }
-    canvas.toBlob(blob=>{if(blob)download('EchoLoom-'+state.view+'.png',blob,'image/png')})
+    let y=96
+    for(const {page,title,note,legend} of plots){
+      c.fillStyle='#9ba4a7';c.fillRect(40,y,1520,1)
+      c.fillStyle='#20252a';c.font='600 30px "Noto Serif SC",serif'
+      c.fillText(title,40,y+47,700)
+      c.fillStyle='#394750';c.font='24px Consolas,"Noto Sans SC",sans-serif'
+      c.textAlign='right'
+      if(legend.length){
+        const slot=780/legend.length
+        legend.forEach(({label,color},i)=>{
+          const right=1560-slot*(legend.length-i-1)
+          c.fillStyle=color
+          c.fillText(label,right,y+47,slot-60)
+          c.fillRect(right-Math.min(slot-60,c.measureText(label).width)-40,y+36,30,4)
+        })
+      }else c.fillText(note,1560,y+47,780)
+      c.textAlign='left'
+      c.drawImage(page,40,y+64);y+=page.height+90
+    }
+    c.font='21px "Segoe UI",sans-serif'
+    for(const line of extra){c.fillText(line,40,y+23,1520);y+=34}
+    const filename='EchoLoom-'+state.view+'.png'
+    canvas.toBlob(blob=>{if(blob)download(filename,blob,'image/png')})
   }
 }
+function inspectMap(index){
+  const item=state.plots[index],source=main.querySelector('[data-plot="'+index+'"]')
+  const name=source.getAttribute('aria-label')
+  const {button}=kit(state)
+  dialog.classList.add('large')
+  dialog.innerHTML='<div class="bar"><h2 id="dialog-title">'+name+'</h2>'+button('close',t('关闭','Close'))+'</div><div class="enlargement" tabindex="0"><canvas role="img" aria-label="'+name+'"></canvas></div><p></p>'
+  dialog.querySelector('p').textContent=source.parentElement.querySelector('figcaption').textContent
+  dialog.showModal()
+  item.fn(dialog.querySelector('canvas'),item.data)
+}
+dialog.addEventListener('close',()=>dialog.classList.remove('large'))
 function modal(kind){
   const {button}=kit(state)
   const help=kind==='help'
@@ -226,7 +323,7 @@ function modal(kind){
     '<p>'+t('验证与实测组显示独立记录，工程变化不会改变这些记录。成像横轴为 x，纵轴为界面以下深度 z。','Evidence views show fixed records. Image axes are x and depth z below the interface.')+'</p>':
     '<p>'+t('工程文件只保存参数。复数文件保留整帧数据。图像 CSV 始终导出基准折射 TFM，当前对比数值请选视图报告。','Project files store parameters. IQ files retain samples. Image CSV uses the baseline refracted TFM. Use the view report for comparisons.')+'</p><div class="two">'+
     [['json',t('工程 JSON','Project JSON')],['iq',t('采集 .eloom','Capture .eloom')],['csv','RF CSV'],['grid',t('基准图像 CSV','Baseline CSV')],['report',t('视图报告 JSON','View report JSON')],['png',t('图表 PNG','Plots PNG')]].filter(([id])=>(current()[0]!=='proof'||['report','png'].includes(id)) && (id!=='png'||main.querySelector('canvas'))).map(([id,label])=>button('save-'+id,label)).join('')+'</div>'
-  dialog.innerHTML='<div class="stack"><div class="bar"><h2>'+t(help?'使用说明':'导出数据',help?'Guide':'Export')+'</h2>'+button('close',t('关闭','Close'))+'</div>'+body+'</div>'
+  dialog.innerHTML='<div class="stack"><div class="bar"><h2 id="dialog-title">'+t(help?'使用说明':'导出数据',help?'Guide':'Export')+'</h2>'+button('close',t('关闭','Close'))+'</div>'+body+'</div>'
   dialog.showModal()
 }
 
@@ -234,7 +331,9 @@ document.addEventListener('click',event=>{
   if(event.target===$('#error')){$('#error').hidden=true;return}
   const el=event.target.closest('button,canvas[data-pick]')
   if(!el)return
-  const {action:key,pick,remove,view}=el.dataset
+  const {action:key,pick,remove,view,peak,zoom}=el.dataset
+  if(zoom!==undefined){inspectMap(Number(zoom));return}
+  if(peak!==undefined){change(()=>{state.o.weldPeak=Number(peak)});return}
   if(key===undefined&&pick===undefined&&remove===undefined&&view===undefined)return
   if(view){change(()=>{state.view=view},true);return}
   if(remove!==undefined){change(()=>{
@@ -247,6 +346,11 @@ document.addEventListener('click',event=>{
     const rect=el.getBoundingClientRect()
     const q=el.hit(event.clientX-rect.left,event.clientY-rect.top)
     change(()=>{
+      if(pick==='weld'){
+        const retained=interior.records[state.o.interiorIndex].maps.fermat.peaks.filter(p=>p.dropDb<=state.o.dropDb)
+        const distance=p=>Math.hypot(q.x-p.x,q.z-p.z)
+        state.o.weldPeak=retained.reduce((best,p,i)=>distance(p)<distance(retained[best])?i:best,0)
+      }
       if(pick==='xy')state.cursor=q
       if(pick==='plan'){state.cursor.x=q.x;state.o.plane=Math.round(2*q.z)/2}
       if(pick==='side'){state.o.plane=Math.round(2*q.x)/2;state.cursor.z=q.z}
@@ -256,8 +360,7 @@ document.addEventListener('click',event=>{
     return
   }
   if(key==='menu'||key==='settings'){
-    document.body.classList.remove(key==='menu'?'settings':'menu')
-    document.body.classList.toggle(key);return
+    panels(key);return
   }
   if(key==='close'){dialog.close();return}
   if(key==='export'||key==='help'){modal(key);return}
@@ -317,6 +420,7 @@ document.addEventListener('change',async event=>{
   change(()=>{
     if(el.type==='number')requireValue(v!=='' && el.validity.valid,t('数值超出范围','Invalid value'))
     if(d.opt){
+      if(d.opt==='interiorIndex'||d.opt==='dropDb')state.o.weldPeak=0
       const old=state.o[d.opt]
       state.o[d.opt]=typeof old==='number'?Number(v):v
     }else if(d.cursor){
@@ -333,7 +437,7 @@ document.addEventListener('change',async event=>{
   })
 })
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape')document.body.classList.remove('menu','settings')
+  if(e.key==='Escape'&&!dialog.open)panels()
   if(e.key==='Enter' && e.target.matches('input:not([type=file])'))e.target.blur()
 })
 bindFinder(()=>({

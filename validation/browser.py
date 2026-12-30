@@ -163,11 +163,43 @@ with sync_playwright() as pw:
         assert metric in pg.locator('main').inner_text()
     for metric in ['23.75','19.75','19.25','12.82','21.68','3 / 1 / 5']:
         assert metric in pg.locator('main').inner_text(),metric
-    pg.locator('[data-opt="dropDb"]').select_option('18')
+    # The imported figure and the peak list are intentionally separate.
+    # Display quantization cannot change the score at the narrow cutoff.
+    for db,kept in [('12.8',1),('12.82',2),('18',5)]:
+        pg.locator('[data-opt="dropDb"]').select_option(db)
+        assert pg.locator('[data-peak]').count()==kept
+    pg.locator('[data-peak="1"]').evaluate('el=>el.click()')
+    assert pg.locator('[data-peak="1"]').get_attribute('aria-pressed')=='true'
+    assert '(59.50, 30.00)' in pg.locator('figure:has([data-pick="weld"])').inner_text()
+    pg.locator('[data-opt="weldGrid"]').select_option('preview')
+    assert '103 × 61' in pg.locator('main').inner_text()
+    assert pg.locator('[data-peak]').count()==5
+    pg.locator('[data-opt="weldGrid"]').select_option('grid')
+    assert '205 × 121' in pg.locator('main').inner_text()
+    assert '24,805' in pg.locator('main').inner_text()
+    assert '(53.75, 4.50)' in pg.locator('main').inner_text()
+    pg.locator('figure:has([data-pick="weld"]) [data-zoom]').evaluate('el=>el.click()')
+    assert pg.locator('dialog.large canvas').is_visible()
+    click('close')
+    click('export')
+    with pg.expect_download() as result:
+        click('save-png')
+    image=target/'steel-export.png'
+    result.value.save_as(image)
+    with image.open('rb') as f:
+        header=f.read(24)
+    assert header[:8]==b'\x89PNG\r\n\x1a\n'
+    assert int.from_bytes(header[16:20],'big')==1600
+    assert int.from_bytes(header[20:24],'big')>2000
+    report['upperReplay']=True
     for metric in ['2 / 0 / 3','4 / 0 / 15']:
         assert metric in pg.locator('main').inner_text(),metric
     pg.locator('[data-opt="interiorIndex"]').select_option('0')
     assert '45.50, 5.00' in pg.locator('main').inner_text()
+    last=pg.locator('[data-peak]').last
+    last.click()
+    assert last.get_attribute('aria-pressed')=='true'
+    assert last.evaluate("b=>b.closest('.tablewrap').scrollTop>0")
     pg.locator('[data-opt="toleranceMm"]').select_option('0.5')
     assert '4 / 0 / 15' not in pg.locator('main').inner_text()
     pg.locator('[data-opt="toleranceMm"]').select_option('2')
@@ -229,6 +261,12 @@ with sync_playwright() as pw:
     pg.locator('#project').select_option('refraction')
     shot('mobile')
     sweep(360,780,'en')
+    for width in [320,390,870,1140,1280]:
+        pg.set_viewport_size({'width':width,'height':844})
+        pg.locator('#project').select_option('steel')
+        pg.locator('[data-opt="dropDb"]').select_option('18')
+        check('weld-'+str(width))
+        assert pg.locator('[data-peak]').count()==5
     assert not failures,failures
     browser.close()
 report.update(endUtc=stamp(),elapsed=time.monotonic()-start)

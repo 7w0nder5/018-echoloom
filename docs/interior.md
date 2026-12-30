@@ -1,10 +1,10 @@
-# 换到焊件上，第二条夹渣还能定位吗？
+# 水浸钢件的五个截面与焊缝峰位
 
 [中文交互页](https://7w0nder5.github.io/018-echoloom/#steel) · [English replay](https://7w0nder5.github.io/018-echoloom/?lang=en#steel) · [Results in English](#reading-the-results) · [获取原始文件及复算](#replay)
 
 选焊件 B 的 b 截面，深度容差保持 ±2 mm。上方反射的峰深为 19.75 mm。下方 30.00 mm 处还有一个峰，幅值比主峰低 **12.82 dB**。相对主峰下限从 −12 调到 −18 dB 后，多保留了这个峰和另外三个峰。查看对照区时，无论怎样调相对阈值，最强峰都会留下来。
 
-## 哪些记录可以用来核对位置？
+## 三组工件的位置依据
 
 | 工件与测量 | 独立的位置依据 | 纵波折射主峰 (x, z) / mm | 可以报告的结果 |
 |---|---|---|---|
@@ -42,9 +42,17 @@ A 的对照截面用于原论文的噪声估计。原作者对显微切片、CT 
 2. 128 阵元，间距 0.3 mm，中心频率 5 MHz，每道 3,000 点，25 MS/s。A 和 B 采用原论文表 I、IV 的水速 1.485、1.473 mm/μs，纵波声速 5.833、5.877 mm/μs，设备延迟 0.580、0.425 μs。采集起点分别为 55.4、51.92 μs。B 的采集期间水速随温度变化，本次固定表值。B 的高增益帧含接近满量程的强回波，不跨工件比较绝对幅值。
 3. 低增益前壁与内部信号分别处理。先对内部互易通道取均值，保留含对角线的 8,256 道。四阶 Butterworth 带通 2–8 MHz，前后向滤波，补到 4,096 点取 Hilbert 解析信号。由前壁 128 道自收包络峰拟合单一平面的高度、倾角。焊件实际表面有起伏，局部平面会引入几何误差。
 4. 首阵元投影为局部 x 原点，前壁为 z 零点。A 取 x = 45–75、z = 5–26 mm，B 取 x = 35–86、z = 5–35 mm。步长 0.25 mm，每幅分别为 10,285、24,805 像素。范围覆盖公开成像区的内部，并避开壁面。每像素对复数波形线性插值，互易项加倍，相干叠加后取模。所有像素要求完整孔径，未按设计深度裁剪或选峰。
-5. 用独立的水平慢度二分法复算折射到时，展开完整互易矩阵，逐个核对入档峰值幅度。复核覆盖保留峰，未独立重算全部像素。预览每 2 × 2 网格取最大值，按 0.25 dB 量化，截断于 −48 dB。页面十字线和评分均取自量化前的完整网格。
+5. 用独立的水平慢度二分法复算折射到时，展开完整互易矩阵，逐个核对入档峰值幅度。复核覆盖保留峰，未独立重算全部像素。网页默认逐点显示，保留原空间网格。可切换到每 2 × 2 网格取最大值的预览，两者均按 0.25 dB 量化，截断于 −48 dB。页面十字线和评分取自量化前的完整峰表。b 截面的 30.00 mm 峰低于主峰 12.819199 dB，显示时读作 12.75 dB。把门限设置为 −12.8 dB 时，这个峰不入表。放宽到 −12.82 dB 后入表。
 
 [采集校验](../validation/interior.py) · [网格重建](../validation/interior.mjs) · [局部峰与评分](../src/interior.mjs) · [参考深度与交互](../web/interior.mjs) · [峰表和预览](../validation/interior.json)
+
+## Upper edge
+
+在 [B · b 截面](https://7w0nder5.github.io/018-echoloom/#steel)保留同一份前壁、内部回波、探头姿态和介质参数，把 z 起点从 5.00 改成 3.50 mm。其他成像边界不变，步长仍为 0.25 mm。折射声路对 205 × 127 个点完整重算，检查所有通道均覆盖。重叠区域的 24,805 个双精度浮点数逐字节一致，归一化基准保持为 (58.25, 19.75) mm 的主峰。
+
+固定下限 −18 dB，前后各保留五个峰。主峰和 (59.50, 30.00) mm 处的峰都没变，原来在 z = 5.00 mm 的三个点都不再满足局部最大值条件。新表额外收录 (35.00, 3.50)、(49.50, 3.50)、(53.75, 4.50) mm。取两图上部 x = 35–61 mm 的区间并排显示，虚线标出原始上沿。两处新峰仍然触及上边缘。这个试验只能说明峰表对成像范围敏感，不能区分各峰对应的物理来源。
+
+The extended grid shares the original amplitude reference. All 24,805 overlapping samples are byte-identical. At −18 dB, both grids retain five peaks. Three peaks at the old upper boundary drop out and three new ones enter. The independent check replays every retained peak on both grids.
 
 ## Reading the results
 
@@ -61,10 +69,10 @@ University of Bristol, Paul Wilcox, Anthony Croxford, Jie Zhang, Rhodri Bevan an
 - [2019 aluminium data](https://doi.org/10.5523/bris.2plergoban2sh2dhqy1q122e1d) · [MAT files and separate replay](immersion.md)
 - [2020 stainless steel and weld data](https://doi.org/10.5523/bris.1c46xjhyp8dz221zsfg622y8r9) · [Positions and gain settings](https://data.bris.ac.uk/datasets/1c46xjhyp8dz221zsfg622y8r9/readme.txt) · [File names, byte ranges and SHA-256](../validation/interior-files.json)
 
-No raw data is needed for the peak tests, offline page or archive audit. Use Node 22 or 24. For raw replay we used Node 24, Python 3.12, NumPy 2.5.5, SciPy 1.18.1 and h5py 3.16.0.
+No raw data is needed for the peak tests, offline page or archive audit. Use Node 22 or 24. For raw replay we used Node 24, Python 3.12, NumPy 2.5.3, SciPy 1.18.1 and h5py 3.16.0.
 
 ```sh
-node --test tests/interior.test.mjs
+node --test tests/interior.test.mjs tests/display.test.mjs
 node validation/audit.mjs
 python -B validation/interior.py --commands
 ```

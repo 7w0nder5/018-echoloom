@@ -4,7 +4,8 @@ EchoLoom 018 · 1.0.0
 点击图像移动游标，顶部切换示例，左侧切换分析视图，右侧修改参数。
 钢件实测页展示已复算结果。原始实测波形请按 docs/formats.md 的步骤取得。
 在钢件页切换外侧与中央阵元，比较两种取峰门下的留出到时误差。
-在焊件 B 的 b 截面把下限从 −12 调到 −18 dB，观察第二条夹渣和多余峰。
+在焊件 B 的 b 截面把下限从 −12 调到 −18 dB，比较 30 mm 深处和三个贴边峰。
+选择峰序号定位。切换原网格与 2 × 2 预览不改变峰表。下方浅层对照固定在 −18 dB。
 水浸铝件及试样 A、B 的来源、许可和复算见 docs/immersion.md 与 docs/interior.md。
 研究与教学用途，不能替代实际检验与工件放行程序。
 
@@ -13,6 +14,7 @@ Choose a project, click a map to probe a location and adjust parameters in the r
 The steel benchmark includes derived results only. See docs/formats.md for raw data.
 Switch training apertures and peak gates to compare held-out arrival errors.
 In weld B section b, lower the cutoff from −12 to −18 dB to reveal the second return and extra peaks.
+Pick a row number to locate each peak. The shallow edge comparison always uses −18 dB.
 See docs/immersion.md and docs/interior.md for acquisition sources, terms and replay.
 For teaching and research. Do not use for inspection acceptance.
 

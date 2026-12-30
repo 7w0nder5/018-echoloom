@@ -6,7 +6,7 @@ import { probeFromWall,scanImmersion } from '../src/immersion.mjs'
 import { interiorPeaks } from '../src/interior.mjs'
 
 const n=128,length=3000
-const [path,settings]=process.argv.slice(2)
+const [path,settings,reviewEdge]=process.argv.slice(2)
 const {water,delay,t0,speed,g}=JSON.parse(settings)
 const bytes=readFileSync(path)
 if(endianness()!=='LE'||bytes.length!==n*8+n*(n+1)*length*4)throw Error('Expected LE half matrix')
@@ -30,6 +30,21 @@ for(const model of ['fermat','straight']){
       value=Math.max(value,map.values[j*g.w+i])
     preview.push(Math.round(Math.min(48,20*Math.log10(map.peak.value/value))*4))
   }
-  maps[model]={peaks,preview:Buffer.from(preview).toString('base64')}
+  // The display bytes retain every spatial position. Never score from
+  // either quantized image, even when a value rounds onto the cutoff.
+  const levels=Buffer.from(map.values.map(v=>Math.round(Math.min(48,20*Math.log10(map.peak.value/v))*4)))
+  const record=maps[model]={peaks,preview:Buffer.from(preview).toString('base64'),levels:levels.toString('base64')}
+  if(reviewEdge==='upper'&&model==='fermat'){
+    // Repeat the whole sum with one peak-search radius of extra space.
+    const added=1.5/g.dz
+    const ext={...g,z0:g.z0-1.5,h:g.h+added}
+    const expanded=scanImmersion(frame,pose,ext,speed,model)
+    const offset=added*g.w
+    const common=expanded.values.subarray(offset)
+    if(expanded.incomplete||!Buffer.from(common.buffer,common.byteOffset,common.byteLength).equals(Buffer.from(map.values.buffer))||
+       expanded.peak.value!==map.peak.value)throw Error('The comparison requires identical overlapping amplitudes and scale')
+    const prefix=Buffer.from(expanded.values.subarray(0,offset).map(v=>Math.round(Math.min(48,20*Math.log10(map.peak.value/v))*4)))
+    record.upper={g:ext,peaks:interiorPeaks(expanded),prefix:prefix.toString('base64'),overlap:common.length}
+  }
 }
 console.log(JSON.stringify({pose,maps}))

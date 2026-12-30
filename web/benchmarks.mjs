@@ -22,7 +22,7 @@ function steelPanel(o,{t,control,choice,card,table,hint,two,plot}){
   }
   const worst=base.train.worst
   const hit=joint.model.speed===5||joint.model.speed===7
-  return card(t('换一组阵元，峰到时还算得准吗？','Can the fitted travel times predict another aperture?'),
+  return card(t('未参与拟合的阵元对 · 到时误差','Timing error on held-out pairs'),
     control(choice(t('拟合阵元','Training elements'),'steelSplit',[
       ['outer',t('外侧 8 个','Outer 8')],['center',t('中央 10 个','Central 10')],
       ['even',t('偶数编号','Even indices')],['odd',t('奇数编号','Odd indices')]]),
@@ -43,7 +43,7 @@ function steelPanel(o,{t,control,choice,card,table,hint,two,plot}){
 function immersionPanel({t,card,table,hint}){
   const names=[t('侧钻孔','Side hole'),t('刻槽','Notch'),'A','B']
   const source=(id,label)=>'<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.5523/bris.'+id+'">'+label+'</a>'
-  return card(t('从接触钢件换到水浸铝件','From contact steel to immersed aluminium'),
+  return card(t('水浸铝件 D · 侧钻孔和刻槽','Immersed aluminium D · hole and notch'),
     '<p>'+t('64 阵元，2,080 对实采通道。固定材料声速，前壁回波确定探头姿态。每幅图搜索 43,681 个网格点，选出最强峰后才和名义中心 (46, 20) mm 比较。',
       '64 elements, 2,080 recorded pairs. Material speeds stay fixed. Front-wall echoes set the probe pose. Each search covers 43,681 pixels before comparing the strongest peak to the nominal centre (46, 20) mm.')+'</p>'+
     table([t('记录','Record'),t('声路','Path'),'x / mm','z / mm',t('距中心 / mm','Offset / mm')],
@@ -52,7 +52,7 @@ function immersionPanel({t,card,table,hint}){
         fmt(r.x,2),fmt(r.z,2),fmt(r.distance,2)])))+
     '<p>'+t('L 表示铝中纵波，T 表示横波。刻槽的横波最强峰落在目标外。两条铝件记录归为一组，不能用峰位差推断仪器精度。',
       'L denotes longitudinal and T shear propagation in aluminium. The strongest shear peak misses the notch. The two aluminium records form one group. Peak offsets do not establish instrument accuracy.')+'</p>')+
-    card(t('新工件的前壁到时','Front-wall arrivals on other specimens'),
+    card(t('换件前后的前壁到时','Front-wall arrivals after changing specimens'),
       '<p>'+t('每条记录只用偶数阵元的自发自收回波估计前壁。用未参加拟合的奇数阵元检查到时。对照项忽略横向间距。A、B 为另一项研究的两个实体试样。',
         'Fit each surface using only even-element pulse echoes. Check arrivals on disjoint odd pairs. The baseline ignores lateral separation. A and B are two specimens from a separate study.')+'</p>'+
       table([t('记录','Record'),t('拟合','Fit'),t('留出','Test'),t('忽略间距 RMS / ns','Baseline RMS / ns'),t('镜像 RMS / ns','Mirror RMS / ns')],
@@ -76,14 +76,16 @@ export function benchmark(state,ui){
     const map={g:preview.g,values:preview.level.map(v=>10**(v/20))}
     const names=['TFM · linear','TFM · nearest','TFM · cubic','Pulse echo','Hann','5.70 mm/μs','6.00 mm/μs']
     const peak=results[0].refined
-    return metrics([t('标注深度','Nominal depth'),'25','mm'],[t('网格峰值','Grid depth'),'24.9','mm'],
+    return interiorPanel(o,ui)+
+      '<h2 class="break">'+t('接触式钢件 · 25 mm 侧钻孔','Contact steel · 25 mm side-drilled hole')+'</h2>'+
+      metrics([t('标注深度','Nominal depth'),'25','mm'],[t('网格峰值','Grid depth'),'24.9','mm'],
       [t('局部插值','Refinement'),fmt(peak.z,3),'mm'],[t('相对标注','Difference'),fmt(peak.z-25,3),'mm'])+
-      two(image(t('实测重建 · 归一化','Measured · normalized'),map,1,'FMC',{pick:'',cursor:peak,caption:t('预览网格 0.25 mm · 读数网格 0.10 mm','Preview 0.25 mm · analysis 0.10 mm')}),
+      two(image(t('侧钻孔回波','Measured · normalized'),map,1,'FMC',{pick:'',cursor:peak,readout:'5 MHz',caption:t('预览网格 0.25 mm · 读数网格 0.10 mm','Preview 0.25 mm · analysis 0.10 mm')}),
         card(t('七种重建条件','Seven reconstructions'),table([t('方法','Method'),'x / mm','z / mm'],results.map((q,i)=>[names[i],fmt(q.refined.x,3),fmt(q.refined.z,3)]))+
         '<p>'+t('钢件接触检测，18 × 18 通道，频率 5 MHz，采样率 100 MHz，名义声速 5.85 mm/μs。','Contact inspection · 18 × 18 pairs · 5 MHz · 100 MS/s · nominal speed 5.85 mm/μs.')+'</p>'))+
       hint(t('标注是孔的名义深度，峰位与孔中心可以不同。本例无法给出仪器精度。原始数据与作者说明见','Depth refers to the nominal hole position. Echo peaks can differ from the center. This is not an accuracy bound. Data and notes by')+
         ' <a target="_blank" rel="noopener noreferrer" href="https://github.com/ultrasunix/total-focusing-method-2d-python-example/tree/a025fa204eba3687c14a6ee8352a1959435882f3">Xiaoyu Sun · University of Bristol</a>.')+
-      interiorPanel(o,ui)+steelPanel(o,ui)+immersionPanel(ui)
+      steelPanel(o,ui)+immersionPanel(ui)
   }
   if(view==='wave'){
     const {timeline,trace,arrival,config,dtUs}=WAVE_DEMO

@@ -15,7 +15,7 @@ export function kit(state){
   const button=(key,label,cls='')=>'<button class="'+cls+'" data-action="'+key+'">'+label+'</button>'
   const two=(a,b)=>'<div class="two">'+a+b+'</div>'
   const card=(title,body)=>'<section class="card"><h2>'+title+'</h2>'+body+'</section>'
-  const table=(heads,rows)=>'<div class="tablewrap"><table><thead><tr>'+heads.map(q=>'<th>'+q+'</th>').join('')+'</tr></thead><tbody>'+
+  const table=(heads,rows)=>'<div class="tablewrap" tabindex="0"><table><thead><tr>'+heads.map(q=>'<th>'+q+'</th>').join('')+'</tr></thead><tbody>'+
     rows.map(row=>'<tr>'+row.map(q=>'<td>'+q+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
   const control=(...items)=>'<div class="control">'+items.join('')+'</div>'
   const choice=(label,key,options)=>'<label>'+label+'<select data-opt="'+key+'">'+options.map(([id,name])=>'<option value="'+id+'"'+(state.o[key]===id?' selected':'')+'>'+name+'</option>').join('')+'</select></label>'
@@ -23,9 +23,10 @@ export function kit(state){
   function image(name,map,ref,tag='',options={}){
     const {cursor=state.cursor,pick='xy',marks=[],...settings}=options
     const q=map.peak??peakOf(map)
-    const value=settings.linear?fmt(q.value,3):fmt(q.value,4)
+    const value=settings.readout??(settings.linear?fmt(q.value,3):fmt(q.value,4))
+    const zoom='<button class="zoom" data-zoom="'+plots.length+'" aria-label="'+t('放大查看 ','Enlarge ')+name+'" title="'+t('放大查看','Enlarge')+'"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2H2v4m8-4h4v4M2 10v4h4m4 0h4v-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>'
     const caption=settings.caption??(q.value>0?t('峰值坐标','Peak')+' <b>'+fmt(q.x,2)+', '+fmt(q.z,2)+' mm</b>':t('无信号','No signal'))
-    return '<figure class="panel"><div class="panelhead"><strong>'+(tag?'<span class="tag'+(tag==='A'?' alt':'')+'">'+tag+'</span>':'')+name+'</strong><small>'+value+'</small></div>'+
+    return '<figure class="panel"><div class="panelhead"><strong>'+(tag?'<span class="tag'+(tag==='A'?' alt':'')+'">'+tag+'</span>':'')+name+'</strong><small>'+value+'</small>'+zoom+'</div>'+
       canvas(name,heat,{map,ref:ref??q.value,cursor,range:state.o.range,marks,...settings},pick)+
       '<figcaption>'+caption+'</figcaption></figure>'
   }

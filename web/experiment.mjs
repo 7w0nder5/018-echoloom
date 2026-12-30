@@ -58,12 +58,14 @@ export function experiment(state,ui){
     const first=law==='straight'?t('直线近似','Straight path'):t('近轴近似','Paraxial')
     const last=t('折射校正','Refracted')
     const ratio=a.das>0&&b.das>0?fmt(db(b.das,a.das),1):'—'
-    return pairImages(first,A,last,B)+
+    return control(choice(t('参考模型','Reference'),'law',[['straight',t('直线','Straight')],['paraxial',t('近轴','Paraxial')]]),
+        button('peak',t('定位 B 峰值','Go to B peak')),button('jump-rays',t('检查声路','Inspect paths')),
+        '<span class="readout">'+t('游标','Cursor')+' ('+fmt(x)+', '+fmt(z)+') mm</span>')+
+      pairImages(first,A,last,B)+
       metrics([t('游标处 A','At cursor A'),fmt(a.das,4)],[t('游标处 B','At cursor B'),fmt(b.das,4)],[t('相干因子','Coherence'),fmt(b.cf,3)],['B / A',ratio,'dB'])+
       two(cross(A,B,['A','B']),rays())+
-      control(choice(t('参考模型','Reference'),'law',[['straight',t('直线','Straight')],['paraxial',t('近轴','Paraxial')]]),
-        button('peak',t('定位 B 峰值','Go to B peak')),button('jump-rays',t('检查声路','Inspect paths')))+
-      hint(t('两图共用幅值基准。直线近似按两层厚度分配距离，折射校正逐阵元求传播时间最短的路径。移动游标只改变读数。','Shared reference. A straight path divides distance by layer thickness. The corrected model minimizes time for each element. Moving the cursor only changes the readout.'))
+      hint(law==='straight'?t('A 将直线路径按两层厚度分段。B 对每个阵元分别求最短传播时间。','A splits the straight path by layer thickness. B minimizes travel time for each element.'):
+        t('A 用近轴展开估算传播时间。B 对每个阵元分别求最短传播时间。','A uses a paraxial approximation. B minimizes travel time for each element.'))
   }
   if(view==='rays'||view==='delays'){
     const straight=pos.map(e=>timeOf(x-e,z,p.h,p.a,p.b,'straight'))

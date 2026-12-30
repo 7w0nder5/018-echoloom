@@ -2,19 +2,19 @@ import { db } from '../src/image.mjs'
 import { elements } from '../src/project.mjs'
 import { pathTable } from '../src/acquire.mjs'
 
-export const palette=['#008473','#dc6d28','#6a64c5','#2178b6','#bb3878']
+export const palette=['#1a526e','#b0401d','#5a5289','#337c68','#934473']
 export function fmt(x,n=2){
   if(!Number.isFinite(x))return '—'
   return Math.abs(x)>=1e6 || (x && Math.abs(x)<10**(-n))?x.toExponential(2):x.toFixed(n)
 }
 function prepare(el,ratio,min,max){
-  const W=Math.max(180,el.clientWidth),H=Math.round(Math.min(max,Math.max(min,W*ratio)))
-  const scale=Math.min(2,window.devicePixelRatio||1.5)
+  const W=el.exportWidth??Math.max(180,el.clientWidth),H=Math.round(Math.min(max,Math.max(min,W*ratio)))
+  const scale=el.exportWidth?2:Math.max(1.5,Math.min(2,window.devicePixelRatio||1))
   el.width=Math.round(W*scale);el.height=Math.round(H*scale)
   el.style.height=H+'px'
   const c=el.getContext('2d')
   c.scale(scale,scale)
-  c.font='11px Consolas,monospace';c.textBaseline='middle'
+  c.font='13px Consolas,"SFMono-Regular","Noto Sans SC",monospace';c.textBaseline='middle'
   c.lineJoin='round'
   return {c,W,H}
 }
@@ -22,70 +22,88 @@ function line(c,x,y,X,Y,color,width=1,dash=[]){
   c.beginPath();c.moveTo(x,y);c.lineTo(X,Y)
   c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.stroke();c.setLineDash([])
 }
-function label(c,text,x,y,align='left',color='#536979'){
+function label(c,text,x,y,align='left',color='#474d50'){
   c.fillStyle=color;c.textAlign=align;c.fillText(text,x,y)
 }
 function number(x,step){
   if(Math.abs(x)<1e-11)return '0'
   return (Math.abs(x)>=1e4 || Math.abs(step)<0.01)?x.toExponential(1):String(+x.toFixed(step>=5?1:step>=0.1?2:3))
 }
-const colors=[[5,14,31],[14,35,65],[22,73,111],[19,128,145],[42,189,169],[212,229,132],[255,161,64],[255,88,43],[255,247,202]]
+// Muted blue-grey to amber, increasing in luminance. Zero is the
+// brightest value for the logarithmic amplitude scale.
+const colors=[[8,16,25],[19,31,44],[33,51,67],[48,73,86],[77,107,115],[169,156,118],[220,166,85],[255,197,98],[255,253,230]]
 function ramp(t,stops=colors){
   const u=Math.min(1,Math.max(0,t))*(stops.length-1),i=Math.min(stops.length-2,Math.floor(u))
   return stops[i].map((v,k)=>Math.round(v+(u-i)*(stops[i+1][k]-v)))
 }
-export function heat(el,{map,ref,range=42,cursor,marks=[],axis=['x / mm','z'],linear=false,signed=false,pixel=false}){
-  const {c,W,H}=prepare(el,pixel?0.73:0.77,246,pixel?490:465)
-  const L=36,T=15,R=W-18,B=H-55,w=R-L,h=B-T
+function amplitudeKey(c,left,right,y,stops,signed,linear,range){
+  const gradient=c.createLinearGradient(left,0,right,0)
+  stops.forEach((v,i)=>gradient.addColorStop(i/(stops.length-1),'rgb('+v.join(',')+')'))
+  c.fillStyle=gradient;c.fillRect(left,y,right-left,9)
+  c.strokeStyle='#24313b42';c.strokeRect(left+.5,y+.5,right-left-1,8)
+  const ticks=signed?['−1','0','+1']:linear?['0','0.5','1']:['−'+range,'−'+range/2,'0 dB']
+  for(let i=0;i<3;i++){
+    const x=left+(right-left)*i/2
+    label(c,ticks[i],x,y+22,['left','center','right'][i])
+  }
+}
+export function heat(el,{map,ref,range=42,cursor,marks=[],axis=['x / mm','z'],linear=false,signed=false,pixel=false,
+  edge=false,splitAt=null}){
   const {g,values}=map
+  const ratio=edge ? .48 : pixel ? .75 : .80
+  const {c,W,H}=prepare(el,ratio,edge?208:270,edge?320:640)
+  const L=50,T=28,R=W-17,B=H-71,w=R-L,h=B-T
   const image=document.createElement('canvas');image.width=g.w;image.height=g.h
   const ctx=image.getContext('2d'),pixels=ctx.createImageData(g.w,g.h)
-  const stops=signed?[[32,166,255],[7,19,36],[255,144,69]]:colors
+  const stops=signed?[[95,197,248],[7,19,32],[255,162,75]]:colors
   for(let k=0;k<values.length;k++){
     const v=values[k]
     const t=!ref?0:signed?0.5+0.5*v/ref:linear?v/ref:1+db(v,ref)/range
     pixels.data.set(ramp(t,stops),4*k);pixels.data[4*k+3]=255
   }
   ctx.putImageData(pixels,0,0)
-  c.fillStyle='#091b2a';c.fillRect(0,0,W,H)
+  c.fillStyle='#fff';c.fillRect(0,0,W,H)
   c.imageSmoothingEnabled=!pixel
   c.save();c.beginPath();c.rect(L,T,w,h);c.clip()
   const sx=w/(g.w-1),sz=h/(g.h-1)
   c.drawImage(image,L-sx/2,T-sz/2,w+sx,h+sz)
   const X=x=>L+(x-g.x0)*sx/g.dx,Y=z=>T+(z-g.z0)*sz/g.dz
-  if(!pixel)for(let j=1;j<4;j++){
-    line(c,L+w*j/4,T,L+w*j/4,B,'#cde6ff20',0.7,[2,4])
-    line(c,L,T+h*j/4,R,T+h*j/4,'#cde6ff20',0.7,[2,4])
-  }
-  for(const q of marks){
-    c.beginPath();c.arc(X(q.x),Y(q.z),8,0,Math.PI*2)
-    c.strokeStyle='#fff';c.lineWidth=1.2;c.stroke()
-  }
+  if(splitAt!==null)line(c,L,Y(splitAt),R,Y(splitAt),'#e5edf6ad',1,[4,4])
   if(cursor){
     const x=X(cursor.x),z=Y(cursor.z)
-    line(c,L,z,R,z,'#fff9',1,[4,5]);line(c,x,T,x,B,'#fff9',1,[4,5])
-    c.beginPath();c.arc(x,z,5,0,Math.PI*2);c.strokeStyle='white';c.lineWidth=1.5;c.stroke()
+    for(const d of [-1,1]){
+      line(c,x+8*d,z,d<0?L:R,z,'#ffffffa8',1,[4,4])
+      line(c,x,z+8*d,x,d<0?T:B,'#ffffffa8',1,[4,4])
+    }
+    c.beginPath();c.arc(x,z,6,0,Math.PI*2);c.strokeStyle='#fff';c.lineWidth=1.5;c.stroke()
   }
   c.restore()
-  c.strokeStyle='#8eb0c147';c.lineWidth=1;c.strokeRect(L,T,w,h)
-  for(let j=0;j<=4;j++){
-    const dx=g.dx*(g.w-1)/4,dz=g.dz*(g.h-1)/4
-    label(c,number(g.x0+j*dx,dx),L+w*j/4,B+13,'center','#bdcfdd')
-    label(c,number(g.z0+j*dz,dz),L-8,T+h*j/4,'right','#bdcfdd')
+  for(const q of marks){
+    const x=X(q.x),y=Y(q.z)
+    if(x<L||x>R||y<T||y>B)continue
+    c.beginPath();c.arc(x,y,q.radius??6.5,0,Math.PI*2)
+    c.strokeStyle='#081019b0';c.lineWidth=3;c.stroke()
+    c.strokeStyle=q.color??'#fff';c.lineWidth=1.55;c.stroke()
   }
-  label(c,axis[0],L,H-16,'left','#ccdfeb')
-  label(c,axis[1],7,T+11,'left','#a9c9da')
-  const left=L+Math.min(110,w*0.38),right=R-42
-  const gradient=c.createLinearGradient(left,0,right,0)
-  stops.forEach((v,i)=>gradient.addColorStop(i/(stops.length-1),'rgb('+v.join(',')+')'))
-  c.fillStyle=gradient;c.fillRect(left,H-19,right-left,6)
-  label(c,signed?'−':linear?'0':'−'+range,left-5,H-16,'right','#bdcfdd')
-  label(c,signed?'+':linear?'max':'0 dB',right+5,H-16,'left','#bdcfdd')
+  label(c,axis[1]+(['z','y'].includes(axis[1])?' / mm':''),L-4,11)
+  label(c,axis[0],R,11,'right')
+  const xCount=w<228?2:4,zCount=edge?2:4
+  for(let j=0;j<=xCount;j++){
+    const dx=g.dx*(g.w-1)/xCount,x=L+w*j/xCount
+    line(c,x,B,x,B+4,'#696f70')
+    label(c,number(g.x0+j*dx,Math.min(1,dx)),x,B+15,j===xCount?'right':j?'center':'left')
+  }
+  for(let j=0;j<=zCount;j++){
+    const dz=g.dz*(g.h-1)/zCount,y=T+h*j/zCount
+    line(c,L-4,y,L,y,'#696f70')
+    label(c,number(g.z0+j*dz,Math.min(1,dz)),L-11,y,'right')
+  }
+  amplitudeKey(c,L,R,H-36,stops,signed,linear,range)
   el.hit=(x,y)=>({x:g.x0+Math.min(1,Math.max(0,(x-L)/w))*(g.w-1)*g.dx,z:g.z0+Math.min(1,Math.max(0,(y-T)/h))*(g.h-1)*g.dz})
 }
 export function graph(el,{x,ys,unit='',min,max,markers=[],bars=false}){
   const {c,W,H}=prepare(el,0.42,184,310)
-  const L=48,R=W-15,T=12,B=H-34
+  const L=58,R=W-12,T=15,B=H-42
   let lo=Infinity,hi=-Infinity
   for(const a of ys)for(const v of a){lo=Math.min(lo,v);hi=Math.max(hi,v)}
   if(lo===hi){lo-=0.5;hi+=0.5}
@@ -94,12 +112,12 @@ export function graph(el,{x,ys,unit='',min,max,markers=[],bars=false}){
   const X=v=>L+(v-x[0])/dx*(R-L),Y=v=>B-(v-low)/(high-low||1)*(B-T)
   for(let i=0;i<5;i++){
     const v=low+i*(high-low)/4,y=Y(v)
-    line(c,L,y,R,y,'#deeaec')
+    line(c,L,y,R,y,i?'#e1e3e2':'#767f81')
     label(c,number(v,(high-low)/4),L-7,y,'right')
     const t=x[0]+dx*i/4
     label(c,number(t,dx/4),X(t),B+13,i===4?'right':'center')
   }
-  label(c,unit,R,H-6,'right')
+  label(c,unit,R,H-10,'right')
   c.save();c.beginPath();c.rect(L-2,T-2,R-L+4,B-T+4);c.clip()
   markers.forEach(v=>line(c,X(v),T,X(v),B,'#975d34',1,[4,3]))
   ys.forEach((a,index)=>{
@@ -121,13 +139,13 @@ export function geometry(el,{p,cursor,tx,rx}){
   const coords=elements(p),s=Math.max(p.span,Math.abs(coords[0])+1)
   const X=x=>W/2+x*(W-45)/(2*s),Z=z=>32+(z+p.h)*(H-55)/(p.bottom+p.h)
   const left=18,right=W-18,split=Z(0)
-  c.fillStyle='#e3f2f7';c.fillRect(left,32,right-left,split-32)
-  c.fillStyle='#edf2f4';c.fillRect(left,split,right-left,H-split-22)
+  c.fillStyle='#e8f1f4';c.fillRect(left,32,right-left,split-32)
+  c.fillStyle='#f0efe9';c.fillRect(left,split,right-left,H-split-22)
   line(c,left,split,right,split,'#8eacb9')
   const paths=pathTable(p,cursor)
   coords.forEach((x,i)=>{
     const focus=i===tx||i===rx
-    const color=focus?'#db7135':'#117e7950'
+    const color=focus?'#bf5024':'#3660796b'
     line(c,X(x),32,X(paths[i].cross),split,color,focus?1.9:0.85)
     line(c,X(paths[i].cross),split,X(cursor.x),Z(cursor.z),color,focus?1.9:0.85)
     const width=(X(p.pitch)-X(0))*0.81
@@ -155,7 +173,7 @@ export function cloud(el,{vol,result,angle,tilt}){
     const r=x*Math.sin(a)+y*Math.cos(a)
     return [W/2+S*(x*Math.cos(a)-y*Math.sin(a)),H/2+S*(z*Math.cos(b)-r*Math.sin(b)),r*Math.cos(b)+z*Math.sin(b)]
   }
-  c.fillStyle='#081e2d';c.fillRect(0,0,W,H)
+  c.fillStyle='#09121d';c.fillRect(0,0,W,H)
   for(const x of [-X,X])for(const y of [-Y,Y])for(const z of [-Z,Z]){
     const [u,v]=project(x,y,z)
     for(const [p,q,r] of [[-x,y,z],[x,-y,z],[x,y,-z]]){
@@ -178,5 +196,5 @@ export function cloud(el,{vol,result,angle,tilt}){
     const [u,y]=project(...v)
     label(c,name,u,y-11,'center','#e0f7fb')
   }
-  label(c,pts.length+' voxels',14,18,'left','#96dece')
+  label(c,pts.length+' voxels',14,18,'left','#ecdbb7')
 }

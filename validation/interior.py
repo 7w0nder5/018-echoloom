@@ -153,11 +153,17 @@ def replay(directory,spec):
         with path.open('wb') as f:
             times.astype('<f8').tofile(f)
             iq.tofile(f)
-        out = subprocess.check_output(['node',str(HERE/'interior.mjs'),str(path),json.dumps(cfg)])
+        command = ['node',str(HERE/'interior.mjs'),str(path),json.dumps(cfg)]
+        if spec['sample']=='B' and spec['y']==-133.5:
+            command.append('upper')
+        out = subprocess.check_output(command)
     data = json.loads(out)
     for model,row in data['maps'].items():
         for peak in row['peaks']:
             check_pixel(iq,cfg,data['pose'],peak,model)
+        if 'upper' in row:
+            for peak in row['upper']['peaks']:
+                check_pixel(iq,cfg,data['pose'],peak,model)
     return dict(sample=spec['sample'],y=spec['y'],settings=cfg,**data)
 
 

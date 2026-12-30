@@ -1,7 +1,7 @@
-// [id, Chinese title, English title, Chinese prompt, English prompt]
+// [id, Chinese title, English title, Chinese description, English description]
 export const sections=[
 ['image','聚焦成像','Imaging',[
- ['focus','折射校正','Refraction correction','同一帧回波，忽略折射会把反射体移到哪里？点击任一图像，同步查看两边的读数。','Where does a straight path place each reflector? Click either image to probe both.'],
+ ['focus','折射校正','Refraction correction','两幅图取自同一帧回波，共用色标。点选一处，两条声路的幅值和横向剖面会一起更新。','Two reconstructions of one frame share a scale. Pick a position to compare amplitudes and lateral cuts.'],
  ['rays','界面声路','Ray paths','追踪声束穿过平面界面的位置与到达时间。','Trace the crossing point and travel time of each ray.'],
  ['delays','延迟法则','Delay laws','比较费马路径、直线与近轴展开的单程传播时间。','Compare Fermat, straight and paraxial one-way times.'],
  ['mode','采集模式','Acquisition modes','同一帧分别取对角、非对角或上三角通道。','Restrict the same capture to diagonal, cross or triangular pairs.'],
@@ -44,7 +44,7 @@ export const sections=[
  ['cloud','三维点云','3D cloud','旋转体数据，调整阈值并导出带连通域编号的 PLY 点云。','Rotate the volume, threshold the echoes and export labeled PLY data.']
 ]],
 ['proof','验证与实测','Evidence',[
- ['steel','钢件实测','Steel benchmark','在焊件截面切换阈值，检查下层夹渣和多余峰。再对照空白区及阵元留出结果。','Vary the weld threshold to reveal the lower slag line and extra peaks. Check the control and held-out channels.'],
+ ['steel','钢件实测','Steel benchmark','布里斯托大学公开水浸记录。两种声路使用同一组 128 × 128 条波形，深度从钢板前壁起算。','Bristol immersion data. Both paths use the same 128 × 128 measured traces. Depth starts at the front wall.'],
  ['wave','波动方程','Wave solver','检查独立二维声学有限差分试验的波场与到时。','Inspect an independent 2D acoustic finite-difference benchmark.'],
  ['migration','逆时偏移','Reverse-time migration','用同一组差分波形对比两种成像方法。白圈标记圆形夹杂中心，两图各自归一化。','Compare images from the same baseline-subtracted data. A circle marks the inclusion center. Each image is normalized independently.'],
  ['inverse','夹杂反演','Waveform fitting','按拟合通道的全波形误差排序，另用独立发射位置检查结果。','Rank models by waveform misfit. Evaluate the selected model on a separate transmitter.'],

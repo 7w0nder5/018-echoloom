@@ -2,9 +2,9 @@
 
 The default synthetic 3D scan reuses 8,500 delay addresses per plane across 386,100 trace contributions. Each site retains its own waveform. Run `node --test tests/volume.test.mjs` to compare against unshared interpolation with missing columns, irregular pitch and three table spacings.
 
-[Open the workbench](https://7w0nder5.github.io/018-echoloom/?lang=en) · [Offline release](https://github.com/7w0nder5/018-echoloom/releases/latest) · [中文](README.md)
+[Open the workbench](https://7w0nder5.github.io/018-echoloom/?lang=en) · [Current source with offline HTML](https://github.com/7w0nder5/018-echoloom/archive/refs/heads/main.zip) · [中文](README.md)
 
-**Does the brightest pixel mark a reflector?** In the default immersion experiment, straight paths put the strongest peak at (7, 25.5) mm, where the simulated specimen has no reflector. Reconstruct the same 400 traces with refracted travel times and the maximum moves to the programmed target at (2, 18) mm.
+In the default immersion experiment, straight paths put the strongest peak at (7, 25.5) mm, where the simulated specimen has no reflector. Reconstruct the same 400 traces with refracted travel times and the maximum moves to the programmed target at (2, 18) mm.
 
 [![Shared-scale comparison of two reconstructions](docs/overview.png)](https://7w0nder5.github.io/018-echoloom/?lang=en#refraction)
 
@@ -24,15 +24,15 @@ Run `node cli.mjs pixel refraction -9 11` to inspect the response at a fixed poi
 
 ## Explore
 
-**[Why does the lower slag line disappear?](https://7w0nder5.github.io/018-echoloom/?lang=en#steel)** Find section b of weld B and keep the tolerance at ±2 mm. The 30.00 mm peak is 12.82 dB below the 19.75 mm peak. Lowering the cutoff from −12 to −18 dB retains the second response alongside three unassigned peaks in that section.
+**[The second reflection in weld B](https://7w0nder5.github.io/018-echoloom/?lang=en#steel)** Select section b of weld B and keep the tolerance at ±2 mm. Click a row number in the peak table to move the crosshairs. The default image shows each 0.25 mm grid point. A separate [boundary comparison](docs/interior.md#upper-edge) extends the grid by six rows. The 30.00 mm peak is 12.82 dB below the 19.75 mm peak. Lowering the cutoff from −12 to −18 dB retains the second response alongside three unassigned peaks in that section.
 
 Across three sections in one ferritic weld, the count changes from **3 matched design depths, 1 missed and 5 extra peaks** to **4 matched, 0 missed and 15 extra peaks**. A depth match alone cannot confirm a defect. Aluminium D has separate 2D centre distances. Stainless A provides a control for the peak amplitude comparison. [Measured data, terms and replay](docs/interior.md) · [Peak and scoring tests](tests/interior.test.mjs)
 
-**[Which parameters transfer between specimens?](https://7w0nder5.github.io/018-echoloom/?lang=en#steel)** Scroll down to the immersion results. Reusing Sample A's probe geometry on B gives **843.34 ns** front-wall RMS on 2,080 held-out pairs. Adjusting only the intercept gives 437.01 ns. Re-estimating stand-off and tilt on B's even elements gives **19.86 ns**. Reversing the test gives 843.05 and 57.34 ns. Water speed, peak picking and the mirror model stay fixed. Only odd elements enter the score.
+**[Front-wall timing after changing specimens](https://7w0nder5.github.io/018-echoloom/?lang=en#steel)** Scroll down to the immersion results. Reusing Sample A's probe geometry on B gives **843.34 ns** front-wall RMS on 2,080 held-out pairs. Adjusting only the intercept gives 437.01 ns. Re-estimating stand-off and tilt on B's even elements gives **19.86 ns**. Reversing the test gives 843.05 and 57.34 ns. Water speed, peak picking and the mirror model stay fixed. Only odd elements enter the score.
 
 For two aluminium records, we also reconstructed 43,681 pixels from each 64-element half matrix. Refracted longitudinal peaks were **0.50 and 1.77 mm** from the nominal hole and notch centres, compared with 15.76 and 14.33 mm for straight rays. The shear view missed the notch by 21.51 mm. The two recordings count as a single group. [Data, licence and replay commands](docs/immersion.md) · [Regression tests](tests/immersion.test.mjs)
 
-**[Does a better arrival-time fit transfer to other elements?](https://7w0nder5.github.io/018-echoloom/?lang=en#steel)** On the public 18-element steel record, fit 64 outer-to-outer pairs. Hold back the 100 inner-to-inner pairs and exclude both directions of every mixed pair. With depth fixed at 25 mm and the 7.5–10.5 μs gate, fitting lateral position, speed and delay lowers training RMS from 284.18 to 259.84 ns. Held-out RMS rises from 57.23 to 207.71 ns. Switching to ±0.35 μs around nominal travel time moves three training peaks and drives the speed from the lower search limit to the upper limit. These are timing errors within one record. The depth was supplied, and no new specimen was tested.
+**[Held-out arrival times](https://7w0nder5.github.io/018-echoloom/?lang=en#steel)** On the public 18-element steel record, fit 64 outer-to-outer pairs. Hold back the 100 inner-to-inner pairs and exclude both directions of every mixed pair. With depth fixed at 25 mm and the 7.5–10.5 μs gate, fitting lateral position, speed and delay lowers training RMS from 284.18 to 259.84 ns. Held-out RMS rises from 57.23 to 207.71 ns. Switching to ±0.35 μs around nominal travel time moves three training peaks and drives the speed from the lower search limit to the upper limit. These are timing errors within one record. The depth was supplied, and no new specimen was tested.
 
 Run `node cli.mjs steel-check outer broad` and `node cli.mjs steel-check outer tracked`. The [test](tests/steel-check.test.mjs) perturbs evaluation data and verifies unchanged fits. To reproduce from raw data follow the [steel CSV conversion](docs/formats.md), run `node validation/steel-peaks.mjs steel.csv`, then pass the original MAT file to [the independent SciPy check](validation/steel-check.py).
 

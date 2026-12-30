@@ -1,9 +1,9 @@
 {
-  "utc": "2026-12-29T14:05:48+00:00",
+  "utc": "2026-12-30T15:09:50+00:00",
   "playwright": "1.66.1",
   "inputs": {
-    "docs/index.html": "17b27f0a2efc72287aec59d352ac72311a7edf0d4f13f599abd04b0a07288327",
-    "validation/browser.py": "d2d1a5f4b72a8b3e00fd3ef43c9ad9e1f6a22f2f323ed3102985ba39512cca33"
+    "docs/index.html": "97d2a5a591530ad943c049c38c1a93cf33dcb5ea176c1573e5a7b13a294604d5",
+    "validation/browser.py": "359e1f8f302c25ea87256843264861d83c5b85cc7495c841f3f2076dffe0bad3"
   },
   "sweeps": [
     {
@@ -192,25 +192,25 @@
     }
   ],
   "shots": {
-    "overview": "81bac71bffcc48aec2b98612b4189b8f8ba81049e353aed7bfaf925229ecf32f",
-    "drift": "49416934a3a20bbeedfe1bd82ea3cb4de8364a8461e029dd152df6d1ec15512f",
-    "twin": "439dae5d56ff9a8232b355feb23a0fb98b18c5443f335bb49f504ecfd4868e63",
-    "digital": "466a74a4cb5366962ad69ab312ea46ac4f27fec5d98ecaade2befe9c17b57db4",
-    "steel": "97d5a20ad61aa0ed0311d019d684890c939071719165bcb8ea75557050bdf9d5",
-    "volume": "5fdf1543bbaa3b97dac4aa72e6f7e4b49f231b226c39db5d59f48296260dfd64",
-    "migration": "256841fef1faf1400980792e97842ad6b6c975263cdb8bedc021b4a4f883b32f",
-    "inversion": "10ba20654c55745f2217cd03d4885b7ef925db9e9b7d526b0ca3086db618a1b6",
-    "holdout": "872ae234b9ca3c6a5a5c0309c549b71e71abb090a96bb8f10af787208d2f8413",
-    "endurance": "c877b86fb98d8a1bd76ea04fa0785a7d95433cf8429f26f93491031efb428ae2",
-    "mobile": "39695868fd6f157bfbddaaf5893fdd0d21b0323490cf565fcb78076a714dade3"
+    "overview": "dce2c0eec3eb6265d260896a3802d46cf44ee1c4328957f235cb5e54f761a8c9",
+    "drift": "e6f6a3608b2dcc3fc8b76d2f06d6535ed08ee0325ec8092d3ab9cf0ad61b7131",
+    "twin": "b06ade25c2b1633438dbdb99925db64de1dfe52c5323f3cdbcca9360242a9592",
+    "digital": "f398c7a19e8d1669e7c22e6fffd556310507eadebec10e3817171a4844fb2d16",
+    "steel": "f16ebe237a461395f80502bcb788c2655234df93c73a1e5408af7d2137016d35",
+    "volume": "7a02a2b33adf6be120cd85af71447dee3b48dc780e711fd54dd186e974647337",
+    "migration": "2f5929503b798d593b2b845acea098752a2dc6189616282d87e69063e6ae119f",
+    "inversion": "d68cbb68f61e059da3677fbba7556316441b048157ace9115ab83c3fea561bbf",
+    "holdout": "ac4de2a82d85c1f7318464310fb80cf58ffd2c737a252b09ac50ea9c5fe39cdc",
+    "endurance": "c646abdfe0d89cc8a45b02be6062e903bcc05c4dc7244cf086b3c1cc36dd3a2b",
+    "mobile": "422937fd0cf7d6be70444cb6a9cebbe5f348de9175f13d2210809c335fba9129"
   },
   "downloads": {
     "json": 467,
     "iq": 3248327,
     "csv": 5557907,
     "grid": 453412,
-    "report": 955470,
-    "png": 246911
+    "report": 955513,
+    "png": 1502928
   },
   "edge": "159.0.4402.78",
   "projects": [
@@ -246,9 +246,10 @@
     "sizing",
     "steel"
   ],
+  "upperReplay": true,
   "immersionReplay": true,
   "interiorReplay": true,
   "steelHoldout": true,
-  "endUtc": "2026-12-29T14:07:35+00:00",
-  "elapsed": 107.78100000000268
+  "endUtc": "2026-12-30T15:11:10+00:00",
+  "elapsed": 80.34400000000096
 }

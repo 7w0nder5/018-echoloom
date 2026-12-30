@@ -78,6 +78,6 @@ python validation/browser.py edge-check
 python tools/package.py release-local
 ```
 
-浏览器脚本使用 Windows 上的 Playwright Python 包与已安装的 Microsoft Edge，指定 msedge.exe，创建隔离的临时上下文并关闭网络。它检查中英文桌面与窄屏布局、所有内置工程、控制项、错误回退、文件往返及图表下载。下载的临时数据只在本地验证目录内保留。发布清单仅包含截图和浏览器结果摘要。
+浏览器脚本使用 Windows 上的 Playwright Python 包与已安装的 Microsoft Edge，指定 msedge.exe，创建隔离的临时上下文并关闭网络。它遍历中英文桌面与窄屏的 39 个视图，检查全部 31 个内置工程、控制项、错误回退、文件往返及图表下载。钢件页另检查五种宽度、−12.8 与 −12.82 dB 下的选峰区别、长峰表选中位置、原网格与预览切换、放大图和导出的 1,600 像素宽 PNG。下载的临时数据只在本地验证目录内保留。发布清单仅包含截图和浏览器结果摘要。
 
 归档脚本读取 [distribution.txt](../tools/distribution.txt)，统一文本换行符，拒绝未列出的源码与多余文件，并检查 Markdown 相对链接。它在临时目录解压后重建网页、对比字节并生成内部清单与外部 SHA-256。Windows 可用 Get-FileHash 校验压缩包。

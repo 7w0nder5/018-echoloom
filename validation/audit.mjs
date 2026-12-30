@@ -94,6 +94,7 @@ if(!preview){
   assert.deepEqual(interior,json('interior'))
   sources(interior.sources)
   assert.equal(edge.interiorReplay,true)
+  assert.equal(edge.upperReplay,true)
   assert.equal(edge.immersionReplay,true)
   assert.equal(edge.steelHoldout,true)
   sources(edge.inputs)
